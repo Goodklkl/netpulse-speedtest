@@ -54,17 +54,27 @@
         </div>
         <div>
           <h1 class="text-xl font-bold tracking-tight text-white">NetPulse</h1>
-          <p class="text-xs text-slate-400">Multi-Stream Speed &amp; Latency Analyzer</p>
+          <p data-i18n="subtitle" class="text-xs text-slate-400">Multi-Stream Speed &amp; Latency Analyzer</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-1">
-        <button id="modeLiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-          Live Test
-        </button>
-        <button id="modeSimBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200">
-          Demo Mode
-        </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="langSelect" aria-label="Language" class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-500/50 cursor-pointer">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+        </select>
+        <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-1">
+          <button id="modeLiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            Live Test
+          </button>
+          <button id="modeSimBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200">
+            Demo Mode
+          </button>
+        </div>
       </div>
     </header>
 
@@ -84,7 +94,7 @@
           <i data-lucide="wifi" class="w-4 h-4 text-cyan-400"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Network / ISP</div>
+          <div data-i18n="lbl_isp" class="text-[11px] uppercase tracking-wider text-slate-400">Network / ISP</div>
           <div id="ispVal" class="text-sm font-semibold text-white truncate">Detecting...</div>
           <div id="ipVal" class="text-[11px] text-slate-500 truncate">--</div>
         </div>
@@ -95,7 +105,7 @@
           <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Operating Location</div>
+          <div data-i18n="lbl_loc" class="text-[11px] uppercase tracking-wider text-slate-400">Operating Location</div>
           <div id="locationVal" class="text-sm font-semibold text-white truncate">Detecting...</div>
           <div id="coordsVal" class="text-[11px] text-slate-500 truncate">--</div>
         </div>
@@ -106,7 +116,7 @@
           <i data-lucide="server" class="w-4 h-4 text-purple-400"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Server &amp; Link</div>
+          <div data-i18n="lbl_srv" class="text-[11px] uppercase tracking-wider text-slate-400">Server &amp; Link</div>
           <div id="serverLocVal" class="text-sm font-semibold text-white truncate">Detecting...</div>
           <div id="connTypeVal" class="text-[11px] text-slate-500 truncate">--</div>
         </div>
@@ -187,7 +197,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <div class="glass-card rounded-2xl p-4">
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-              <span>Ping</span>
+              <span data-i18n="lbl_ping">Ping</span>
               <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-400"></i>
             </div>
             <div class="text-2xl font-bold text-white tabular-nums" id="pingVal">--</div>
@@ -196,7 +206,7 @@
 
           <div class="glass-card rounded-2xl p-4">
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-              <span>Jitter</span>
+              <span data-i18n="lbl_jitter">Jitter</span>
               <i data-lucide="waves" class="w-3.5 h-3.5 text-amber-400"></i>
             </div>
             <div class="text-2xl font-bold text-white tabular-nums" id="jitterVal">--</div>
@@ -205,7 +215,7 @@
 
           <div class="glass-card rounded-2xl p-4">
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-              <span>Download</span>
+              <span data-i18n="lbl_dl">Download</span>
               <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5 text-cyan-400"></i>
             </div>
             <div class="text-2xl font-bold text-white tabular-nums" id="downloadVal">--</div>
@@ -214,7 +224,7 @@
 
           <div class="glass-card rounded-2xl p-4">
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-              <span>Upload</span>
+              <span data-i18n="lbl_ul">Upload</span>
               <i data-lucide="arrow-up-circle" class="w-3.5 h-3.5 text-purple-400"></i>
             </div>
             <div class="text-2xl font-bold text-white tabular-nums" id="uploadVal">--</div>
@@ -225,7 +235,7 @@
         <!-- Live Speed Chart -->
         <div class="glass-card rounded-2xl p-5 flex-1 flex flex-col">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-semibold text-slate-200">Real-Time Throughput</h2>
+            <h2 data-i18n="lbl_chart" class="text-sm font-semibold text-slate-200">Real-Time Throughput</h2>
             <div class="flex items-center gap-4 text-xs text-slate-400">
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>Download</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span>Upload</span>
@@ -243,7 +253,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2">
           <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
-          <h2 class="text-sm font-semibold text-white">Connection Analysis &amp; Readiness</h2>
+          <h2 data-i18n="lbl_analysis" class="text-sm font-semibold text-white">Connection Analysis &amp; Readiness</h2>
         </div>
         <div class="flex items-center gap-2">
           <span id="qualityBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400">Run a test to analyze</span>
@@ -257,19 +267,19 @@
       <!-- Extra Telemetry Row -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-          <div class="text-[11px] text-slate-400">Peak Download</div>
+          <div data-i18n="lbl_peak_dl" class="text-[11px] text-slate-400">Peak Download</div>
           <div id="peakDlVal" class="text-base font-bold text-cyan-300 tabular-nums mt-0.5">-- Mbps</div>
         </div>
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-          <div class="text-[11px] text-slate-400">Peak Upload</div>
+          <div data-i18n="lbl_peak_ul" class="text-[11px] text-slate-400">Peak Upload</div>
           <div id="peakUlVal" class="text-base font-bold text-purple-300 tabular-nums mt-0.5">-- Mbps</div>
         </div>
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-          <div class="text-[11px] text-slate-400">Data Transferred</div>
+          <div data-i18n="lbl_data" class="text-[11px] text-slate-400">Data Transferred</div>
           <div id="dataUsedVal" class="text-base font-bold text-slate-200 tabular-nums mt-0.5">-- MB</div>
         </div>
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-          <div class="text-[11px] text-slate-400">Stability / Loss</div>
+          <div data-i18n="lbl_stability" class="text-[11px] text-slate-400">Stability / Loss</div>
           <div id="stabilityVal" class="text-base font-bold text-emerald-300 tabular-nums mt-0.5">--</div>
         </div>
       </div>
@@ -279,28 +289,28 @@
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
           <div class="flex items-center gap-2 text-xs text-slate-300">
             <i data-lucide="tv" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>4K Streaming</span>
+            <span data-i18n="lbl_4k">4K Streaming</span>
           </div>
           <span id="readyStream" class="text-xs font-semibold text-slate-500">--</span>
         </div>
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
           <div class="flex items-center gap-2 text-xs text-slate-300">
             <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>Online Gaming</span>
+            <span data-i18n="lbl_gaming">Online Gaming</span>
           </div>
           <span id="readyGaming" class="text-xs font-semibold text-slate-500">--</span>
         </div>
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
           <div class="flex items-center gap-2 text-xs text-slate-300">
             <i data-lucide="video" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>HD Video Calls</span>
+            <span data-i18n="lbl_video">HD Video Calls</span>
           </div>
           <span id="readyVideo" class="text-xs font-semibold text-slate-500">--</span>
         </div>
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
           <div class="flex items-center gap-2 text-xs text-slate-300">
             <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>Large Downloads</span>
+            <span data-i18n="lbl_large">Large Downloads</span>
           </div>
           <span id="readyDownload" class="text-xs font-semibold text-slate-500">--</span>
         </div>
@@ -312,7 +322,7 @@
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
-          <h2 class="text-sm font-semibold text-white">Recent Test History</h2>
+          <h2 data-i18n="lbl_history" class="text-sm font-semibold text-white">Recent Test History</h2>
         </div>
         <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">
           Clear History
@@ -344,24 +354,24 @@
     <section id="faqSection" class="glass-card rounded-2xl p-5 sm:p-6 mt-8">
       <div class="flex items-center gap-2 mb-4">
         <i data-lucide="help-circle" class="w-4 h-4 text-cyan-400"></i>
-        <h2 class="text-sm font-semibold text-white">Internet Speed Guide &amp; FAQ</h2>
+        <h2 data-i18n="lbl_faq" class="text-sm font-semibold text-white">Internet Speed Guide &amp; FAQ</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed text-slate-300">
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-          <h3 class="font-semibold text-white mb-1.5">What is a good Download &amp; Upload speed?</h3>
-          <p class="text-slate-400">For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.</p>
+          <h3 data-i18n="faq1_q" class="font-semibold text-white mb-1.5">What is a good Download &amp; Upload speed?</h3>
+          <p data-i18n="faq1_a" class="text-slate-400">For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.</p>
         </div>
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-          <h3 class="font-semibold text-white mb-1.5">Why do Ping and Jitter matter?</h3>
-          <p class="text-slate-400">Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (&lt;10 ms) prevents voice stutter and lag spikes.</p>
+          <h3 data-i18n="faq2_q" class="font-semibold text-white mb-1.5">Why do Ping and Jitter matter?</h3>
+          <p data-i18n="faq2_a" class="text-slate-400">Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (&lt;10 ms) prevents voice stutter and lag spikes.</p>
         </div>
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-          <h3 class="font-semibold text-white mb-1.5">How does NetPulse measure accurately?</h3>
-          <p class="text-slate-400">NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.</p>
+          <h3 data-i18n="faq3_q" class="font-semibold text-white mb-1.5">How does NetPulse measure accurately?</h3>
+          <p data-i18n="faq3_a" class="text-slate-400">NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.</p>
         </div>
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-          <h3 class="font-semibold text-white mb-1.5">How can I improve slow Wi-Fi or 5G speed?</h3>
-          <p class="text-slate-400">Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.</p>
+          <h3 data-i18n="faq4_q" class="font-semibold text-white mb-1.5">How can I improve slow Wi-Fi or 5G speed?</h3>
+          <p data-i18n="faq4_a" class="text-slate-400">Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.</p>
         </div>
       </div>
     </section>
@@ -1128,6 +1138,281 @@
     modalEls.modal.addEventListener('click', (e) => {
       if (e.target === modalEls.modal) modalEls.modal.classList.add('hidden');
     });
+
+    const LANG_KEY = 'netpulse_lang_v1';
+    const langSelect = document.getElementById('langSelect');
+
+    const i18n = {
+      en: {
+        subtitle: 'Multi-Stream Speed & Latency Analyzer',
+        lbl_isp: 'Network / ISP',
+        lbl_loc: 'Operating Location',
+        lbl_srv: 'Server & Link',
+        lbl_ping: 'Ping',
+        lbl_jitter: 'Jitter',
+        lbl_dl: 'Download',
+        lbl_ul: 'Upload',
+        lbl_chart: 'Real-Time Throughput',
+        lbl_analysis: 'Connection Analysis & Readiness',
+        lbl_peak_dl: 'Peak Download',
+        lbl_peak_ul: 'Peak Upload',
+        lbl_data: 'Data Transferred',
+        lbl_stability: 'Stability / Loss',
+        lbl_4k: '4K Streaming',
+        lbl_gaming: 'Online Gaming',
+        lbl_video: 'HD Video Calls',
+        lbl_large: 'Large Downloads',
+        lbl_history: 'Recent Test History',
+        lbl_faq: 'Internet Speed Guide & FAQ',
+        start: 'Start Speed Test',
+        stop: 'Stop Test',
+        live: 'Live Test',
+        demo: 'Demo Mode',
+        ready: 'Ready',
+        clear: 'Clear History',
+        copy: 'Copy Result',
+        about: 'About',
+        privacy: 'Privacy Policy',
+        terms: 'Terms',
+        faq1_q: 'What is a good Download & Upload speed?',
+        faq1_a: 'For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.',
+        faq2_q: 'Why do Ping and Jitter matter?',
+        faq2_a: 'Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (<10 ms) prevents voice stutter and lag spikes.',
+        faq3_q: 'How does NetPulse measure accurately?',
+        faq3_a: 'NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.',
+        faq4_q: 'How can I improve slow Wi-Fi or 5G speed?',
+        faq4_a: 'Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.',
+      },
+      hi: {
+        subtitle: 'मल्टी-स्ट्रीम इंटरनेट स्पीड और लेटेंसी टेस्ट',
+        lbl_isp: 'नेटवर्क / ISP',
+        lbl_loc: 'लोकेशन (स्थान)',
+        lbl_srv: 'सर्वर और लिंक',
+        lbl_ping: 'पिंग',
+        lbl_jitter: 'जिटर',
+        lbl_dl: 'डाउनलोड',
+        lbl_ul: 'अपलोड',
+        lbl_chart: 'रियल-टाइम स्पीड ग्राफ',
+        lbl_analysis: 'कनेक्शन विश्लेषण और उपयोग क्षमता',
+        lbl_peak_dl: 'पीक डाउनलोड',
+        lbl_peak_ul: 'पीक अपलोड',
+        lbl_data: 'उपयोग डेटा',
+        lbl_stability: 'स्थिरता / लॉस',
+        lbl_4k: '4K स्ट्रीमिंग',
+        lbl_gaming: 'ऑनलाइन गेमिंग',
+        lbl_video: 'HD वीडियो कॉल',
+        lbl_large: 'बड़े डाउनलोड',
+        lbl_history: 'पिछले टेस्ट का इतिहास',
+        lbl_faq: 'इंटरनेट स्पीड गाइड और सवाल',
+        start: 'स्पीड टेस्ट शुरू करें',
+        stop: 'टेस्ट रोकें',
+        live: 'लाइव टेस्ट',
+        demo: 'डेमो मोड',
+        ready: 'तैयार',
+        clear: 'इतिहास मिटाएं',
+        copy: 'रिजल्ट कॉपी करें',
+        about: 'हमारे बारे में',
+        privacy: 'प्राइवेसी पॉलिसी',
+        terms: 'नियम और शर्तें',
+        faq1_q: 'अच्छी डाउनलोड और अपलोड स्पीड कितनी होनी चाहिए?',
+        faq1_a: 'स्मूथ HD स्ट्रीमिंग और वीडियो कॉल के लिए 10–25 Mbps काफी है। 4K वीडियो और कई डिवाइस के लिए 50–100+ Mbps बेहतर होती है। 10 Mbps से ऊपर अपलोड स्पीड तेज़ फ़ाइल शेयरिंग देती है।',
+        faq2_q: 'पिंग (Ping) और जिटर (Jitter) क्यों ज़रूरी हैं?',
+        faq2_a: 'पिंग मिलीसेकंड (ms) में नेटवर्क रिस्पॉन्स टाइम दिखाता है—गेमिंग के लिए 40 ms से कम अच्छा माना जाता है। कम जिटर (<10 ms) से कॉल या गेम में अटकन नहीं होती।',
+        faq3_q: 'NetPulse सटीक स्पीड कैसे मापता है?',
+        faq3_a: 'NetPulse पहले छोटा बैंडविड्थ प्रोब चलाकर स्ट्रीम संख्या तय करता है, शुरुआती TCP स्लो-स्टार्ट को हटाता है और पास के एज सर्वर से 250 ms अंतराल का सटीक औसत निकालता है।',
+        faq4_q: 'धीमे Wi-Fi या 5G की स्पीड कैसे बढ़ाएं?',
+        faq4_a: '5 GHz Wi-Fi पर स्विच करें या राउटर के पास रहें, बैकग्राउंड डाउनलोड रोकें, फोन/मॉडेम रीस्टार्ट करें, या डेस्कटॉप के लिए ईथरनेट केबल इस्तेमाल करें।',
+      },
+      ta: {
+        subtitle: 'மல்டி-ஸ்ட்ரீம் இணைய வேகம் & லேட்டன்சி சோதனை',
+        lbl_isp: 'நெட்வொர்க் / ISP',
+        lbl_loc: 'இருப்பிடம்',
+        lbl_srv: 'சர்வர் & இணைப்பு',
+        lbl_ping: 'பிங்',
+        lbl_jitter: 'ஜிட்டர்',
+        lbl_dl: 'பதிவிறக்கம்',
+        lbl_ul: 'பதிவேற்றம்',
+        lbl_chart: 'நேரடி வேக வரைபடம்',
+        lbl_analysis: 'இணைப்பு பகுப்பாய்வு & தகுதி',
+        lbl_peak_dl: 'உச்ச பதிவிறக்கம்',
+        lbl_peak_ul: 'உச்ச பதிவேற்றம்',
+        lbl_data: 'பயன்படுத்திய தரவு',
+        lbl_stability: 'நிலைத்தன்மை',
+        lbl_4k: '4K ஸ்ட்ரீமிங்',
+        lbl_gaming: 'ஆன்லைன் கேமிங்',
+        lbl_video: 'HD வீடியோ அழைப்பு',
+        lbl_large: 'பெரிய பதிவிறக்கம்',
+        lbl_history: 'சமீபத்திய சோதனைகள்',
+        lbl_faq: 'இணைய வேக வழிகாட்டி & FAQ',
+        start: 'வேக சோதனை தொடங்கு',
+        stop: 'நிறுத்து',
+        live: 'நேரடி சோதனை',
+        demo: 'டெமோ',
+        ready: 'தயார்',
+        clear: 'வரலாற்றை அழி',
+        copy: 'முடிவை நகலெடு',
+        about: 'எங்களைப் பற்றி',
+        privacy: 'தனியுரிமைக் கொள்கை',
+        terms: 'விதிமுறைகள்',
+        faq1_q: 'நல்ல பதிவிறக்க & பதிவேற்ற வேகம் எவ்வளவு?',
+        faq1_a: 'HD வீடியோ மற்றும் அழைப்புகளுக்கு 10–25 Mbps போதும். 4K ஸ்ட்ரீமிங் மற்றும் பல சாதனங்களுக்கு 50–100+ Mbps சிறந்தது. 10 Mbps-க்கு மேல் பதிவேற்றம் வேகமான கோப்பு பகிர்வைத் தரும்.',
+        faq2_q: 'பிங் (Ping) மற்றும் ஜிட்டர் (Jitter) ஏன் முக்கியம்?',
+        faq2_a: 'பிங் என்பது மில்லிவினாடிகளில் (ms) பதில் நேரம்; ஆன்லைன் கேமிங்கிற்கு 40 ms-க்கு குறைவாக இருப்பது சிறந்தது. குறைந்த ஜிட்டர் (<10 ms) தடையற்ற அழைப்புகளைத் தரும்.',
+        faq3_q: 'NetPulse எப்படித் துல்லியமாக அளவிடுகிறது?',
+        faq3_a: 'NetPulse விரைவான அலைவரிசை சோதனை மூலம் ஸ்ட்ரீம்களை அமைத்து, ஆரம்ப TCP தாமதத்தை நீக்கி, அருகிலுள்ள எட்ஜ் சர்வரில் இருந்து துல்லியமான சராசரியைக் கணக்கிடுகிறது.',
+        faq4_q: 'மெதுவான Wi-Fi அல்லது 5G வேகத்தை எப்படி மேம்படுத்துவது?',
+        faq4_a: '5 GHz Wi-Fi-க்கு மாறவும், ரவுட்டருக்கு அருகில் இருக்கவும், பின்னணி பதிவிறக்கங்களை நிறுத்தவும், அல்லது சாதனத்தை மறுதொடக்கம் செய்யவும்.',
+      },
+      te: {
+        subtitle: 'మల్టీ-స్ట్రీమ్ ఇంటర్నెట్ స్పీడ్ & లేటెన్సీ పరీక్ష',
+        lbl_isp: 'నెట్‌వర్క్ / ISP',
+        lbl_loc: 'ప్రదేశం (లొకేషన్)',
+        lbl_srv: 'సర్వర్ & లింక్',
+        lbl_ping: 'పింగ్',
+        lbl_jitter: 'జిట్టర్',
+        lbl_dl: 'డౌన్‌లోడ్',
+        lbl_ul: 'అప్‌లోడ్',
+        lbl_chart: 'రియల్-టైమ్ స్పీడ్ గ్రాఫ్',
+        lbl_analysis: 'కనెక్షన్ విశ్లేషణ & సామర్థ్యం',
+        lbl_peak_dl: 'గరిష్ట డౌన్‌లోడ్',
+        lbl_peak_ul: 'గరిష్ట అప్‌లోడ్',
+        lbl_data: 'వాడిన డేటా',
+        lbl_stability: 'స్థిరత్వం / లాస్',
+        lbl_4k: '4K స్ట్రీమింగ్',
+        lbl_gaming: 'ఆన్‌లైన్ గేమింగ్',
+        lbl_video: 'HD వీడియో కాల్స్',
+        lbl_large: 'పెద్ద డౌన్‌లోడ్స్',
+        lbl_history: 'ఇటీవలి పరీక్షల చరిత్ర',
+        lbl_faq: 'ఇంటర్నెట్ స్పీడ్ గైడ్ & FAQ',
+        start: 'స్పీడ్ టెస్ట్ ప్రారంభించండి',
+        stop: 'ఆపండి',
+        live: 'లైవ్ టెస్ట్',
+        demo: 'డెమో మోడ్',
+        ready: 'సిద్ధం',
+        clear: 'చరిత్రను క్లియర్ చేయి',
+        copy: 'ఫలితం కాపీ చేయి',
+        about: 'మా గురించి',
+        privacy: 'ప్రైవసీ పాలసీ',
+        terms: 'నిబంధనలు',
+        faq1_q: 'మంచి డౌన్‌లోడ్ & అప్‌లోడ్ స్పీడ్ ఎంత ఉండాలి?',
+        faq1_a: 'HD స్ట్రీమింగ్ మరియు వీడియో కాల్స్‌కు 10–25 Mbps సరిపోతుంది. 4K స్ట్రీమింగ్ మరియు ఎక్కువ డివైజ్‌లకు 50–100+ Mbps ఉత్తమం. 10 Mbps కంటే ఎక్కువ అప్‌లోడ్ వేగవంతమైన షేరింగ్ ఇస్తుంది.',
+        faq2_q: 'పింగ్ (Ping) మరియు జిట్టర్ (Jitter) ఎందుకు ముఖ్యం?',
+        faq2_a: 'పింగ్ మిల్లీసెకన్లలో (ms) రెస్పాన్స్ టైమ్ చూపుతుంది—గేమింగ్‌కు 40 ms కంటే తక్కువ మంచిది. తక్కువ జిట్టర్ (<10 ms) వాయిస్ మరియు గేమ్ లాగ్‌ను తగ్గిస్తుంది.',
+        faq3_q: 'NetPulse ఖచ్చితమైన వేగాన్ని ఎలా కొలుస్తుంది?',
+        faq3_a: 'NetPulse ముందుగా బ్యాండ్‌విడ్త్ ప్రోబ్ చేసి స్ట్రీమ్‌లను సెట్ చేస్తుంది, ప్రారంభ TCP స్లో-స్టార్ట్‌ను తీసివేసి సమీప ఎడ్జ్ సర్వర్ నుండి ఖచ్చితమైన సగటును లెక్కిస్తుంది.',
+        faq4_q: 'నెమ్మదైన Wi-Fi లేదా 5G వేగాన్ని ఎలా పెంచాలి?',
+        faq4_a: '5 GHz Wi-Fi కు మారండి లేదా రౌటర్ దగ్గరకు వెళ్ళండి, బ్యాక్‌గ్రౌండ్ డౌన్‌లోడ్స్ ఆపండి, మోడెమ్/ఫోన్ రీస్టార్ట్ చేయండి.',
+      },
+      kn: {
+        subtitle: 'ಮಲ್ಟಿ-ಸ್ಟ್ರೀಮ್ ಇಂಟರ್ನೆಟ್ ವೇಗ ಮತ್ತು ಲೇಟೆನ್ಸಿ ಪರೀಕ್ಷೆ',
+        lbl_isp: 'ನೆಟ್‌ವರ್ಕ್ / ISP',
+        lbl_loc: 'ಸ್ಥಳ (ಲೊಕೇಶನ್)',
+        lbl_srv: 'ಸರ್ವರ್ ಮತ್ತು ಲಿಂಕ್',
+        lbl_ping: 'ಪಿಂಗ್',
+        lbl_jitter: 'ಜಿಟ್ಟರ್',
+        lbl_dl: 'ಡೌನ್‌ಲೋಡ್',
+        lbl_ul: 'ಅಪ್‌ಲೋಡ್',
+        lbl_chart: 'ರಿಯಲ್-ಟೈಮ್ ವೇಗ ಗ್ರಾಫ್',
+        lbl_analysis: 'ಸಂಪರ್ಕ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಸಿದ್ಧತೆ',
+        lbl_peak_dl: 'ಗರಿಷ್ಠ ಡೌನ್‌ಲೋಡ್',
+        lbl_peak_ul: 'ಗರಿಷ್ಠ ಅಪ್‌ಲೋಡ್',
+        lbl_data: 'ಬಳಸಿದ ಡೇಟಾ',
+        lbl_stability: 'ಸ್ಥಿರತೆ / ಲಾಸ್',
+        lbl_4k: '4K ಸ್ಟ್ರೀಮಿಂಗ್',
+        lbl_gaming: 'ಆನ್‌ಲೈನ್ ಗೇಮಿಂಗ್',
+        lbl_video: 'HD ವಿಡಿಯೋ ಕರೆಗಳು',
+        lbl_large: 'ದೊಡ್ಡ ಡೌನ್‌ಲೋಡ್‌ಗಳು',
+        lbl_history: 'ಇತ್ತೀಚಿನ ಪರೀಕ್ಷೆಗಳು',
+        lbl_faq: 'ಇಂಟರ್ನೆಟ್ ವೇಗ ಮಾರ್ಗದರ್ಶಿ',
+        start: 'ವೇಗ ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ',
+        stop: 'ನಿಲ್ಲಿಸಿ',
+        live: 'ಲೈವ್ ಪರೀಕ್ಷೆ',
+        demo: 'ಡೆಮೋ ಮೋಡ್',
+        ready: 'ಸಿದ್ಧ',
+        clear: 'ಇತಿಹಾಸ ಅಳಿಸಿ',
+        copy: 'ಫಲಿತಾಂಶ ಕಾಪಿ ಮಾಡಿ',
+        about: 'ನಮ್ಮ ಬಗ್ಗೆ',
+        privacy: 'ಗೌಪ್ಯತಾ ನೀತಿ',
+        terms: 'ನಿಯಮಗಳು',
+        faq1_q: 'ಉತ್ತಮ ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ವೇಗ ಎಷ್ಟಿರಬೇಕು?',
+        faq1_a: 'HD ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ವಿಡಿಯೋ ಕರೆಗಳಿಗೆ 10–25 Mbps ಸಾಕು. 4K ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ಹಲವು ಸಾಧನಗಳಿಗೆ 50–100+ Mbps ಉತ್ತಮ. 10 Mbps ಗಿಂತ ಹೆಚ್ಚಿನ ಅಪ್‌ಲೋಡ್ ವೇಗದ ಫೈಲ್ ಹಂಚಿಕೆ ನೀಡುತ್ತದೆ.',
+        faq2_q: 'ಪಿಂಗ್ (Ping) ಮತ್ತು ಜಿಟ್ಟರ್ (Jitter) ಏಕೆ ಮುಖ್ಯ?',
+        faq2_a: 'ಪಿಂಗ್ ಮಿಲಿಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ (ms) ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯ ತೋರಿಸುತ್ತದೆ—ಗೇಮಿಂಗ್‌ಗೆ 40 ms ಒಳಗಿದ್ದರೆ ಉತ್ತಮ. ಕಡಿಮೆ ಜಿಟ್ಟರ್ (<10 ms) ಕರೆಗಳಲ್ಲಿ ಅಡಚಣೆ ತಪ್ಪಿಸುತ್ತದೆ.',
+        faq3_q: 'NetPulse ನಿಖರವಾಗಿ ಹೇಗೆ ಅಳೆಯುತ್ತದೆ?',
+        faq3_a: 'NetPulse ಸಣ್ಣ ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್ ಪರೀಕ್ಷೆಯ ಮೂಲಕ ಸ್ಟ್ರೀಮ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ, ಆರಂಭಿಕ TCP ವಿಳಂಬವನ್ನು ತೆಗೆದುಹಾಕಿ ಹತ್ತಿರದ ಎಡ್ಜ್ ಸರ್ವರ್‌ನಿಂದ ನಿಖರ ಸರಾಸರಿ ಲೆಕ್ಕಹಾಕುತ್ತದೆ.',
+        faq4_q: 'ನಿಧಾನವಾದ Wi-Fi ಅಥವಾ 5G ವೇಗವನ್ನು ಹೇಗೆ ಸುಧಾರಿಸುವುದು?',
+        faq4_a: '5 GHz Wi-Fi ಗೆ ಬದಲಾಯಿಸಿ, ರೂಟರ್ ಹತ್ತಿರ ಇರಿ, ಹಿನ್ನೆಲೆ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ನಿಲ್ಲಿಸಿ ಅಥವಾ ಮೋಡೆಮ್/ಫೋನ್ ರೀಸ್ಟಾರ್ಟ್ ಮಾಡಿ.',
+      },
+      ml: {
+        subtitle: 'മൾട്ടി-സ്ട്രീം ഇന്റർനെറ്റ് സ്പീഡ് & ലേറ്റൻസി ടെസ്റ്റ്',
+        lbl_isp: 'നെറ്റ്‌വർക്ക് / ISP',
+        lbl_loc: 'സ്ഥലം (ലൊക്കേഷൻ)',
+        lbl_srv: 'സെർവർ & ലിങ്ക്',
+        lbl_ping: 'പിംഗ്',
+        lbl_jitter: 'ജിറ്റർ',
+        lbl_dl: 'ഡൗൺലോഡ്',
+        lbl_ul: 'അപ്‌ലോഡ്',
+        lbl_chart: 'തത്സമയ സ്പീഡ് ഗ്രാഫ്',
+        lbl_analysis: 'കണക്ഷൻ വിശകലനം',
+        lbl_peak_dl: 'പരമാവധി ഡൗൺലോഡ്',
+        lbl_peak_ul: 'പരമാവധി അപ്‌ലോഡ്',
+        lbl_data: 'ഉപയോഗിച്ച ഡാറ്റ',
+        lbl_stability: 'സ്ഥിരത / നഷ്ടം',
+        lbl_4k: '4K സ്ട്രീമിംഗ്',
+        lbl_gaming: 'ഓൺലൈನ್ ഗെയിമിംഗ്',
+        lbl_video: 'HD വീഡിയോ കോൾ',
+        lbl_large: 'വലിയ ഡൗൺലോഡുകൾ',
+        lbl_history: 'സമീപകാല ടെസ്റ്റുകൾ',
+        lbl_faq: 'ഇന്റർനെറ്റ് സ്പീഡ് ഗൈഡ് & FAQ',
+        start: 'സ്പീഡ് ടെസ്റ്റ് തുടങ്ങുക',
+        stop: 'നിർത്തുക',
+        live: 'ലൈവ് ടെസ്റ്റ്',
+        demo: 'ഡെമോ മോഡ്',
+        ready: 'തയ്യാർ',
+        clear: 'ചരിത്രം മായ്ക്കുക',
+        copy: 'ഫലം പകർത്തുക',
+        about: 'ഞങ്ങളെക്കുറിച്ച്',
+        privacy: 'സ്വകാര്യതാ നയം',
+        terms: 'നിബന്ധനകൾ',
+        faq1_q: 'നല്ല ഡൗൺലോഡ് & അപ്‌ലോഡ് വേഗത എത്രയാണ്?',
+        faq1_a: 'HD സ്ട്രീമിംഗിനും വീഡിയോ കോളുകൾക്കും 10–25 Mbps മതി. 4K സ്ട്രീമിംഗിനും കൂടുതൽ ഉപകരണങ്ങൾക്കും 50–100+ Mbps മികച്ചതാണ്. 10 Mbps-ന് മുകളിലുള്ള അപ്‌ലോഡ് വേഗതയേറിയ ഫയൽ പങ്കിടൽ നൽകുന്നു.',
+        faq2_q: 'പിംഗും (Ping) ജിറ്ററും (Jitter) എന്തുകൊണ്ട് പ്രധാനമാണ്?',
+        faq2_a: 'പിംഗ് മില്ലിസെക്കൻഡിൽ (ms) പ്രതികരണ സമയം കാണിക്കുന്നു—ഗെയിമിംഗിന് 40 ms-ൽ താഴെ മികച്ചതാണ്. കുറഞ്ഞ ജിറ്റർ (<10 ms) കോളുകളിലെ തടസ്സം ഒഴിവാക്കുന്നു.',
+        faq3_q: 'NetPulse എങ്ങനെയാണ് കൃത്യമായി അളക്കുന്നത്?',
+        faq3_a: 'NetPulse വേഗത്തിലുള്ള ബാൻഡ്‌വിഡ്ത്ത് പരിശോധനയിലൂടെ സ്ട്രീമുകൾ ക്രമീകരിച്ച്, തുടക്കത്തിലെ TCP കാലതാമസം ഒഴിവാക്കി അടുത്തുള്ള എഡ്ജ് സെർവറിൽ നിന്ന് കൃത്യമായ ശരാശരി കണക്കാക്കുന്നു.',
+        faq4_q: 'വേഗത കുറഞ്ഞ Wi-Fi അല്ലെങ്കിൽ 5G എങ്ങനെ മെച്ചപ്പെടുത്താം?',
+        faq4_a: '5 GHz Wi-Fi-യിലേക്ക് മാറുക, റൂട്ടറിന് അടുത്ത് നിൽക്കുക, പശ്ചാത്തല ഡൗൺലോഡുകൾ നിർത്തുക, അല്ലെങ്കിൽ മോഡം/ഫോൺ റീസ്റ്റാർಟ್ ചെയ്യുക.',
+      }
+    };
+
+    function applyLanguage(lang) {
+      const t = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      if (!isRunning) {
+        els.startBtnText.textContent = t.start;
+        els.phaseLabel.textContent = t.ready;
+      }
+      els.modeLiveBtn.textContent = t.live;
+      els.modeSimBtn.textContent = t.demo;
+      els.clearHistoryBtn.textContent = t.clear;
+      els.copyBtnText.textContent = t.copy;
+      modalEls.aboutBtn.textContent = t.about;
+      modalEls.privacyBtn.textContent = t.privacy;
+      modalEls.termsBtn.textContent = t.terms;
+      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    }
+
+    langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+    try {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang && i18n[savedLang]) {
+        langSelect.value = savedLang;
+        applyLanguage(savedLang);
+      }
+    } catch {}
 
     detectNetworkInfo();
     initChart();
