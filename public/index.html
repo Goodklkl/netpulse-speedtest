@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="93hqRe73Ij9U7c07WPWtDjP5kM4RgCQr1q_o1UqfAh0" /><meta charset="UTF-8" />
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="93hqRe73Ij9U7c07WPWtDjP5kM4RgCQr1q_o1UqfAh0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NetPulse — Accurate Internet Speed Test</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -345,7 +346,7 @@
     let isRunning = false;
     let abortController = null;
     let speedChart = null;
-    let hasLocalServer = false;
+
     let lastResult = null;
     let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0 };
 
@@ -399,28 +400,13 @@
       els.statusBanner.classList.add('hidden');
     });
 
-    async function detectBackend() {
-      if (!window.location.protocol.startsWith('http') || window.location.hostname === '') {
-        return false;
-      }
-      try {
-        const res = await fetch('/api/ping?probe=1', { cache: 'no-store' });
-        if (res.ok) {
-          hasLocalServer = true;
-          els.modeBadge.textContent = 'Node.js Server';
-          return true;
-        }
-      } catch {}
-      return false;
-    }
-
     function setMode(mode) {
       if (isRunning) return;
       testMode = mode;
       if (mode === 'live') {
         els.modeLiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
         els.modeSimBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200';
-        els.modeBadge.textContent = hasLocalServer ? 'Node.js Server' : 'Cloudflare Edge';
+        els.modeBadge.textContent = 'Cloudflare Edge';
       } else {
         els.modeSimBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
         els.modeLiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200';
@@ -547,14 +533,6 @@
     const sleep = (ms) => new Promise(res => setTimeout(res, ms));
 
     function getEndpoints() {
-      if (hasLocalServer) {
-        return {
-          name: 'Node.js Server',
-          pingUrl: () => `/api/ping?t=${performance.now()}`,
-          downUrl: (mb, idx) => `/api/download?mb=${mb}&s=${idx}&t=${Date.now()}`,
-          upUrl: () => `/api/upload?t=${Date.now()}`,
-        };
-      }
       return {
         name: 'Cloudflare Edge',
         pingUrl: () => `https://speed.cloudflare.com/__down?bytes=0&t=${performance.now()}`,
@@ -1022,9 +1000,12 @@
 
     async function detectNetworkInfo() {
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      const linkInfo = conn
-        ? `Link: ${(conn.effectiveType || 'unknown').toUpperCase()}${conn.type ? ' (' + conn.type + ')' : ''}`
-        : 'Link: Standard Browser';
+      let linkInfo = 'Link: High-Speed Browser';
+      if (conn) {
+        const eff = (conn.effectiveType || '').toLowerCase();
+        const speedLabel = eff === '4g' ? '4G / 5G' : (eff ? eff.toUpperCase() : 'High-Speed');
+        linkInfo = `Link: ${speedLabel}${conn.type ? ' (' + conn.type + ')' : ''}`;
+      }
       els.connTypeVal.textContent = linkInfo;
 
       try {
@@ -1043,19 +1024,17 @@
         const latLon = (meta.latitude && meta.longitude) ? `${Number(meta.latitude).toFixed(2)}, ${Number(meta.longitude).toFixed(2)}` : '';
         els.coordsVal.textContent = [latLon, tz].filter(Boolean).join(' • ') || (meta.postalCode ? `Postal: ${meta.postalCode}` : '--');
 
-        els.serverLocVal.textContent = hasLocalServer
-          ? 'Local Node.js Server'
-          : (meta.colo ? `Cloudflare Edge (${meta.colo})` : 'Cloudflare Edge');
+        els.serverLocVal.textContent = meta.colo ? `Cloudflare Edge (${meta.colo})` : 'Cloudflare Edge';
       } catch {
-        els.ispVal.textContent = hasLocalServer ? 'Local / Private Network' : 'Unavailable in Preview';
+        els.ispVal.textContent = 'Unavailable in Preview';
         els.ipVal.textContent = 'Connect internet for ISP lookup';
-        els.locationVal.textContent = hasLocalServer ? 'Local Host' : 'Unavailable';
+        els.locationVal.textContent = 'Unavailable';
         els.coordsVal.textContent = '--';
-        els.serverLocVal.textContent = hasLocalServer ? 'Local Node.js Server' : 'Demo / Offline';
+        els.serverLocVal.textContent = 'Demo / Offline';
       }
     }
 
-    detectBackend().then(() => detectNetworkInfo());
+    detectNetworkInfo();
     initChart();
     renderHistory();
   </script>
