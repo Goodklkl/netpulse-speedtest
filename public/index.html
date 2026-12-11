@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="93hqRe73Ij9U7c07WPWtDjP5kM4RgCQr1q_o1UqfAh0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="NetPulse" />
+  <link rel="manifest" href="/manifest.json" />
   <title>NetPulse — Accurate Internet Speed Test (Ping, Download &amp; Upload)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42a18 18 0 1 1 32 0' fill='none' stroke='%23020617' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 34l10-12' stroke='%23020617' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23020617'/%3E%3C/svg%3E" />
   <meta name="description" content="Test your 4G, 5G, Wi-Fi, and broadband internet speed accurately with NetPulse. Check real-time download, upload, ping, jitter, ISP, and connection readiness." />
@@ -94,6 +98,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <button id="installAppBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-xs font-medium text-cyan-300 hover:bg-cyan-500/25 transition" title="Install NetPulse App">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Install</span>
+        </button>
         <button id="themeToggleBtn" type="button" aria-label="Toggle Light/Dark Theme" class="bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-500/50 transition flex items-center gap-1.5">
           <i id="themeIconSun" data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
           <i id="themeIconMoon" data-lucide="moon" class="w-3.5 h-3.5 text-cyan-400 hidden"></i>
@@ -331,6 +339,23 @@
         </div>
       </div>
 
+      <!-- Live Ping & Packet Loss Monitor -->
+      <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <button id="livePingBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
+            <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+            <span id="livePingBtnText">Start Live Ping Monitor</span>
+          </button>
+          <span class="text-[11px] text-slate-400">Real-time ping, spikes &amp; packet loss for BGMI / Valorant</span>
+        </div>
+        <div id="livePingStats" class="hidden flex items-center gap-3 text-xs tabular-nums flex-wrap">
+          <span class="text-slate-400">Now: <strong id="lpNow" class="text-emerald-300">-- ms</strong></span>
+          <span class="text-slate-400">Avg: <strong id="lpAvg" class="text-cyan-300">-- ms</strong></span>
+          <span class="text-slate-400">Loss: <strong id="lpLoss" class="text-amber-300">0%</strong></span>
+          <span class="text-slate-400">Spikes: <strong id="lpSpikes" class="text-rose-300">0</strong></span>
+        </div>
+      </div>
+
       <!-- Gaming Ping & Bufferbloat -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
@@ -396,9 +421,30 @@
           <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
           <h2 data-i18n="lbl_history" class="text-sm font-semibold text-white">Recent Test History</h2>
         </div>
-        <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">
-          Clear History
-        </button>
+        <div class="flex items-center gap-3">
+          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 transition">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            Export CSV
+          </button>
+          <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">
+            Clear History
+          </button>
+        </div>
+      </div>
+
+      <div id="historyStatsBar" class="hidden grid grid-cols-3 gap-2.5 mb-4">
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/70 px-3 py-2">
+          <div class="text-[11px] text-slate-400">Avg Download</div>
+          <div id="histAvgDl" class="text-sm font-bold text-cyan-300 tabular-nums">-- Mbps</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/70 px-3 py-2">
+          <div class="text-[11px] text-slate-400">Best Download</div>
+          <div id="histBestDl" class="text-sm font-bold text-emerald-300 tabular-nums">-- Mbps</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/70 px-3 py-2">
+          <div class="text-[11px] text-slate-400">Avg Ping</div>
+          <div id="histAvgPing" class="text-sm font-bold text-amber-300 tabular-nums">-- ms</div>
+        </div>
       </div>
 
       <div class="overflow-x-auto">
@@ -484,7 +530,7 @@
     let speedChart = null;
 
     let lastResult = null;
-    let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, loadedPings: [] };
+    let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [] };
 
     const els = {
       modeLiveBtn: document.getElementById('modeLiveBtn'),
@@ -652,9 +698,20 @@
     }
 
     function renderHistory(items = loadHistory()) {
+      const statsBar = document.getElementById('historyStatsBar');
       if (!items.length) {
+        if (statsBar) statsBar.classList.add('hidden');
         els.historyBody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">No tests run yet. Click "Start Speed Test" above to begin.</td></tr>';
         return;
+      }
+      if (statsBar) {
+        statsBar.classList.remove('hidden');
+        const avgDl = items.reduce((a, b) => a + Number(b.download || 0), 0) / items.length;
+        const bestDl = Math.max(...items.map(b => Number(b.download || 0)));
+        const avgPing = items.reduce((a, b) => a + Number(b.ping || 0), 0) / items.length;
+        document.getElementById('histAvgDl').textContent = `${avgDl.toFixed(1)} Mbps`;
+        document.getElementById('histBestDl').textContent = `${bestDl.toFixed(1)} Mbps`;
+        document.getElementById('histAvgPing').textContent = `${Math.round(avgPing)} ms`;
       }
       els.historyBody.innerHTML = items.map(item => `
         <tr class="hover:bg-slate-800/30 transition">
@@ -733,6 +790,8 @@
       const diffs = jList.slice(1).map((v, idx) => Math.abs(v - jList[idx]));
       const jitter = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
 
+      const spikeThreshold = Math.max(truePing * 2.2, truePing + 40);
+      runMetrics.pingSpikes = samples.filter(v => v > spikeThreshold).length;
       return { ping: Math.max(1, Math.round(truePing)), jitter: Number(jitter.toFixed(1)) };
     }
 
@@ -975,7 +1034,7 @@
 
       els.startBtn.classList.add('pulse-active');
       els.startBtnText.textContent = 'Stop Test';
-      runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, loadedPings: [] };
+      runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [] };
       els.copyResultBtn.disabled = true;
       els.downloadCardBtn.disabled = true;
       els.whatsappShareBtn.disabled = true;
@@ -1111,7 +1170,7 @@
       els.peakDlVal.textContent = `${peakDl.toFixed(1)} Mbps`;
       els.peakUlVal.textContent = `${peakUl.toFixed(1)} Mbps`;
       els.dataUsedVal.textContent = `${mbUsed} MB`;
-      els.stabilityVal.textContent = `${100 - lossPct}% (${lossPct}% loss)`;
+      els.stabilityVal.textContent = `${100 - lossPct}% (${lossPct}% loss · ${runMetrics.pingSpikes || 0} spikes)`;
 
       setReadiness(els.readyStream, dl >= 25 ? 'Great' : dl >= 10 ? 'Good' : dl >= 5 ? 'Fair' : 'Limited');
       setReadiness(els.readyGaming, ping <= 35 && jitter <= 10 ? 'Great' : ping <= 70 ? 'Good' : ping <= 120 ? 'Fair' : 'Limited');
@@ -1687,6 +1746,94 @@
     detectNetworkInfo();
     initChart();
     renderHistory();
+
+    // Export History to CSV
+    document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+      const items = loadHistory();
+      if (!items.length) {
+        showBanner('No test history to export yet. Run a speed test first.', 'warn');
+        return;
+      }
+      const header = ['Time', 'Server', 'ISP', 'Location', 'Ping (ms)', 'Jitter (ms)', 'Download (Mbps)', 'Upload (Mbps)'];
+      const rows = items.map(r => [
+        r.time, r.mode, r.isp || '--', r.location || '--', r.ping, r.jitter, r.download, r.upload
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'netpulse-history.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Live Ping & Packet Loss Monitor
+    let livePingActive = false;
+    let livePingAbort = null;
+    const livePingBtn = document.getElementById('livePingBtn');
+    const livePingBtnText = document.getElementById('livePingBtnText');
+    const livePingStats = document.getElementById('livePingStats');
+
+    async function toggleLivePing() {
+      if (livePingActive) {
+        livePingActive = false;
+        livePingAbort?.abort();
+        livePingBtnText.textContent = 'Start Live Ping Monitor';
+        return;
+      }
+      if (isRunning) return;
+      livePingActive = true;
+      livePingAbort = new AbortController();
+      livePingBtnText.textContent = 'Stop Live Ping';
+      livePingStats.classList.remove('hidden');
+
+      const ep = getEndpoints();
+      const samples = [];
+      let total = 0;
+      let fails = 0;
+      let spikes = 0;
+
+      while (livePingActive && !livePingAbort.signal.aborted) {
+        total++;
+        try {
+          const dt = await probeSinglePing(ep.pingUrl(), livePingAbort.signal);
+          samples.push(dt);
+          if (samples.length > 30) samples.shift();
+          const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
+          if (samples.length >= 3 && dt > Math.max(avg * 2, avg + 35)) spikes++;
+          document.getElementById('lpNow').textContent = `${Math.round(dt)} ms`;
+          document.getElementById('lpAvg').textContent = `${Math.round(avg)} ms`;
+        } catch (e) {
+          if (e.name === 'AbortError') break;
+          fails++;
+          document.getElementById('lpNow').textContent = 'Lost';
+        }
+        const lossPct = Math.round((fails / total) * 100);
+        document.getElementById('lpLoss').textContent = `${lossPct}%`;
+        document.getElementById('lpSpikes').textContent = String(spikes);
+        await sleep(900);
+      }
+    }
+    livePingBtn?.addEventListener('click', toggleLivePing);
+
+    // PWA Install Prompt & Service Worker
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installAppBtn?.classList.remove('hidden');
+    });
+    installAppBtn?.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installAppBtn.classList.add('hidden');
+    });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>

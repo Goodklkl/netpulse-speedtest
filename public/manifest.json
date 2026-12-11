@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "NetPulse \u2014 Internet Speed Test",
+  "short_name": "NetPulse",
+  "description": "Accurate 4G, 5G, Wi-Fi & Broadband Speed Test with Ping, Jitter, Bufferbloat & Packet Loss.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#22d3ee",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
