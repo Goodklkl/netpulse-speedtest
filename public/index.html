@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="93hqRe73Ij9U7c07WPWtDjP5kM4RgCQr1q_o1UqfAh0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetPulse — Accurate Internet Speed Test</title>
+  <title>NetPulse — Accurate Internet Speed Test (Ping, Download &amp; Upload)</title>
+  <meta name="description" content="Test your 4G, 5G, Wi-Fi, and broadband internet speed accurately with NetPulse. Check real-time download, upload, ping, jitter, ISP, and connection readiness." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="NetPulse — Accurate Internet Speed Test" />
+  <meta property="og:description" content="Measure real-time download, upload, ping, and jitter across nearest edge servers." />
+  <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -334,6 +339,55 @@
         </table>
       </div>
     </section>
+
+    <!-- Speed Guide & FAQ (SEO & User Help) -->
+    <section id="faqSection" class="glass-card rounded-2xl p-5 sm:p-6 mt-8">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="help-circle" class="w-4 h-4 text-cyan-400"></i>
+        <h2 class="text-sm font-semibold text-white">Internet Speed Guide &amp; FAQ</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed text-slate-300">
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-white mb-1.5">What is a good Download &amp; Upload speed?</h3>
+          <p class="text-slate-400">For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-white mb-1.5">Why do Ping and Jitter matter?</h3>
+          <p class="text-slate-400">Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (&lt;10 ms) prevents voice stutter and lag spikes.</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-white mb-1.5">How does NetPulse measure accurately?</h3>
+          <p class="text-slate-400">NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-white mb-1.5">How can I improve slow Wi-Fi or 5G speed?</h3>
+          <p class="text-slate-400">Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with About, Privacy Policy & Terms -->
+    <footer class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+      <div>© 2026 NetPulse Speed Test. Free network diagnostics tool.</div>
+      <div class="flex items-center gap-5">
+        <button id="openAboutBtn" type="button" class="hover:text-cyan-300 transition">About</button>
+        <button id="openPrivacyBtn" type="button" class="hover:text-cyan-300 transition">Privacy Policy</button>
+        <button id="openTermsBtn" type="button" class="hover:text-cyan-300 transition">Terms</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Info Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 border border-slate-700/70 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modalTitle" class="text-base font-bold text-white"></h3>
+        <button id="closeModalBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="text-xs leading-relaxed text-slate-300 space-y-2.5"></div>
+    </div>
   </div>
 
   <script>
@@ -1033,6 +1087,47 @@
         els.serverLocVal.textContent = 'Demo / Offline';
       }
     }
+
+    const modalEls = {
+      modal: document.getElementById('infoModal'),
+      title: document.getElementById('modalTitle'),
+      body: document.getElementById('modalBody'),
+      closeBtn: document.getElementById('closeModalBtn'),
+      aboutBtn: document.getElementById('openAboutBtn'),
+      privacyBtn: document.getElementById('openPrivacyBtn'),
+      termsBtn: document.getElementById('openTermsBtn'),
+    };
+
+    const modalContent = {
+      about: {
+        title: 'About NetPulse',
+        html: '<p>NetPulse is a lightweight, browser-based internet speed and latency analyzer designed to measure Download, Upload, Ping, Jitter, and ISP network details accurately across mobile (4G/5G) and broadband connections.</p><p>Unlike single-file tests, NetPulse uses adaptive multi-stream transfers and trimmed-mean sampling to reflect real-world throughput.</p>',
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        html: '<p>NetPulse respects your privacy. Speed test results and recent test history are stored only locally in your browser (localStorage) and can be cleared anytime with one click.</p><p>During a test, your IP address and ISP metadata are queried solely to display your active network and nearest edge server. We do not sell or share personal browsing data.</p>',
+      },
+      terms: {
+        title: 'Terms of Use',
+        html: '<p>NetPulse is provided free of charge for informational and network diagnostic purposes. Speed results may vary depending on network congestion, Wi-Fi signal strength, device hardware, and edge server distance.</p>',
+      },
+    };
+
+    function openInfoModal(key) {
+      const data = modalContent[key];
+      if (!data) return;
+      modalEls.title.textContent = data.title;
+      modalEls.body.innerHTML = data.html;
+      modalEls.modal.classList.remove('hidden');
+    }
+
+    modalEls.aboutBtn.addEventListener('click', () => openInfoModal('about'));
+    modalEls.privacyBtn.addEventListener('click', () => openInfoModal('privacy'));
+    modalEls.termsBtn.addEventListener('click', () => openInfoModal('terms'));
+    modalEls.closeBtn.addEventListener('click', () => modalEls.modal.classList.add('hidden'));
+    modalEls.modal.addEventListener('click', (e) => {
+      if (e.target === modalEls.modal) modalEls.modal.classList.add('hidden');
+    });
 
     detectNetworkInfo();
     initChart();
