@@ -1,4238 +1,1137 @@
-&lt;!DOCTYPE html&gt;
-
-&lt;html lang=&quot;en&quot;&gt;
-
-&lt;head&gt;
-
-  &lt;meta charset=&quot;UTF-8&quot; /&gt;
-
-  &lt;meta name=&quot;google-site-verification&quot; content=&quot;93hqRe73Ij9U7c07WPWtDjP5kM4RgCQr1q_o1UqfAh0&quot; /&gt;
-
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
-
-  &lt;meta name=&quot;theme-color&quot; content=&quot;#020617&quot; /&gt;
-
-  &lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot; /&gt;
-
-  &lt;meta name=&quot;apple-mobile-web-app-title&quot; content=&quot;NetPulse&quot; /&gt;
-
-  &lt;link rel=&quot;manifest&quot; href=&quot;/manifest.json&quot; /&gt;
-
-  &lt;title&gt;NetPulse — Accurate Internet Speed Test (Ping, Download &amp;amp; Upload)&lt;/title&gt;
-
-  &lt;link id=&quot;dynamicFavicon&quot; rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g&#39; x1=&#39;0&#39; y1=&#39;0&#39; x2=&#39;1&#39; y2=&#39;1&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%2322d3ee&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%232563eb&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=&#39;32&#39; cy=&#39;32&#39; r=&#39;24&#39; fill=&#39;url(%23g)&#39;/%3E%3Cpath d=&#39;M20 39a13 13 0 1 1 24 0&#39; fill=&#39;none&#39; stroke=&#39;%23020617&#39; stroke-width=&#39;4.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M32 33l8-9&#39; stroke=&#39;%23020617&#39; stroke-width=&#39;4.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;33&#39; r=&#39;3.5&#39; fill=&#39;%23020617&#39;/%3E%3C/svg%3E&quot; /&gt;
-
-  &lt;meta name=&quot;description&quot; content=&quot;Test your 4G, 5G, Wi-Fi, and broadband internet speed accurately with NetPulse. Check real-time download, upload, ping, jitter, ISP, and connection readiness.&quot; /&gt;
-
-  &lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot; /&gt;
-
-  &lt;meta property=&quot;og:title&quot; content=&quot;NetPulse — Accurate Internet Speed Test&quot; /&gt;
-
-  &lt;meta property=&quot;og:description&quot; content=&quot;Measure real-time download, upload, ping, and jitter across nearest edge servers.&quot; /&gt;
-
-  &lt;meta property=&quot;og:type&quot; content=&quot;website&quot; /&gt;
-
-  &lt;script src=&quot;https://cdn.tailwindcss.com/3.4.17&quot;&gt;&lt;/script&gt;
-
-  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js&quot;&gt;&lt;/script&gt;
-
-  &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
-
-  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
-
-  &lt;style&gt;
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="93hqRe73Ij9U7c07WPWtDjP5kM4RgCQr1q_o1UqfAh0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse — Accurate Internet Speed Test (Ping, Download &amp; Upload)</title>
+  <meta name="description" content="Test your 4G, 5G, Wi-Fi, and broadband internet speed accurately with NetPulse. Check real-time download, upload, ping, jitter, ISP, and connection readiness." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="NetPulse — Accurate Internet Speed Test" />
+  <meta property="og:description" content="Measure real-time download, upload, ping, and jitter across nearest edge servers." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
     body {
-
-      font-family: &#39;Inter&#39;, system-ui, -apple-system, sans-serif;
-
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at 50% 0%, #0f172a 0%, #020617 70%);
-
       color: #f8fafc;
-
       min-height: 100vh;
-
     }
-
     .glass-card {
-
       background: rgba(15, 23, 42, 0.72);
-
       backdrop-filter: blur(12px);
-
       border: 1px solid rgba(148, 163, 184, 0.14);
-
     }
-
     .gauge-arc {
-
       transition: stroke-dashoffset 0.16s ease-out, stroke 0.25s ease;
-
     }
-
     @keyframes pulse-ring {
-
       0% { transform: scale(0.96); opacity: 0.65; }
-
       70% { transform: scale(1.06); opacity: 0; }
-
       100% { transform: scale(1.06); opacity: 0; }
-
     }
-
     .pulse-active::before {
-
-      content: &#39;&#39;;
-
+      content: '';
       position: absolute;
-
       inset: -8px;
-
       border-radius: 9999px;
-
       border: 2px solid #22d3ee;
-
       animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-
     }
-
-    body.light-mode {
-
-      background: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 80%);
-
-      color: #0f172a;
-
-    }
-
-    body.light-mode .glass-card {
-
-      background: rgba(255, 255, 255, 0.88);
-
-      border-color: rgba(15, 23, 42, 0.1);
-
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-
-    }
-
-    body.light-mode .text-white { color: #0f172a !important; }
-
-    body.light-mode .text-slate-200 { color: #1e293b !important; }
-
-    body.light-mode .text-slate-300 { color: #334155 !important; }
-
-    body.light-mode .text-slate-400 { color: #475569 !important; }
-
-    body.light-mode .text-slate-500 { color: #64748b !important; }
-
-    body.light-mode .bg-slate-900\/90,
-
-    body.light-mode .bg-slate-900\/60,
-
-    body.light-mode .bg-slate-900\/50,
-
-    body.light-mode .bg-slate-900\/40 {
-
-      background-color: rgba(241, 245, 249, 0.9) !important;
-
-      border-color: rgba(15, 23, 42, 0.1) !important;
-
-    }
-
-    body.light-mode .bg-slate-800 {
-
-      background-color: #e2e8f0 !important;
-
-      color: #1e293b !important;
-
-    }
-
-    body.light-mode .border-slate-800,
-
-    body.light-mode .border-slate-800\/80,
-
-    body.light-mode .border-slate-800\/60 {
-
-      border-color: rgba(15, 23, 42, 0.1) !important;
-
-    }
-
-    body.light-mode .text-cyan-300 { color: #0284c7 !important; }
-
-    body.light-mode .text-emerald-300 { color: #059669 !important; }
-
-    body.light-mode .text-purple-300 { color: #7c3aed !important; }
-
-    body.light-mode .text-amber-300 { color: #d97706 !important; }
-
-  &lt;/style&gt;
-
-&lt;/head&gt;
-
-&lt;body class=&quot;antialiased selection:bg-cyan-500/30 selection:text-cyan-200&quot;&gt;
-
-  &lt;div class=&quot;max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10&quot;&gt;
-
-    &lt;!-- Header --&gt;
-
-    &lt;header class=&quot;flex flex-wrap items-center justify-between gap-4 mb-8&quot;&gt;
-
-      &lt;div class=&quot;flex items-center gap-3&quot;&gt;
-
-        &lt;div class=&quot;w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20&quot;&gt;
-
-          &lt;i data-lucide=&quot;gauge&quot; class=&quot;w-5 h-5 text-slate-950&quot;&gt;&lt;/i&gt;
-
-        &lt;/div&gt;
-
-        &lt;div&gt;
-
-          &lt;h1 class=&quot;text-xl font-bold tracking-tight text-white&quot;&gt;NetPulse&lt;/h1&gt;
-
-          &lt;p data-i18n=&quot;subtitle&quot; class=&quot;text-xs text-slate-400&quot;&gt;Multi-Stream Speed &amp;amp; Latency Analyzer&lt;/p&gt;
-
-        &lt;/div&gt;
-
-      &lt;/div&gt;
-
-
-
-      <div class="flex flex-wrap items-center gap-2">
-
-        <a id="downloadApkBtn" href="https://github.com/Goodklkl/netpulse-android/releases/latest/download/NetPulse-SpeedTest.apk" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition" title="Download Android APK (24x7 Live Speed)">
-
-          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-
-          <span class="hidden sm:inline">Android APK</span>
-
-        </a>
-
-        <button id="miniWidgetBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-medium text-slate-200 hover:border-cyan-500/50 transition" title="Floating Mini Speed Window">
-
-          <i data-lucide="picture-in-picture-2" class="w-3.5 h-3.5 text-cyan-400"></i>
-
-          <span class="hidden sm:inline">Mini Widget</span>
-
-        </button>
-
-        <button id="installAppBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-xs font-medium text-cyan-300 hover:bg-cyan-500/25 transition" title="Install NetPulse App">
-
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-
-          <span class="hidden sm:inline">Install</span>
-
-        </button>
-
-        <button id="themeToggleBtn" type="button" aria-label="Toggle Light/Dark Theme" class="bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-500/50 transition flex items-center gap-1.5">
-
-          <i id="themeIconSun" data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
-
-          <i id="themeIconMoon" data-lucide="moon" class="w-3.5 h-3.5 text-cyan-400 hidden"></i>
-
-        </button>
-
-        <select id="langSelect" aria-label="Language" class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-500/50 cursor-pointer">
-
-          <option value="en">English</option>
-
-          <option value="hi">हिन्दी (Hindi)</option>
-
-          <option value="ta">தமிழ் (Tamil)</option>
-
-          <option value="te">తెలుగు (Telugu)</option>
-
-          <option value="kn">ಕನ್ನಡ (Kannada)</option>
-
-          <option value="ml">മലയാളം (Malayalam)</option>
-
-        </select>
-
-        <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-1">
-
-          <button id="modeLiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-
-            Live Test
-
-          </button>
-
-          <button id="modeSimBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200">
-
-            Demo Mode
-
-          </button>
-
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <i data-lucide="gauge" class="w-5 h-5 text-slate-950"></i>
         </div>
-
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white">NetPulse</h1>
+          <p class="text-xs text-slate-400">Multi-Stream Speed &amp; Latency Analyzer</p>
+        </div>
       </div>
 
+      <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-1">
+        <button id="modeLiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+          Live Test
+        </button>
+        <button id="modeSimBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200">
+          Demo Mode
+        </button>
+      </div>
     </header>
 
-
-
     <!-- Status Banner -->
-
     <div id="statusBanner" class="hidden mb-6 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3 border">
-
       <div class="flex items-center gap-2.5">
-
         <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-
         <span id="statusBannerText"></span>
-
       </div>
-
       <button id="dismissBannerBtn" type="button" class="text-xs underline opacity-80 hover:opacity-100">Dismiss</button>
-
     </div>
-
-
 
     <!-- Network & Location Info -->
-
     <div class="glass-card rounded-2xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-
       <div class="flex items-center gap-3">
-
         <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
-
           <i data-lucide="wifi" class="w-4 h-4 text-cyan-400"></i>
-
         </div>
-
         <div class="min-w-0">
-
-          <div data-i18n="lbl_isp" class="text-[11px] uppercase tracking-wider text-slate-400">Network / ISP</div>
-
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Network / ISP</div>
           <div id="ispVal" class="text-sm font-semibold text-white truncate">Detecting...</div>
-
           <div id="ipVal" class="text-[11px] text-slate-500 truncate">--</div>
-
         </div>
-
       </div>
 
-
-
       <div class="flex items-center gap-3">
-
         <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-
           <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
-
         </div>
-
         <div class="min-w-0">
-
-          <div data-i18n="lbl_loc" class="text-[11px] uppercase tracking-wider text-slate-400">Operating Location</div>
-
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Operating Location</div>
           <div id="locationVal" class="text-sm font-semibold text-white truncate">Detecting...</div>
-
           <div id="coordsVal" class="text-[11px] text-slate-500 truncate">--</div>
-
         </div>
-
       </div>
-
-
 
       <div class="flex items-center gap-3">
-
         <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
-
           <i data-lucide="server" class="w-4 h-4 text-purple-400"></i>
-
         </div>
-
         <div class="min-w-0">
-
-          <div data-i18n="lbl_srv" class="text-[11px] uppercase tracking-wider text-slate-400">Server &amp; Link</div>
-
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Server &amp; Link</div>
           <div id="serverLocVal" class="text-sm font-semibold text-white truncate">Detecting...</div>
-
           <div id="connTypeVal" class="text-[11px] text-slate-500 truncate">--</div>
-
         </div>
-
       </div>
-
     </div>
-
-
 
     <!-- Main Dashboard Grid -->
-
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-
       <!-- Left: Speedometer & Start Control -->
-
       <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col items-center justify-between">
-
         <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-2">
-
           <span id="phaseLabel" class="uppercase tracking-wider font-semibold text-cyan-400">Ready</span>
-
           <span id="modeBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Cloudflare Edge</span>
-
         </div>
-
-
 
         <!-- SVG Gauge -->
-
         <div class="relative w-64 h-52 flex items-center justify-center my-2">
-
           <svg viewBox="0 0 240 200" class="w-full h-full overflow-visible">
-
             <defs>
-
               <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-
                 <stop offset="0%" stop-color="#22d3ee" />
-
                 <stop offset="55%" stop-color="#3b82f6" />
-
                 <stop offset="100%" stop-color="#a855f7" />
-
               </linearGradient>
-
             </defs>
-
             <path
-
               d="M 42 158 A 90 90 0 1 1 198 158"
-
               fill="none"
-
               stroke="rgba(148, 163, 184, 0.16)"
-
               stroke-width="14"
-
               stroke-linecap="round"
-
             />
-
             <path
-
               id="gaugeArc"
-
               class="gauge-arc"
-
               d="M 42 158 A 90 90 0 1 1 198 158"
-
               fill="none"
-
               stroke="url(#gaugeGrad)"
-
               stroke-width="14"
-
               stroke-linecap="round"
-
               stroke-dasharray="377"
-
               stroke-dashoffset="377"
-
             />
-
           </svg>
-
           <div class="absolute inset-0 flex flex-col items-center justify-center pt-4">
-
             <span id="mainSpeedValue" class="text-5xl font-extrabold tracking-tight text-white tabular-nums">0.0</span>
-
             <span id="mainSpeedUnit" class="text-xs font-semibold uppercase tracking-widest text-slate-400 mt-1">Mbps</span>
-
           </div>
-
         </div>
-
-
 
         <!-- Scale labels -->
-
         <div class="w-52 flex justify-between text-[11px] text-slate-500 -mt-3 mb-5">
-
           <span>0</span>
-
           <span>50</span>
-
           <span>100</span>
-
           <span>250</span>
-
           <span>500+</span>
-
         </div>
-
-
 
         <!-- Start / Stop Button -->
-
         <button
-
           id="startBtn"
-
           type="button"
-
           class="relative w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 active:scale-[0.99] transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2"
-
         >
-
           <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-
           <span id="startBtnText">Start Speed Test</span>
-
         </button>
 
-
-
         <p class="text-[11px] text-slate-500 text-center mt-3 leading-relaxed">
-
           Uses 4 parallel streams over an 8s window (discarding TCP slow-start) for accurate throughput measurement.
-
         </p>
-
       </div>
-
-
 
       <!-- Right: Metrics & Live Chart -->
-
       <div class="lg:col-span-7 flex flex-col gap-6">
-
         <!-- 4 Metric Cards -->
-
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-
           <div class="glass-card rounded-2xl p-4">
-
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-
-              <span data-i18n="lbl_ping">Ping</span>
-
+              <span>Ping</span>
               <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-400"></i>
-
             </div>
-
             <div class="text-2xl font-bold text-white tabular-nums" id="pingVal">--</div>
-
             <div class="text-[11px] text-slate-500">ms</div>
-
           </div>
 
-
-
           <div class="glass-card rounded-2xl p-4">
-
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-
-              <span data-i18n="lbl_jitter">Jitter</span>
-
+              <span>Jitter</span>
               <i data-lucide="waves" class="w-3.5 h-3.5 text-amber-400"></i>
-
             </div>
-
             <div class="text-2xl font-bold text-white tabular-nums" id="jitterVal">--</div>
-
             <div class="text-[11px] text-slate-500">ms</div>
-
           </div>
 
-
-
           <div class="glass-card rounded-2xl p-4">
-
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-
-              <span data-i18n="lbl_dl">Download</span>
-
+              <span>Download</span>
               <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5 text-cyan-400"></i>
-
             </div>
-
             <div class="text-2xl font-bold text-white tabular-nums" id="downloadVal">--</div>
-
             <div class="text-[11px] text-slate-500">Mbps</div>
-
           </div>
-
-
 
           <div class="glass-card rounded-2xl p-4">
-
             <div class="flex items-center justify-between text-slate-400 text-xs mb-1.5">
-
-              <span data-i18n="lbl_ul">Upload</span>
-
+              <span>Upload</span>
               <i data-lucide="arrow-up-circle" class="w-3.5 h-3.5 text-purple-400"></i>
-
             </div>
-
             <div class="text-2xl font-bold text-white tabular-nums" id="uploadVal">--</div>
-
             <div class="text-[11px] text-slate-500">Mbps</div>
-
           </div>
-
         </div>
-
-
 
         <!-- Live Speed Chart -->
-
         <div class="glass-card rounded-2xl p-5 flex-1 flex flex-col">
-
           <div class="flex items-center justify-between mb-3">
-
-            <h2 data-i18n="lbl_chart" class="text-sm font-semibold text-slate-200">Real-Time Throughput</h2>
-
+            <h2 class="text-sm font-semibold text-slate-200">Real-Time Throughput</h2>
             <div class="flex items-center gap-4 text-xs text-slate-400">
-
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>Download</span>
-
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span>Upload</span>
-
             </div>
-
           </div>
-
           <div class="relative h-56 w-full">
-
             <canvas id="speedChart"></canvas>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
 
-
-
     <!-- Detailed Analysis & Readiness -->
-
     <section class="glass-card rounded-2xl p-5 sm:p-6 mb-8">
-
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-
         <div class="flex items-center gap-2">
-
           <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
-
-          <h2 data-i18n="lbl_analysis" class="text-sm font-semibold text-white">Connection Analysis &amp; Readiness</h2>
-
+          <h2 class="text-sm font-semibold text-white">Connection Analysis &amp; Readiness</h2>
         </div>
-
         <div class="flex items-center gap-2">
-
           <span id="qualityBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400">Run a test to analyze</span>
-
-          <button id="downloadCardBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center gap-1.5 disabled:opacity-40" disabled>
-
-            <i data-lucide="image" class="w-3.5 h-3.5"></i>
-
-            <span data-i18n="btn_card" id="downloadCardText">Save Card</span>
-
-          </button>
-
-          <button id="whatsappShareBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1.5 disabled:opacity-40" disabled>
-
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-
-            <span data-i18n="btn_wa" id="whatsappBtnText">WhatsApp</span>
-
-          </button>
-
           <button id="copyResultBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 disabled:opacity-40" disabled>
-
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-
             <span id="copyBtnText">Copy Result</span>
-
           </button>
-
         </div>
-
       </div>
-
-
 
       <!-- Extra Telemetry Row -->
-
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-
-          <div data-i18n="lbl_peak_dl" class="text-[11px] text-slate-400">Peak Download</div>
-
+          <div class="text-[11px] text-slate-400">Peak Download</div>
           <div id="peakDlVal" class="text-base font-bold text-cyan-300 tabular-nums mt-0.5">-- Mbps</div>
-
         </div>
-
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-
-          <div data-i18n="lbl_peak_ul" class="text-[11px] text-slate-400">Peak Upload</div>
-
+          <div class="text-[11px] text-slate-400">Peak Upload</div>
           <div id="peakUlVal" class="text-base font-bold text-purple-300 tabular-nums mt-0.5">-- Mbps</div>
-
         </div>
-
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-
-          <div data-i18n="lbl_data" class="text-[11px] text-slate-400">Data Transferred</div>
-
+          <div class="text-[11px] text-slate-400">Data Transferred</div>
           <div id="dataUsedVal" class="text-base font-bold text-slate-200 tabular-nums mt-0.5">-- MB</div>
-
         </div>
-
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3">
-
-          <div data-i18n="lbl_stability" class="text-[11px] text-slate-400">Stability / Loss</div>
-
+          <div class="text-[11px] text-slate-400">Stability / Loss</div>
           <div id="stabilityVal" class="text-base font-bold text-emerald-300 tabular-nums mt-0.5">--</div>
-
         </div>
-
       </div>
-
-
-
-      <!-- Live Ping & Packet Loss Monitor -->
-
-      <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-
-        <div class="flex items-center gap-3 flex-wrap">
-
-          <button id="livePingBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
-
-            <i data-lucide="radar" class="w-3.5 h-3.5"></i>
-
-            <span id="livePingBtnText">Live Ping Monitor</span>
-
-          </button>
-
-          <button id="liveSpeedBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25 transition">
-
-            <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-
-            <span id="liveSpeedBtnText">Live Speed Monitor</span>
-
-          </button>
-
-          <button id="notifySpeedBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-slate-200 hover:border-cyan-500/40 transition" title="Show live speed in phone notification">
-
-            <i data-lucide="bell" class="w-3.5 h-3.5 text-amber-400"></i>
-
-            <span id="notifySpeedBtnText">Notify: Off</span>
-
-          </button>
-
-          <span class="text-[11px] text-slate-400">Continuous ping, speed &amp; packet loss</span>
-
-        </div>
-
-        <div id="livePingStats" class="hidden flex items-center gap-3 text-xs tabular-nums flex-wrap">
-
-          <span class="text-slate-400">Speed: <strong id="lsNow" class="text-cyan-300">-- Mbps</strong></span>
-
-          <span class="text-slate-400">Ping: <strong id="lpNow" class="text-emerald-300">-- ms</strong></span>
-
-          <span class="text-slate-400">Avg: <strong id="lpAvg" class="text-slate-200">-- ms</strong></span>
-
-          <span class="text-slate-400">Loss: <strong id="lpLoss" class="text-amber-300">0%</strong></span>
-
-          <span class="text-slate-400">Spikes: <strong id="lpSpikes" class="text-rose-300">0</strong></span>
-
-        </div>
-
-      </div>
-
-
-
-      <!-- Gaming Ping & Bufferbloat -->
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-
-        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
-
-          <div>
-
-            <div data-i18n="lbl_bloat" class="text-[11px] text-slate-400">Loaded Ping / Bufferbloat</div>
-
-            <div id="loadedPingVal" class="text-sm font-bold text-slate-200 tabular-nums mt-0.5">-- ms</div>
-
-          </div>
-
-          <span id="bloatGrade" class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-400">--</span>
-
-        </div>
-
-        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
-
-          <div>
-
-            <div data-i18n="lbl_bgmi" class="text-[11px] text-slate-400">BGMI / Free Fire</div>
-
-            <div id="bgmiStatus" class="text-sm font-bold text-slate-200 mt-0.5">--</div>
-
-          </div>
-
-          <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400"></i>
-
-        </div>
-
-        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
-
-          <div>
-
-            <div data-i18n="lbl_valorant" class="text-[11px] text-slate-400">Valorant / PC Gaming</div>
-
-            <div id="valorantStatus" class="text-sm font-bold text-slate-200 mt-0.5">--</div>
-
-          </div>
-
-          <i data-lucide="monitor" class="w-4 h-4 text-purple-400"></i>
-
-        </div>
-
-      </div>
-
-
 
       <!-- Use-Case Readiness -->
-
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
-
           <div class="flex items-center gap-2 text-xs text-slate-300">
-
             <i data-lucide="tv" class="w-3.5 h-3.5 text-slate-400"></i>
-
-            <span data-i18n="lbl_4k">4K Streaming</span>
-
+            <span>4K Streaming</span>
           </div>
-
           <span id="readyStream" class="text-xs font-semibold text-slate-500">--</span>
-
         </div>
-
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
-
           <div class="flex items-center gap-2 text-xs text-slate-300">
-
             <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-slate-400"></i>
-
-            <span data-i18n="lbl_gaming">Online Gaming</span>
-
+            <span>Online Gaming</span>
           </div>
-
           <span id="readyGaming" class="text-xs font-semibold text-slate-500">--</span>
-
         </div>
-
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
-
           <div class="flex items-center gap-2 text-xs text-slate-300">
-
             <i data-lucide="video" class="w-3.5 h-3.5 text-slate-400"></i>
-
-            <span data-i18n="lbl_video">HD Video Calls</span>
-
+            <span>HD Video Calls</span>
           </div>
-
           <span id="readyVideo" class="text-xs font-semibold text-slate-500">--</span>
-
         </div>
-
         <div class="rounded-xl bg-slate-900/40 border border-slate-800/60 p-3 flex items-center justify-between">
-
           <div class="flex items-center gap-2 text-xs text-slate-300">
-
             <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i>
-
-            <span data-i18n="lbl_large">Large Downloads</span>
-
+            <span>Large Downloads</span>
           </div>
-
           <span id="readyDownload" class="text-xs font-semibold text-slate-500">--</span>
-
         </div>
-
       </div>
-
     </section>
-
-
 
     <!-- Test History -->
-
     <section class="glass-card rounded-2xl p-5 sm:p-6">
-
       <div class="flex items-center justify-between mb-4">
-
         <div class="flex items-center gap-2">
-
           <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
-
-          <h2 data-i18n="lbl_history" class="text-sm font-semibold text-white">Recent Test History</h2>
-
+          <h2 class="text-sm font-semibold text-white">Recent Test History</h2>
         </div>
-
-        <div class="flex items-center gap-3">
-
-          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 transition">
-
-            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-
-            Export CSV
-
-          </button>
-
-          <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">
-
-            Clear History
-
-          </button>
-
-        </div>
-
+        <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">
+          Clear History
+        </button>
       </div>
-
-
-
-      <div id="historyStatsBar" class="hidden grid grid-cols-3 gap-2.5 mb-4">
-
-        <div class="rounded-xl bg-slate-900/50 border border-slate-800/70 px-3 py-2">
-
-          <div class="text-[11px] text-slate-400">Avg Download</div>
-
-          <div id="histAvgDl" class="text-sm font-bold text-cyan-300 tabular-nums">-- Mbps</div>
-
-        </div>
-
-        <div class="rounded-xl bg-slate-900/50 border border-slate-800/70 px-3 py-2">
-
-          <div class="text-[11px] text-slate-400">Best Download</div>
-
-          <div id="histBestDl" class="text-sm font-bold text-emerald-300 tabular-nums">-- Mbps</div>
-
-        </div>
-
-        <div class="rounded-xl bg-slate-900/50 border border-slate-800/70 px-3 py-2">
-
-          <div class="text-[11px] text-slate-400">Avg Ping</div>
-
-          <div id="histAvgPing" class="text-sm font-bold text-amber-300 tabular-nums">-- ms</div>
-
-        </div>
-
-      </div>
-
-
 
       <div class="overflow-x-auto">
-
         <table class="w-full text-left text-sm">
-
           <thead>
-
             <tr class="border-b border-slate-800 text-xs uppercase text-slate-400">
-
               <th class="py-2.5 pr-4 font-medium">Time</th>
-
               <th class="py-2.5 px-4 font-medium">Server</th>
-
               <th class="py-2.5 px-4 font-medium text-right">Ping</th>
-
               <th class="py-2.5 px-4 font-medium text-right">Jitter</th>
-
               <th class="py-2.5 px-4 font-medium text-right">Download</th>
-
               <th class="py-2.5 pl-4 font-medium text-right">Upload</th>
-
             </tr>
-
           </thead>
-
           <tbody id="historyBody" class="divide-y divide-slate-800/60 text-slate-300">
-
             <tr>
-
               <td colspan="6" class="py-6 text-center text-xs text-slate-500">No tests run yet. Click "Start Speed Test" above to begin.</td>
-
             </tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </section>
-
-
 
     <!-- Speed Guide & FAQ (SEO & User Help) -->
-
     <section id="faqSection" class="glass-card rounded-2xl p-5 sm:p-6 mt-8">
-
       <div class="flex items-center gap-2 mb-4">
-
         <i data-lucide="help-circle" class="w-4 h-4 text-cyan-400"></i>
-
-        <h2 data-i18n="lbl_faq" class="text-sm font-semibold text-white">Internet Speed Guide &amp; FAQ</h2>
-
+        <h2 class="text-sm font-semibold text-white">Internet Speed Guide &amp; FAQ</h2>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed text-slate-300">
-
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-
-          <h3 data-i18n="faq1_q" class="font-semibold text-white mb-1.5">What is a good Download &amp; Upload speed?</h3>
-
-          <p data-i18n="faq1_a" class="text-slate-400">For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.</p>
-
+          <h3 class="font-semibold text-white mb-1.5">What is a good Download &amp; Upload speed?</h3>
+          <p class="text-slate-400">For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.</p>
         </div>
-
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-
-          <h3 data-i18n="faq2_q" class="font-semibold text-white mb-1.5">Why do Ping and Jitter matter?</h3>
-
-          <p data-i18n="faq2_a" class="text-slate-400">Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (&lt;10 ms) prevents voice stutter and lag spikes.</p>
-
+          <h3 class="font-semibold text-white mb-1.5">Why do Ping and Jitter matter?</h3>
+          <p class="text-slate-400">Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (&lt;10 ms) prevents voice stutter and lag spikes.</p>
         </div>
-
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-
-          <h3 data-i18n="faq3_q" class="font-semibold text-white mb-1.5">How does NetPulse measure accurately?</h3>
-
-          <p data-i18n="faq3_a" class="text-slate-400">NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.</p>
-
+          <h3 class="font-semibold text-white mb-1.5">How does NetPulse measure accurately?</h3>
+          <p class="text-slate-400">NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.</p>
         </div>
-
         <div class="rounded-xl bg-slate-900/50 border border-slate-800/80 p-4">
-
-          <h3 data-i18n="faq4_q" class="font-semibold text-white mb-1.5">How can I improve slow Wi-Fi or 5G speed?</h3>
-
-          <p data-i18n="faq4_a" class="text-slate-400">Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.</p>
-
+          <h3 class="font-semibold text-white mb-1.5">How can I improve slow Wi-Fi or 5G speed?</h3>
+          <p class="text-slate-400">Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.</p>
         </div>
-
       </div>
-
     </section>
 
-
-
     <!-- Footer with About, Privacy Policy & Terms -->
-
     <footer class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
-
       <div>© 2026 NetPulse Speed Test. Free network diagnostics tool.</div>
-
       <div class="flex items-center gap-5">
-
         <button id="openAboutBtn" type="button" class="hover:text-cyan-300 transition">About</button>
-
         <button id="openPrivacyBtn" type="button" class="hover:text-cyan-300 transition">Privacy Policy</button>
-
         <button id="openTermsBtn" type="button" class="hover:text-cyan-300 transition">Terms</button>
-
       </div>
-
     </footer>
+  </div>
 
-  &lt;/div&gt;
+  <!-- Info Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 border border-slate-700/70 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modalTitle" class="text-base font-bold text-white"></h3>
+        <button id="closeModalBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="text-xs leading-relaxed text-slate-300 space-y-2.5"></div>
+    </div>
+  </div>
 
-
-
-  &lt;!-- Info Modal --&gt;
-
-  &lt;div id=&quot;infoModal&quot; class=&quot;hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4&quot;&gt;
-
-    &lt;div class=&quot;glass-card rounded-2xl max-w-lg w-full p-6 border border-slate-700/70 shadow-2xl&quot;&gt;
-
-      &lt;div class=&quot;flex items-center justify-between mb-3&quot;&gt;
-
-        &lt;h3 id=&quot;modalTitle&quot; class=&quot;text-base font-bold text-white&quot;&gt;&lt;/h3&gt;
-
-        &lt;button id=&quot;closeModalBtn&quot; type=&quot;button&quot; class=&quot;p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition&quot;&gt;
-
-          &lt;i data-lucide=&quot;x&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
-
-        &lt;/button&gt;
-
-      &lt;/div&gt;
-
-      &lt;div id=&quot;modalBody&quot; class=&quot;text-xs leading-relaxed text-slate-300 space-y-2.5&quot;&gt;&lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;script&gt;
-
+  <script>
     lucide.createIcons();
 
-
-
     const ARC_LENGTH = 377;
+    const HISTORY_KEY = 'netpulse_speed_history_v2';
 
-    const HISTORY_KEY = &#39;netpulse_speed_history_v2&#39;;
-
-
-
-    let testMode = &#39;live&#39;;
-
+    let testMode = 'live';
     let isRunning = false;
-
     let abortController = null;
-
     let speedChart = null;
 
-
-
     let lastResult = null;
-
-    let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [] };
-
-
+    let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0 };
 
     const els = {
-
-      modeLiveBtn: document.getElementById(&#39;modeLiveBtn&#39;),
-
-      modeSimBtn: document.getElementById(&#39;modeSimBtn&#39;),
-
-      modeBadge: document.getElementById(&#39;modeBadge&#39;),
-
-      phaseLabel: document.getElementById(&#39;phaseLabel&#39;),
-
-      gaugeArc: document.getElementById(&#39;gaugeArc&#39;),
-
-      mainSpeedValue: document.getElementById(&#39;mainSpeedValue&#39;),
-
-      startBtn: document.getElementById(&#39;startBtn&#39;),
-
-      startBtnText: document.getElementById(&#39;startBtnText&#39;),
-
-      pingVal: document.getElementById(&#39;pingVal&#39;),
-
-      jitterVal: document.getElementById(&#39;jitterVal&#39;),
-
-      downloadVal: document.getElementById(&#39;downloadVal&#39;),
-
-      uploadVal: document.getElementById(&#39;uploadVal&#39;),
-
-      historyBody: document.getElementById(&#39;historyBody&#39;),
-
-      clearHistoryBtn: document.getElementById(&#39;clearHistoryBtn&#39;),
-
-      statusBanner: document.getElementById(&#39;statusBanner&#39;),
-
-      statusBannerText: document.getElementById(&#39;statusBannerText&#39;),
-
-      dismissBannerBtn: document.getElementById(&#39;dismissBannerBtn&#39;),
-
-      ispVal: document.getElementById(&#39;ispVal&#39;),
-
-      ipVal: document.getElementById(&#39;ipVal&#39;),
-
-      locationVal: document.getElementById(&#39;locationVal&#39;),
-
-      coordsVal: document.getElementById(&#39;coordsVal&#39;),
-
-      serverLocVal: document.getElementById(&#39;serverLocVal&#39;),
-
-      connTypeVal: document.getElementById(&#39;connTypeVal&#39;),
-
-      qualityBadge: document.getElementById(&#39;qualityBadge&#39;),
-
-      copyResultBtn: document.getElementById(&#39;copyResultBtn&#39;),
-
-      copyBtnText: document.getElementById(&#39;copyBtnText&#39;),
-
-      downloadCardBtn: document.getElementById(&#39;downloadCardBtn&#39;),
-
-      downloadCardText: document.getElementById(&#39;downloadCardText&#39;),
-
-      whatsappShareBtn: document.getElementById(&#39;whatsappShareBtn&#39;),
-
-      loadedPingVal: document.getElementById(&#39;loadedPingVal&#39;),
-
-      bloatGrade: document.getElementById(&#39;bloatGrade&#39;),
-
-      bgmiStatus: document.getElementById(&#39;bgmiStatus&#39;),
-
-      valorantStatus: document.getElementById(&#39;valorantStatus&#39;),
-
-      peakDlVal: document.getElementById(&#39;peakDlVal&#39;),
-
-      peakUlVal: document.getElementById(&#39;peakUlVal&#39;),
-
-      dataUsedVal: document.getElementById(&#39;dataUsedVal&#39;),
-
-      stabilityVal: document.getElementById(&#39;stabilityVal&#39;),
-
-      readyStream: document.getElementById(&#39;readyStream&#39;),
-
-      readyGaming: document.getElementById(&#39;readyGaming&#39;),
-
-      readyVideo: document.getElementById(&#39;readyVideo&#39;),
-
-      readyDownload: document.getElementById(&#39;readyDownload&#39;),
-
+      modeLiveBtn: document.getElementById('modeLiveBtn'),
+      modeSimBtn: document.getElementById('modeSimBtn'),
+      modeBadge: document.getElementById('modeBadge'),
+      phaseLabel: document.getElementById('phaseLabel'),
+      gaugeArc: document.getElementById('gaugeArc'),
+      mainSpeedValue: document.getElementById('mainSpeedValue'),
+      startBtn: document.getElementById('startBtn'),
+      startBtnText: document.getElementById('startBtnText'),
+      pingVal: document.getElementById('pingVal'),
+      jitterVal: document.getElementById('jitterVal'),
+      downloadVal: document.getElementById('downloadVal'),
+      uploadVal: document.getElementById('uploadVal'),
+      historyBody: document.getElementById('historyBody'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+      statusBanner: document.getElementById('statusBanner'),
+      statusBannerText: document.getElementById('statusBannerText'),
+      dismissBannerBtn: document.getElementById('dismissBannerBtn'),
+      ispVal: document.getElementById('ispVal'),
+      ipVal: document.getElementById('ipVal'),
+      locationVal: document.getElementById('locationVal'),
+      coordsVal: document.getElementById('coordsVal'),
+      serverLocVal: document.getElementById('serverLocVal'),
+      connTypeVal: document.getElementById('connTypeVal'),
+      qualityBadge: document.getElementById('qualityBadge'),
+      copyResultBtn: document.getElementById('copyResultBtn'),
+      copyBtnText: document.getElementById('copyBtnText'),
+      peakDlVal: document.getElementById('peakDlVal'),
+      peakUlVal: document.getElementById('peakUlVal'),
+      dataUsedVal: document.getElementById('dataUsedVal'),
+      stabilityVal: document.getElementById('stabilityVal'),
+      readyStream: document.getElementById('readyStream'),
+      readyGaming: document.getElementById('readyGaming'),
+      readyVideo: document.getElementById('readyVideo'),
+      readyDownload: document.getElementById('readyDownload'),
     };
 
-
-
-    function showBanner(msg, type = &#39;info&#39;) {
-
+    function showBanner(msg, type = 'info') {
       els.statusBannerText.textContent = msg;
-
-      els.statusBanner.className = &#39;mb-6 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3 border &#39; +
-
-        (type === &#39;warn&#39;
-
-          ? &#39;bg-amber-500/10 border-amber-500/30 text-amber-200&#39;
-
-          : &#39;bg-cyan-500/10 border-cyan-500/30 text-cyan-200&#39;);
-
-      els.statusBanner.classList.remove(&#39;hidden&#39;);
-
+      els.statusBanner.className = 'mb-6 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3 border ' +
+        (type === 'warn'
+          ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+          : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-200');
+      els.statusBanner.classList.remove('hidden');
     }
 
-
-
-    els.dismissBannerBtn.addEventListener(&#39;click&#39;, () =&gt; {
-
-      els.statusBanner.classList.add(&#39;hidden&#39;);
-
+    els.dismissBannerBtn.addEventListener('click', () => {
+      els.statusBanner.classList.add('hidden');
     });
-
-
 
     function setMode(mode) {
-
       if (isRunning) return;
-
       testMode = mode;
-
-      if (mode === &#39;live&#39;) {
-
-        els.modeLiveBtn.className = &#39;px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30&#39;;
-
-        els.modeSimBtn.className = &#39;px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200&#39;;
-
-        els.modeBadge.textContent = &#39;Cloudflare Edge&#39;;
-
+      if (mode === 'live') {
+        els.modeLiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+        els.modeSimBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200';
+        els.modeBadge.textContent = 'Cloudflare Edge';
       } else {
-
-        els.modeSimBtn.className = &#39;px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30&#39;;
-
-        els.modeLiveBtn.className = &#39;px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200&#39;;
-
-        els.modeBadge.textContent = &#39;Demo Sim&#39;;
-
+        els.modeSimBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+        els.modeLiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200';
+        els.modeBadge.textContent = 'Demo Sim';
       }
-
     }
 
-
-
-    els.modeLiveBtn.addEventListener(&#39;click&#39;, () =&gt; setMode(&#39;live&#39;));
-
-    els.modeSimBtn.addEventListener(&#39;click&#39;, () =&gt; setMode(&#39;sim&#39;));
-
-
+    els.modeLiveBtn.addEventListener('click', () => setMode('live'));
+    els.modeSimBtn.addEventListener('click', () => setMode('sim'));
 
     function setGauge(mbps) {
-
       const clamped = Math.max(0, Math.min(mbps, 500));
-
       const pct = Math.pow(clamped / 500, 0.55);
-
       const offset = ARC_LENGTH * (1 - pct);
-
       els.gaugeArc.style.strokeDashoffset = offset.toFixed(1);
-
       els.mainSpeedValue.textContent = mbps.toFixed(1);
-
     }
-
-
 
     function initChart() {
-
-      const ctx = document.getElementById(&#39;speedChart&#39;).getContext(&#39;2d&#39;);
-
+      const ctx = document.getElementById('speedChart').getContext('2d');
       speedChart = new Chart(ctx, {
-
-        type: &#39;line&#39;,
-
+        type: 'line',
         data: {
-
           labels: [],
-
           datasets: [
-
             {
-
-              label: &#39;Download (Mbps)&#39;,
-
+              label: 'Download (Mbps)',
               data: [],
-
-              borderColor: &#39;#22d3ee&#39;,
-
-              backgroundColor: &#39;rgba(34, 211, 238, 0.12)&#39;,
-
+              borderColor: '#22d3ee',
+              backgroundColor: 'rgba(34, 211, 238, 0.12)',
               borderWidth: 2,
-
               tension: 0.35,
-
               fill: true,
-
               pointRadius: 0,
-
             },
-
             {
-
-              label: &#39;Upload (Mbps)&#39;,
-
+              label: 'Upload (Mbps)',
               data: [],
-
-              borderColor: &#39;#a855f7&#39;,
-
-              backgroundColor: &#39;rgba(168, 85, 247, 0.12)&#39;,
-
+              borderColor: '#a855f7',
+              backgroundColor: 'rgba(168, 85, 247, 0.12)',
               borderWidth: 2,
-
               tension: 0.35,
-
               fill: true,
-
               pointRadius: 0,
-
             },
-
           ],
-
         },
-
         options: {
-
           responsive: true,
-
           maintainAspectRatio: false,
-
           animation: false,
-
-          interaction: { mode: &#39;index&#39;, intersect: false },
-
+          interaction: { mode: 'index', intersect: false },
           plugins: { legend: { display: false } },
-
           scales: {
-
             x: {
-
-              grid: { color: &#39;rgba(148, 163, 184, 0.08)&#39; },
-
-              ticks: { color: &#39;#64748b&#39;, maxTicksLimit: 8, font: { size: 11 } },
-
+              grid: { color: 'rgba(148, 163, 184, 0.08)' },
+              ticks: { color: '#64748b', maxTicksLimit: 8, font: { size: 11 } },
             },
-
             y: {
-
               beginAtZero: true,
-
-              grid: { color: &#39;rgba(148, 163, 184, 0.08)&#39; },
-
-              ticks: { color: &#39;#64748b&#39;, font: { size: 11 } },
-
+              grid: { color: 'rgba(148, 163, 184, 0.08)' },
+              ticks: { color: '#64748b', font: { size: 11 } },
             },
-
           },
-
         },
-
       });
-
     }
-
-
 
     function resetChart() {
-
       speedChart.data.labels = [];
-
       speedChart.data.datasets[0].data = [];
-
       speedChart.data.datasets[1].data = [];
-
       speedChart.update();
-
     }
-
-
 
     function pushChartPoint(label, dl, ul) {
-
       speedChart.data.labels.push(label);
-
       speedChart.data.datasets[0].data.push(dl);
-
       speedChart.data.datasets[1].data.push(ul);
-
       speedChart.update();
-
     }
-
-
 
     function loadHistory() {
-
       try {
-
         const raw = localStorage.getItem(HISTORY_KEY);
-
         return raw ? JSON.parse(raw) : [];
-
       } catch {
-
         return [];
-
       }
-
     }
-
-
 
     function saveHistory(entry) {
-
       const items = loadHistory();
-
       items.unshift(entry);
-
       const trimmed = items.slice(0, 10);
-
       try {
-
         localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
-
       } catch {}
-
       renderHistory(trimmed);
-
     }
-
-
 
     function renderHistory(items = loadHistory()) {
-
-      const statsBar = document.getElementById(&#39;historyStatsBar&#39;);
-
       if (!items.length) {
-
-        if (statsBar) statsBar.classList.add(&#39;hidden&#39;);
-
-        els.historyBody.innerHTML = &#39;&lt;tr&gt;&lt;td colspan=&quot;6&quot; class=&quot;py-6 text-center text-xs text-slate-500&quot;&gt;No tests run yet. Click &quot;Start Speed Test&quot; above to begin.&lt;/td&gt;&lt;/tr&gt;&#39;;
-
+        els.historyBody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">No tests run yet. Click "Start Speed Test" above to begin.</td></tr>';
         return;
-
       }
-
-      if (statsBar) {
-
-        statsBar.classList.remove(&#39;hidden&#39;);
-
-        const avgDl = items.reduce((a, b) =&gt; a + Number(b.download || 0), 0) / items.length;
-
-        const bestDl = Math.max(...items.map(b =&gt; Number(b.download || 0)));
-
-        const avgPing = items.reduce((a, b) =&gt; a + Number(b.ping || 0), 0) / items.length;
-
-        document.getElementById(&#39;histAvgDl&#39;).textContent = `${avgDl.toFixed(1)} Mbps`;
-
-        document.getElementById(&#39;histBestDl&#39;).textContent = `${bestDl.toFixed(1)} Mbps`;
-
-        document.getElementById(&#39;histAvgPing&#39;).textContent = `${Math.round(avgPing)} ms`;
-
-      }
-
-      els.historyBody.innerHTML = items.map(item =&gt; `
-
-        &lt;tr class=&quot;hover:bg-slate-800/30 transition&quot;&gt;
-
-          &lt;td class=&quot;py-3 pr-4 text-xs text-slate-400&quot;&gt;${item.time}&lt;/td&gt;
-
-          &lt;td class=&quot;py-3 px-4&quot;&gt;&lt;span class=&quot;px-2 py-0.5 rounded-md text-[11px] bg-slate-800 text-slate-300&quot;&gt;${item.mode}&lt;/span&gt;&lt;/td&gt;
-
-          &lt;td class=&quot;py-3 px-4 text-right tabular-nums font-medium text-emerald-300&quot;&gt;${item.ping} ms&lt;/td&gt;
-
-          &lt;td class=&quot;py-3 px-4 text-right tabular-nums text-amber-300&quot;&gt;${item.jitter} ms&lt;/td&gt;
-
-          &lt;td class=&quot;py-3 px-4 text-right tabular-nums font-semibold text-cyan-300&quot;&gt;${item.download} Mbps&lt;/td&gt;
-
-          &lt;td class=&quot;py-3 pl-4 text-right tabular-nums font-semibold text-purple-300&quot;&gt;${item.upload} Mbps&lt;/td&gt;
-
-        &lt;/tr&gt;
-
-      `).join(&#39;&#39;);
-
+      els.historyBody.innerHTML = items.map(item => `
+        <tr class="hover:bg-slate-800/30 transition">
+          <td class="py-3 pr-4 text-xs text-slate-400">${item.time}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-800 text-slate-300">${item.mode}</span></td>
+          <td class="py-3 px-4 text-right tabular-nums font-medium text-emerald-300">${item.ping} ms</td>
+          <td class="py-3 px-4 text-right tabular-nums text-amber-300">${item.jitter} ms</td>
+          <td class="py-3 px-4 text-right tabular-nums font-semibold text-cyan-300">${item.download} Mbps</td>
+          <td class="py-3 pl-4 text-right tabular-nums font-semibold text-purple-300">${item.upload} Mbps</td>
+        </tr>
+      `).join('');
     }
 
-
-
-    els.clearHistoryBtn.addEventListener(&#39;click&#39;, () =&gt; {
-
+    els.clearHistoryBtn.addEventListener('click', () => {
       try { localStorage.removeItem(HISTORY_KEY); } catch {}
-
       renderHistory([]);
-
     });
 
-
-
-    const sleep = (ms) =&gt; new Promise(res =&gt; setTimeout(res, ms));
-
-
+    const sleep = (ms) => new Promise(res => setTimeout(res, ms));
 
     function getEndpoints() {
-
       return {
-
-        name: &#39;Cloudflare Edge&#39;,
-
-        pingUrl: () =&gt; `https://speed.cloudflare.com/__down?bytes=0&amp;t=${performance.now()}`,
-
-        downUrl: (mb, idx) =&gt; `https://speed.cloudflare.com/__down?bytes=${mb * 1000000}&amp;s=${idx}&amp;t=${Date.now()}`,
-
-        upUrl: () =&gt; `https://speed.cloudflare.com/__up?t=${Date.now()}`,
-
+        name: 'Cloudflare Edge',
+        pingUrl: () => `https://speed.cloudflare.com/__down?bytes=0&t=${performance.now()}`,
+        downUrl: (mb, idx) => `https://speed.cloudflare.com/__down?bytes=${mb * 1000000}&s=${idx}&t=${Date.now()}`,
+        upUrl: () => `https://speed.cloudflare.com/__up?t=${Date.now()}`,
       };
-
     }
 
-
-
-    // Measure true network RTT using PerformanceResourceTiming (responseStart - requestStart minus server processing)
-
-    async function probeSinglePing(url, signal) {
-
-      const t0 = performance.now();
-
-      const res = await fetch(url, { cache: &#39;no-store&#39;, signal });
-
-      await res.arrayBuffer();
-
-      let rtt = performance.now() - t0;
-
-      try {
-
-        const entries = performance.getEntriesByName(url, &#39;resource&#39;);
-
-        const entry = entries[entries.length - 1];
-
-        if (entry &amp;&amp; entry.responseStart &gt; 0 &amp;&amp; entry.requestStart &gt; 0 &amp;&amp; entry.responseStart &gt;= entry.requestStart) {
-
-          let netTime = entry.responseStart - entry.requestStart;
-
-          if (Array.isArray(entry.serverTiming)) {
-
-            const cf = entry.serverTiming.find(s =&gt; s.name === &#39;cfRequestDuration&#39;);
-
-            if (cf &amp;&amp; cf.duration &gt; 0 &amp;&amp; cf.duration &lt; netTime) {
-
-              netTime -= cf.duration;
-
-            }
-
-          }
-
-          if (netTime &gt; 0.5) rtt = netTime;
-
-        }
-
-      } catch {}
-
-      return rtt;
-
-    }
-
-
-
-    // Measure 15 pings, discard first 3 cold/DNS/TLS samples, take 10th-percentile (lowest steady cluster) for true RTT
-
-    async function measurePing(ep, signal) {
-
-      const samples = [];
-
-      for (let i = 0; i &lt; 15; i++) {
-
-        if (signal.aborted) throw new DOMException(&#39;Aborted&#39;, &#39;AbortError&#39;);
-
-        runMetrics.pingTotal++;
-
-        try {
-
-          const dt = await probeSinglePing(ep.pingUrl(), signal);
-
-          if (i &gt;= 3) samples.push(dt);
-
-        } catch (e) {
-
-          if (e.name === &#39;AbortError&#39;) throw e;
-
-          runMetrics.pingFails++;
-
-        }
-
-        await sleep(30);
-
+    function computeTrimmedMean(intervals) {
+      if (!intervals.length) return 0;
+      if (intervals.length < 5) {
+        return intervals.reduce((a, b) => a + b, 0) / intervals.length;
       }
-
-      if (!samples.length) throw new Error(&#39;All pings failed&#39;);
-
-      const sorted = [...samples].sort((a, b) =&gt; a - b);
-
-      const p10Idx = Math.min(sorted.length - 1, Math.floor(sorted.length * 0.1));
-
-      const truePing = sorted[p10Idx];
-
-
-
-      const median = sorted[Math.floor(sorted.length / 2)];
-
-      const cleanSamples = samples.filter(v =&gt; v &lt;= median * 3 + 20);
-
-      const jList = cleanSamples.length &gt;= 2 ? cleanSamples : samples;
-
-      const diffs = jList.slice(1).map((v, idx) =&gt; Math.abs(v - jList[idx]));
-
-      const jitter = diffs.length ? diffs.reduce((a, b) =&gt; a + b, 0) / diffs.length : 0;
-
-
-
-      const spikeThreshold = Math.max(truePing * 2.2, truePing + 40);
-
-      runMetrics.pingSpikes = samples.filter(v =&gt; v &gt; spikeThreshold).length;
-
-      return { ping: Math.max(1, Math.round(truePing)), jitter: Number(jitter.toFixed(1)) };
-
+      const sorted = [...intervals].sort((a, b) => a - b);
+      const lowCut = Math.floor(sorted.length * 0.2);
+      const highCut = Math.max(lowCut + 1, Math.ceil(sorted.length * 0.9));
+      const trimmed = sorted.slice(lowCut, highCut);
+      return trimmed.reduce((a, b) => a + b, 0) / trimmed.length;
     }
 
+    // Measure 12 pings, discard first 2 warm-up samples, compute median + jitter
+    async function measurePing(ep, signal) {
+      const samples = [];
+      for (let i = 0; i < 12; i++) {
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        runMetrics.pingTotal++;
+        try {
+          const t0 = performance.now();
+          const res = await fetch(ep.pingUrl(), { cache: 'no-store', signal });
+          await res.arrayBuffer();
+          const dt = performance.now() - t0;
+          if (i >= 2) samples.push(dt);
+        } catch (e) {
+          if (e.name === 'AbortError') throw e;
+          runMetrics.pingFails++;
+        }
+        await sleep(50);
+      }
+      if (!samples.length) throw new Error('All pings failed');
+      const sorted = [...samples].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      const medianPing = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 
+      const diffs = samples.slice(1).map((v, idx) => Math.abs(v - samples[idx]));
+      const jitter = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
 
-    // 6 parallel 25MB streams over 10s window; discards first 2s TCP slow-start &amp; computes exact steady-state byte rate
+      return { ping: Math.round(medianPing), jitter: Number(jitter.toFixed(1)) };
+    }
 
+    // Quick 1MB probe to pick optimal stream count & chunk size for connection tier
+    async function probeBandwidth(ep, signal) {
+      const t0 = performance.now();
+      const res = await fetch(ep.downUrl(1, 99), { cache: 'no-store', signal });
+      const buf = await res.arrayBuffer();
+      const sec = Math.max((performance.now() - t0) / 1000, 0.05);
+      const mbps = (buf.byteLength * 8) / (sec * 1e6);
+      runMetrics.bytes += buf.byteLength;
+      if (mbps < 15) return { streams: 2, downMb: 2, upBytes: 512 * 1024 };
+      if (mbps < 80) return { streams: 4, downMb: 8, upBytes: 1536 * 1024 };
+      return { streams: 6, downMb: 20, upBytes: 4 * 1024 * 1024 };
+    }
+
+    // Adaptive multi-stream download with 250ms interval trimmed mean (discards TCP slow-start & outliers)
     async function measureDownload(ep, signal) {
-
-      const STREAMS = 6;
-
-      const DURATION_MS = 10000;
-
-      const WARMUP_MS = 2000;
-
-      const CHUNK_MB = 25;
-
-
+      const profile = await probeBandwidth(ep, signal);
+      const STREAMS = profile.streams;
+      const DURATION_MS = 8500;
+      const WARMUP_MS = 1500;
+      const CHUNK_MB = profile.downMb;
 
       const testCtrl = new AbortController();
-
-      const onOuterAbort = () =&gt; testCtrl.abort();
-
-      signal.addEventListener(&#39;abort&#39;, onOuterAbort, { once: true });
-
-
+      const onOuterAbort = () => testCtrl.abort();
+      signal.addEventListener('abort', onOuterAbort, { once: true });
 
       let totalBytes = 0;
+      let lastSampleBytes = 0;
+      let lastSampleTime = performance.now();
+      const startTime = lastSampleTime;
+      const steadyIntervals = [];
 
-      let steadyStartBytes = null;
-
-      let steadyStartTime = null;
-
-      const startTime = performance.now();
-
-
-
-      const sampler = setInterval(() =&gt; {
-
+      const sampler = setInterval(() => {
         const now = performance.now();
-
         const elapsed = now - startTime;
+        const dtSec = Math.max((now - lastSampleTime) / 1000, 0.05);
+        const deltaBytes = totalBytes - lastSampleBytes;
+        lastSampleBytes = totalBytes;
+        lastSampleTime = now;
 
-        if (elapsed &gt;= WARMUP_MS &amp;&amp; steadyStartTime === null) {
-
-          steadyStartTime = now;
-
-          steadyStartBytes = totalBytes;
-
+        const instMbps = (deltaBytes * 8) / (dtSec * 1e6);
+        if (elapsed >= WARMUP_MS && instMbps > 0) {
+          steadyIntervals.push(instMbps);
         }
 
-        let mbps = 0;
+        const displayMbps = steadyIntervals.length
+          ? computeTrimmedMean(steadyIntervals)
+          : (totalBytes * 8) / (Math.max(elapsed / 1000, 0.1) * 1e6);
 
-        if (steadyStartTime !== null &amp;&amp; now &gt; steadyStartTime + 150) {
-
-          mbps = ((totalBytes - steadyStartBytes) * 8) / (((now - steadyStartTime) / 1000) * 1e6);
-
-        } else if (elapsed &gt; 250) {
-
-          mbps = (totalBytes * 8) / ((elapsed / 1000) * 1e6);
-
+        if (displayMbps > 0) {
+          if (displayMbps > runMetrics.peakDl) runMetrics.peakDl = displayMbps;
+          setGauge(displayMbps);
+          els.downloadVal.textContent = displayMbps.toFixed(1);
+          pushChartPoint(`${(elapsed / 1000).toFixed(1)}s`, Number(instMbps.toFixed(1)), null);
         }
-
-        if (mbps &gt; 0) {
-
-          if (mbps &gt; runMetrics.peakDl) runMetrics.peakDl = mbps;
-
-          setGauge(mbps);
-
-          els.downloadVal.textContent = mbps.toFixed(1);
-
-          updateLiveIconAndTitle(mbps, &#39;Mbps&#39;, &#39;#22d3ee&#39;, &#39;↓&#39;);
-
-          pushChartPoint(`${(elapsed / 1000).toFixed(1)}s`, Number(mbps.toFixed(1)), null);
-
-        }
-
       }, 250);
 
-
-
-      const timeoutId = setTimeout(() =&gt; testCtrl.abort(), DURATION_MS);
-
-
+      const timeoutId = setTimeout(() => testCtrl.abort(), DURATION_MS);
 
       async function runStream(idx) {
-
         while (!testCtrl.signal.aborted) {
-
           try {
-
-            const res = await fetch(ep.downUrl(CHUNK_MB, idx), { cache: &#39;no-store&#39;, signal: testCtrl.signal });
-
+            const res = await fetch(ep.downUrl(CHUNK_MB, idx), { cache: 'no-store', signal: testCtrl.signal });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
             const reader = res.body.getReader();
-
             while (true) {
-
               const { done, value } = await reader.read();
-
               if (done) break;
-
               totalBytes += value.byteLength;
-
             }
-
           } catch (err) {
-
-            if (err.name === &#39;AbortError&#39;) break;
-
+            if (err.name === 'AbortError') break;
             throw err;
-
           }
-
         }
-
       }
-
-
-
-      async function runLoadedPingProbe() {
-
-        for (let i = 0; i &lt; 2; i++) {
-
-          await sleep(3500);
-
-          if (testCtrl.signal.aborted) break;
-
-          try {
-
-            const dt = await probeSinglePing(ep.pingUrl(), testCtrl.signal);
-
-            runMetrics.loadedPings.push(dt);
-
-          } catch {}
-
-        }
-
-      }
-
-
 
       try {
-
-        await Promise.all([
-
-          ...Array.from({ length: STREAMS }, (_, i) =&gt; runStream(i)),
-
-          runLoadedPingProbe(),
-
-        ]);
-
+        await Promise.all(Array.from({ length: STREAMS }, (_, i) => runStream(i)));
       } finally {
-
         clearInterval(sampler);
-
         clearTimeout(timeoutId);
-
-        signal.removeEventListener(&#39;abort&#39;, onOuterAbort);
-
+        signal.removeEventListener('abort', onOuterAbort);
       }
 
-
-
-      if (signal.aborted) throw new DOMException(&#39;Aborted&#39;, &#39;AbortError&#39;);
-
-
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
 
       runMetrics.bytes += totalBytes;
+      const finalMbps = steadyIntervals.length
+        ? computeTrimmedMean(steadyIntervals)
+        : (totalBytes * 8) / (Math.max((performance.now() - startTime) / 1000, 0.1) * 1e6);
 
-      const end = performance.now();
-
-      const finalMbps = steadyStartTime !== null &amp;&amp; end &gt; steadyStartTime + 300
-
-        ? ((totalBytes - steadyStartBytes) * 8) / (((end - steadyStartTime) / 1000) * 1e6)
-
-        : (totalBytes * 8) / (Math.max((end - startTime) / 1000, 0.1) * 1e6);
-
-
-
-      return { mbps: Number(finalMbps.toFixed(1)), profile: { streams: 4, downMb: 25, upBytes: 1024 * 1024 } };
-
+      return { mbps: Number(finalMbps.toFixed(1)), profile };
     }
 
-
-
-    // 4 parallel 1MB upload streams over 8s; uses server-confirmed (onload) bytes after 2s warmup to avoid OS send-buffer inflation
-
+    // Real-time XHR upload.onprogress multi-stream upload with trimmed mean
     async function measureUpload(ep, profile, signal) {
-
-      const STREAMS = 4;
-
-      const DURATION_MS = 8000;
-
-      const WARMUP_MS = 2000;
-
-      const PAYLOAD_BYTES = 1024 * 1024; // 1 MB chunks for frequent server confirmation
-
-
+      const STREAMS = Math.min(profile.streams, 4);
+      const DURATION_MS = 7000;
+      const WARMUP_MS = 1200;
+      const PAYLOAD_BYTES = profile.upBytes;
 
       const payload = new Uint8Array(PAYLOAD_BYTES);
-
-      for (let i = 0; i &lt; PAYLOAD_BYTES; i += 4096) {
-
-        payload[i] = (i * 31) &amp; 0xff;
-
+      for (let i = 0; i < PAYLOAD_BYTES; i += 4096) {
+        payload[i] = (i * 31) & 0xff;
       }
-
-
 
       let stopped = false;
-
       const activeXhrs = new Set();
-
-      const onOuterAbort = () =&gt; {
-
+      const onOuterAbort = () => {
         stopped = true;
-
-        activeXhrs.forEach(x =&gt; x.abort());
-
+        activeXhrs.forEach(x => x.abort());
       };
-
-      signal.addEventListener(&#39;abort&#39;, onOuterAbort, { once: true });
-
-
-
-      let confirmedBytes = 0;
-
-      let steadyStartBytes = null;
-
-      let steadyStartTime = null;
+      signal.addEventListener('abort', onOuterAbort, { once: true });
 
       const streamLoaded = new Array(STREAMS).fill(0);
+      let completedBytes = 0;
+      let lastSampleBytes = 0;
+      let lastSampleTime = performance.now();
+      const startTime = lastSampleTime;
+      const steadyIntervals = [];
 
-      const startTime = performance.now();
+      const getTotalUploaded = () => completedBytes + streamLoaded.reduce((a, b) => a + b, 0);
 
-
-
-      const sampler = setInterval(() =&gt; {
-
+      const sampler = setInterval(() => {
         const now = performance.now();
-
         const elapsed = now - startTime;
+        const currentTotal = getTotalUploaded();
+        const dtSec = Math.max((now - lastSampleTime) / 1000, 0.05);
+        const deltaBytes = Math.max(0, currentTotal - lastSampleBytes);
+        lastSampleBytes = currentTotal;
+        lastSampleTime = now;
 
-        if (elapsed &gt;= WARMUP_MS &amp;&amp; steadyStartTime === null) {
-
-          steadyStartTime = now;
-
-          steadyStartBytes = confirmedBytes;
-
+        const instMbps = (deltaBytes * 8) / (dtSec * 1e6);
+        if (elapsed >= WARMUP_MS && instMbps > 0) {
+          steadyIntervals.push(instMbps);
         }
 
-        const liveBytes = confirmedBytes + streamLoaded.reduce((a, b) =&gt; a + b, 0) * 0.5;
+        const displayMbps = steadyIntervals.length
+          ? computeTrimmedMean(steadyIntervals)
+          : (currentTotal * 8) / (Math.max(elapsed / 1000, 0.1) * 1e6);
 
-        let mbps = 0;
-
-        if (steadyStartTime !== null &amp;&amp; now &gt; steadyStartTime + 250 &amp;&amp; confirmedBytes &gt; steadyStartBytes) {
-
-          mbps = ((confirmedBytes - steadyStartBytes) * 8) / (((now - steadyStartTime) / 1000) * 1e6);
-
-        } else if (elapsed &gt; 300 &amp;&amp; liveBytes &gt; 0) {
-
-          mbps = (liveBytes * 8) / ((elapsed / 1000) * 1e6);
-
+        if (displayMbps > 0) {
+          if (displayMbps > runMetrics.peakUl) runMetrics.peakUl = displayMbps;
+          setGauge(displayMbps);
+          els.uploadVal.textContent = displayMbps.toFixed(1);
+          pushChartPoint(`${(elapsed / 1000).toFixed(1)}s`, null, Number(instMbps.toFixed(1)));
         }
-
-        if (mbps &gt; 0) {
-
-          if (mbps &gt; runMetrics.peakUl) runMetrics.peakUl = mbps;
-
-          setGauge(mbps);
-
-          els.uploadVal.textContent = mbps.toFixed(1);
-
-          updateLiveIconAndTitle(mbps, &#39;Mbps&#39;, &#39;#a855f7&#39;, &#39;↑&#39;);
-
-          pushChartPoint(`${(elapsed / 1000).toFixed(1)}s`, null, Number(mbps.toFixed(1)));
-
-        }
-
       }, 250);
 
-
-
-      const timeoutId = setTimeout(() =&gt; {
-
+      const timeoutId = setTimeout(() => {
         stopped = true;
-
-        activeXhrs.forEach(x =&gt; x.abort());
-
+        activeXhrs.forEach(x => x.abort());
       }, DURATION_MS);
 
-
-
       function uploadOnce(idx) {
-
-        return new Promise((resolve, reject) =&gt; {
-
+        return new Promise((resolve, reject) => {
           const xhr = new XMLHttpRequest();
-
           activeXhrs.add(xhr);
-
-          xhr.open(&#39;POST&#39;, ep.upUrl(), true);
-
-          xhr.upload.onprogress = (e) =&gt; {
-
+          xhr.open('POST', ep.upUrl(), true);
+          xhr.upload.onprogress = (e) => {
             if (e.lengthComputable) streamLoaded[idx] = e.loaded;
-
           };
-
-          xhr.onload = () =&gt; {
-
+          xhr.onload = () => {
             activeXhrs.delete(xhr);
-
+            completedBytes += streamLoaded[idx] || PAYLOAD_BYTES;
             streamLoaded[idx] = 0;
-
-            if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) {
-
-              confirmedBytes += PAYLOAD_BYTES;
-
-              resolve();
-
-            } else {
-
-              reject(new Error(`HTTP ${xhr.status}`));
-
-            }
-
+            if (xhr.status >= 200 && xhr.status < 300) resolve();
+            else reject(new Error(`HTTP ${xhr.status}`));
           };
-
-          xhr.onerror = () =&gt; {
-
+          xhr.onerror = () => {
             activeXhrs.delete(xhr);
-
             streamLoaded[idx] = 0;
-
-            reject(new Error(&#39;Upload network/CORS error&#39;));
-
+            reject(new Error('Upload network/CORS error'));
           };
-
-          xhr.onabort = () =&gt; {
-
+          xhr.onabort = () => {
             activeXhrs.delete(xhr);
-
+            completedBytes += streamLoaded[idx];
             streamLoaded[idx] = 0;
-
             resolve();
-
           };
-
           xhr.send(payload);
-
         });
-
       }
-
-
 
       async function runUploadStream(idx) {
-
         while (!stopped) {
-
           await uploadOnce(idx);
-
         }
-
       }
-
-
 
       try {
-
-        await Promise.all(Array.from({ length: STREAMS }, (_, i) =&gt; runUploadStream(i)));
-
+        await Promise.all(Array.from({ length: STREAMS }, (_, i) => runUploadStream(i)));
       } finally {
-
         clearInterval(sampler);
-
         clearTimeout(timeoutId);
-
-        signal.removeEventListener(&#39;abort&#39;, onOuterAbort);
-
+        signal.removeEventListener('abort', onOuterAbort);
       }
 
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
 
-
-      if (signal.aborted) throw new DOMException(&#39;Aborted&#39;, &#39;AbortError&#39;);
-
-
-
-      runMetrics.bytes += confirmedBytes;
-
-      const end = performance.now();
-
-      const finalMbps = steadyStartTime !== null &amp;&amp; end &gt; steadyStartTime + 300 &amp;&amp; confirmedBytes &gt; steadyStartBytes
-
-        ? ((confirmedBytes - steadyStartBytes) * 8) / (((end - steadyStartTime) / 1000) * 1e6)
-
-        : (confirmedBytes * 8) / (Math.max((end - startTime) / 1000, 0.1) * 1e6);
-
-
+      const totalUp = getTotalUploaded();
+      runMetrics.bytes += totalUp;
+      const finalMbps = steadyIntervals.length
+        ? computeTrimmedMean(steadyIntervals)
+        : (totalUp * 8) / (Math.max((performance.now() - startTime) / 1000, 0.1) * 1e6);
 
       return Number(finalMbps.toFixed(1));
-
     }
-
-
 
     async function runSimulatedPhase(type, baseTarget, signal) {
-
       let current = baseTarget * 0.5;
-
       const samples = [];
-
-      for (let i = 1; i &lt;= 12; i++) {
-
-        if (signal.aborted) throw new DOMException(&#39;Aborted&#39;, &#39;AbortError&#39;);
-
+      for (let i = 1; i <= 12; i++) {
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
         const noise = (Math.random() - 0.48) * (baseTarget * 0.12);
-
         current = Math.max(5, current + (baseTarget - current) * 0.38 + noise);
-
         const rounded = Number(current.toFixed(1));
-
         samples.push(rounded);
-
         setGauge(rounded);
-
-        if (type === &#39;download&#39;) {
-
-          if (rounded &gt; runMetrics.peakDl) runMetrics.peakDl = rounded;
-
+        if (type === 'download') {
+          if (rounded > runMetrics.peakDl) runMetrics.peakDl = rounded;
           runMetrics.bytes += Math.round((rounded * 1e6 / 8) * 0.22);
-
           els.downloadVal.textContent = rounded.toFixed(1);
-
           pushChartPoint(`D${i}`, rounded, null);
-
         } else {
-
-          if (rounded &gt; runMetrics.peakUl) runMetrics.peakUl = rounded;
-
+          if (rounded > runMetrics.peakUl) runMetrics.peakUl = rounded;
           runMetrics.bytes += Math.round((rounded * 1e6 / 8) * 0.22);
-
           els.uploadVal.textContent = rounded.toFixed(1);
-
           pushChartPoint(`U${i}`, null, rounded);
-
         }
-
         await sleep(220);
-
       }
-
-      const avg = samples.slice(2).reduce((a, b) =&gt; a + b, 0) / (samples.length - 2);
-
+      const avg = samples.slice(2).reduce((a, b) => a + b, 0) / (samples.length - 2);
       return Number(avg.toFixed(1));
-
     }
-
-
 
     async function startTest() {
-
       if (isRunning) {
-
         abortController?.abort();
-
         return;
-
       }
-
-
 
       isRunning = true;
-
       abortController = new AbortController();
-
       const { signal } = abortController;
 
-
-
-      els.startBtn.classList.add(&#39;pulse-active&#39;);
-
-      els.startBtnText.textContent = &#39;Stop Test&#39;;
-
-      runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [] };
-
+      els.startBtn.classList.add('pulse-active');
+      els.startBtnText.textContent = 'Stop Test';
+      runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0 };
       els.copyResultBtn.disabled = true;
-
-      els.downloadCardBtn.disabled = true;
-
-      els.whatsappShareBtn.disabled = true;
-
-      els.loadedPingVal.textContent = &#39;-- ms&#39;;
-
-      els.bloatGrade.textContent = &#39;--&#39;;
-
-      els.bloatGrade.className = &#39;px-2 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-400&#39;;
-
-      els.bgmiStatus.textContent = &#39;--&#39;;
-
-      els.valorantStatus.textContent = &#39;--&#39;;
-
-      els.qualityBadge.textContent = &#39;Testing...&#39;;
-
-      els.qualityBadge.className = &#39;px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300&#39;;
-
-      els.peakDlVal.textContent = &#39;-- Mbps&#39;;
-
-      els.peakUlVal.textContent = &#39;-- Mbps&#39;;
-
-      els.dataUsedVal.textContent = &#39;-- MB&#39;;
-
-      els.stabilityVal.textContent = &#39;--&#39;;
-
-      els.pingVal.textContent = &#39;--&#39;;
-
-      els.jitterVal.textContent = &#39;--&#39;;
-
-      els.downloadVal.textContent = &#39;--&#39;;
-
-      els.uploadVal.textContent = &#39;--&#39;;
-
+      els.qualityBadge.textContent = 'Testing...';
+      els.qualityBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300';
+      els.peakDlVal.textContent = '-- Mbps';
+      els.peakUlVal.textContent = '-- Mbps';
+      els.dataUsedVal.textContent = '-- MB';
+      els.stabilityVal.textContent = '--';
+      els.pingVal.textContent = '--';
+      els.jitterVal.textContent = '--';
+      els.downloadVal.textContent = '--';
+      els.uploadVal.textContent = '--';
       setGauge(0);
-
       resetChart();
 
-
-
       const ep = getEndpoints();
-
-      let usedMode = testMode === &#39;live&#39; ? ep.name : &#39;Demo Sim&#39;;
-
-
+      let usedMode = testMode === 'live' ? ep.name : 'Demo Sim';
 
       try {
-
-        // 1. Ping &amp; Jitter
-
-        els.phaseLabel.textContent = &#39;Measuring Ping...&#39;;
-
+        // 1. Ping & Jitter
+        els.phaseLabel.textContent = 'Measuring Ping...';
         let pingRes;
-
-        if (testMode === &#39;live&#39;) {
-
+        if (testMode === 'live') {
           try {
-
             pingRes = await measurePing(ep, signal);
-
           } catch (err) {
-
-            if (err.name === &#39;AbortError&#39;) throw err;
-
-            usedMode = &#39;Demo Sim (Fallback)&#39;;
-
-            showBanner(&#39;Live endpoint blocked or unreachable — switched to Demo Mode. Run the included Node.js server for 100% local accuracy.&#39;, &#39;warn&#39;);
-
+            if (err.name === 'AbortError') throw err;
+            usedMode = 'Demo Sim (Fallback)';
+            showBanner('Live endpoint blocked or unreachable — switched to Demo Mode. Run the included Node.js server for 100% local accuracy.', 'warn');
             await sleep(400);
-
             pingRes = { ping: Math.round(14 + Math.random() * 14), jitter: Number((1.1 + Math.random() * 2.5).toFixed(1)) };
-
           }
-
         } else {
-
           await sleep(450);
-
           pingRes = { ping: Math.round(14 + Math.random() * 14), jitter: Number((1.1 + Math.random() * 2.5).toFixed(1)) };
-
         }
-
         els.pingVal.textContent = pingRes.ping;
-
         els.jitterVal.textContent = pingRes.jitter;
 
-
-
         // 2. Download
-
-        els.phaseLabel.textContent = &#39;Testing Download...&#39;;
-
+        els.phaseLabel.textContent = 'Testing Download...';
         let dlMbps;
-
         let dlProfile = { streams: 4, downMb: 8, upBytes: 1536 * 1024 };
-
         if (usedMode === ep.name) {
-
           try {
-
             const dlRes = await measureDownload(ep, signal);
-
             dlMbps = dlRes.mbps;
-
             dlProfile = dlRes.profile;
-
           } catch (err) {
-
-            if (err.name === &#39;AbortError&#39;) throw err;
-
-            usedMode = &#39;Demo Sim (Fallback)&#39;;
-
-            showBanner(&#39;Download endpoint interrupted — switched to Demo Mode.&#39;, &#39;warn&#39;);
-
-            dlMbps = await runSimulatedPhase(&#39;download&#39;, 95 + Math.random() * 55, signal);
-
+            if (err.name === 'AbortError') throw err;
+            usedMode = 'Demo Sim (Fallback)';
+            showBanner('Download endpoint interrupted — switched to Demo Mode.', 'warn');
+            dlMbps = await runSimulatedPhase('download', 95 + Math.random() * 55, signal);
           }
-
         } else {
-
-          dlMbps = await runSimulatedPhase(&#39;download&#39;, 95 + Math.random() * 55, signal);
-
+          dlMbps = await runSimulatedPhase('download', 95 + Math.random() * 55, signal);
         }
-
         els.downloadVal.textContent = dlMbps.toFixed(1);
 
-
-
         // 3. Upload
-
-        els.phaseLabel.textContent = &#39;Testing Upload...&#39;;
-
+        els.phaseLabel.textContent = 'Testing Upload...';
         let ulMbps;
-
         if (usedMode === ep.name) {
-
           try {
-
             ulMbps = await measureUpload(ep, dlProfile, signal);
-
           } catch (err) {
-
-            if (err.name === &#39;AbortError&#39;) throw err;
-
-            showBanner(&#39;Upload endpoint blocked by browser CORS in preview; Download &amp; Ping are live. Use the Node.js server for real Upload.&#39;, &#39;warn&#39;);
-
-            ulMbps = await runSimulatedPhase(&#39;upload&#39;, Math.max(15, dlMbps * 0.4), signal);
-
+            if (err.name === 'AbortError') throw err;
+            showBanner('Upload endpoint blocked by browser CORS in preview; Download & Ping are live. Use the Node.js server for real Upload.', 'warn');
+            ulMbps = await runSimulatedPhase('upload', Math.max(15, dlMbps * 0.4), signal);
           }
-
         } else {
-
-          ulMbps = await runSimulatedPhase(&#39;upload&#39;, Math.max(15, dlMbps * 0.4), signal);
-
+          ulMbps = await runSimulatedPhase('upload', Math.max(15, dlMbps * 0.4), signal);
         }
-
         els.uploadVal.textContent = ulMbps.toFixed(1);
 
-
-
-        els.phaseLabel.textContent = &#39;Completed&#39;;
-
-        updateLiveIconAndTitle(dlMbps, &#39;Mbps&#39;, &#39;#22d3ee&#39;, &#39;✓&#39;);
-
-        if (&#39;setAppBadge&#39; in navigator) {
-
-          navigator.setAppBadge(Math.max(1, Math.round(dlMbps))).catch(() =&gt; {});
-
-        }
-
+        els.phaseLabel.textContent = 'Completed';
         setGauge(dlMbps);
 
-
-
         lastResult = {
-
-          time: new Date().toLocaleTimeString([], { hour: &#39;2-digit&#39;, minute: &#39;2-digit&#39;, second: &#39;2-digit&#39; }),
-
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
           mode: usedMode,
-
           ping: pingRes.ping,
-
           jitter: pingRes.jitter,
-
           download: dlMbps.toFixed(1),
-
           upload: ulMbps.toFixed(1),
-
           isp: els.ispVal.textContent,
-
           location: els.locationVal.textContent,
-
         };
-
         updateAnalysis(dlMbps, ulMbps, pingRes.ping, pingRes.jitter);
-
         saveHistory(lastResult);
-
       } catch (err) {
-
-        if (err.name === &#39;AbortError&#39;) {
-
-          els.phaseLabel.textContent = &#39;Stopped&#39;;
-
+        if (err.name === 'AbortError') {
+          els.phaseLabel.textContent = 'Stopped';
         } else {
-
-          els.phaseLabel.textContent = &#39;Error&#39;;
-
-          showBanner(&#39;Test failed unexpectedly. Please try again.&#39;, &#39;warn&#39;);
-
+          els.phaseLabel.textContent = 'Error';
+          showBanner('Test failed unexpectedly. Please try again.', 'warn');
         }
-
       } finally {
-
         isRunning = false;
-
-        els.startBtn.classList.remove(&#39;pulse-active&#39;);
-
-        els.startBtnText.textContent = &#39;Start Speed Test&#39;;
-
+        els.startBtn.classList.remove('pulse-active');
+        els.startBtnText.textContent = 'Start Speed Test';
       }
-
     }
-
-
 
     function setReadiness(el, status) {
-
-      if (status === &#39;Great&#39;) {
-
-        el.textContent = &#39;Great&#39;;
-
-        el.className = &#39;text-xs font-semibold text-emerald-400&#39;;
-
-      } else if (status === &#39;Good&#39;) {
-
-        el.textContent = &#39;Good&#39;;
-
-        el.className = &#39;text-xs font-semibold text-cyan-400&#39;;
-
-      } else if (status === &#39;Fair&#39;) {
-
-        el.textContent = &#39;Fair&#39;;
-
-        el.className = &#39;text-xs font-semibold text-amber-400&#39;;
-
+      if (status === 'Great') {
+        el.textContent = 'Great';
+        el.className = 'text-xs font-semibold text-emerald-400';
+      } else if (status === 'Good') {
+        el.textContent = 'Good';
+        el.className = 'text-xs font-semibold text-cyan-400';
+      } else if (status === 'Fair') {
+        el.textContent = 'Fair';
+        el.className = 'text-xs font-semibold text-amber-400';
       } else {
-
-        el.textContent = &#39;Limited&#39;;
-
-        el.className = &#39;text-xs font-semibold text-rose-400&#39;;
-
+        el.textContent = 'Limited';
+        el.className = 'text-xs font-semibold text-rose-400';
       }
-
     }
-
-
 
     function updateAnalysis(dl, ul, ping, jitter) {
-
       const peakDl = Math.max(runMetrics.peakDl, dl);
-
       const peakUl = Math.max(runMetrics.peakUl, ul);
-
       const mbUsed = (runMetrics.bytes / (1024 * 1024)).toFixed(1);
-
-      const lossPct = runMetrics.pingTotal &gt; 0 ? Math.round((runMetrics.pingFails / runMetrics.pingTotal) * 100) : 0;
-
-
+      const lossPct = runMetrics.pingTotal > 0 ? Math.round((runMetrics.pingFails / runMetrics.pingTotal) * 100) : 0;
 
       els.peakDlVal.textContent = `${peakDl.toFixed(1)} Mbps`;
-
       els.peakUlVal.textContent = `${peakUl.toFixed(1)} Mbps`;
-
       els.dataUsedVal.textContent = `${mbUsed} MB`;
+      els.stabilityVal.textContent = `${100 - lossPct}% (${lossPct}% loss)`;
 
-      els.stabilityVal.textContent = `${100 - lossPct}% (${lossPct}% loss · ${runMetrics.pingSpikes || 0} spikes)`;
+      setReadiness(els.readyStream, dl >= 25 ? 'Great' : dl >= 10 ? 'Good' : dl >= 5 ? 'Fair' : 'Limited');
+      setReadiness(els.readyGaming, ping <= 35 && jitter <= 10 ? 'Great' : ping <= 70 ? 'Good' : ping <= 120 ? 'Fair' : 'Limited');
+      setReadiness(els.readyVideo, dl >= 10 && ul >= 5 && jitter <= 20 ? 'Great' : dl >= 4 && ul >= 2 ? 'Good' : 'Fair');
+      setReadiness(els.readyDownload, dl >= 100 ? 'Great' : dl >= 40 ? 'Good' : dl >= 15 ? 'Fair' : 'Limited');
 
-
-
-      setReadiness(els.readyStream, dl &gt;= 25 ? &#39;Great&#39; : dl &gt;= 10 ? &#39;Good&#39; : dl &gt;= 5 ? &#39;Fair&#39; : &#39;Limited&#39;);
-
-      setReadiness(els.readyGaming, ping &lt;= 35 &amp;&amp; jitter &lt;= 10 ? &#39;Great&#39; : ping &lt;= 70 ? &#39;Good&#39; : ping &lt;= 120 ? &#39;Fair&#39; : &#39;Limited&#39;);
-
-      setReadiness(els.readyVideo, dl &gt;= 10 &amp;&amp; ul &gt;= 5 &amp;&amp; jitter &lt;= 20 ? &#39;Great&#39; : dl &gt;= 4 &amp;&amp; ul &gt;= 2 ? &#39;Good&#39; : &#39;Fair&#39;);
-
-      setReadiness(els.readyDownload, dl &gt;= 100 ? &#39;Great&#39; : dl &gt;= 40 ? &#39;Good&#39; : dl &gt;= 15 ? &#39;Fair&#39; : &#39;Limited&#39;);
-
-
-
-      if (dl &gt;= 100 &amp;&amp; ping &lt;= 40) {
-
-        els.qualityBadge.textContent = &#39;Excellent Connection&#39;;
-
-        els.qualityBadge.className = &#39;px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30&#39;;
-
-      } else if (dl &gt;= 30 &amp;&amp; ping &lt;= 80) {
-
-        els.qualityBadge.textContent = &#39;Good Connection&#39;;
-
-        els.qualityBadge.className = &#39;px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30&#39;;
-
+      if (dl >= 100 && ping <= 40) {
+        els.qualityBadge.textContent = 'Excellent Connection';
+        els.qualityBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else if (dl >= 30 && ping <= 80) {
+        els.qualityBadge.textContent = 'Good Connection';
+        els.qualityBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
       } else {
-
-        els.qualityBadge.textContent = &#39;Basic Connection&#39;;
-
-        els.qualityBadge.className = &#39;px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30&#39;;
-
+        els.qualityBadge.textContent = 'Basic Connection';
+        els.qualityBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
       }
-
-      const loadedPing = runMetrics.loadedPings.length
-
-        ? Math.round(runMetrics.loadedPings.reduce((a, b) =&gt; a + b, 0) / runMetrics.loadedPings.length)
-
-        : Math.round(ping + jitter * 2.2);
-
-      const bloatDelta = Math.max(0, loadedPing - ping);
-
-      els.loadedPingVal.textContent = `${loadedPing} ms (+${bloatDelta} ms)`;
-
-
-
-      let grade = &#39;A+&#39;;
-
-      let gradeCls = &#39;bg-emerald-500/20 text-emerald-300&#39;;
-
-      if (bloatDelta &gt; 100) { grade = &#39;C&#39;; gradeCls = &#39;bg-rose-500/20 text-rose-300&#39;; }
-
-      else if (bloatDelta &gt; 45) { grade = &#39;B&#39;; gradeCls = &#39;bg-amber-500/20 text-amber-300&#39;; }
-
-      else if (bloatDelta &gt; 15) { grade = &#39;A&#39;; gradeCls = &#39;bg-cyan-500/20 text-cyan-300&#39;; }
-
-      els.bloatGrade.textContent = grade;
-
-      els.bloatGrade.className = `px-2 py-0.5 rounded-md text-xs font-bold ${gradeCls}`;
-
-
-
-      els.bgmiStatus.textContent = ping &lt;= 45 &amp;&amp; jitter &lt;= 15 ? &#39;Ultra Smooth&#39; : ping &lt;= 85 ? &#39;Playable&#39; : &#39;High Ping&#39;;
-
-      els.valorantStatus.textContent = ping &lt;= 35 &amp;&amp; bloatDelta &lt;= 30 ? &#39;Competitive&#39; : ping &lt;= 70 ? &#39;Good&#39; : &#39;Lag Risk&#39;;
-
-
-
       els.copyResultBtn.disabled = false;
-
-      els.downloadCardBtn.disabled = false;
-
-      els.whatsappShareBtn.disabled = false;
-
     }
 
-
-
-    els.whatsappShareBtn.addEventListener(&#39;click&#39;, () =&gt; {
-
+    els.copyResultBtn.addEventListener('click', async () => {
       if (!lastResult) return;
-
-      const msg = `NetPulse Speed Test Result\nDownload: ${lastResult.download} Mbps | Upload: ${lastResult.upload} Mbps\nPing: ${lastResult.ping} ms | Jitter: ${lastResult.jitter} ms\nNetwork: ${lastResult.isp}\nLocation: ${lastResult.location}\nTest yours: ${window.location.href}`;
-
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, &#39;_blank&#39;, &#39;noopener&#39;);
-
-    });
-
-
-
-    els.downloadCardBtn.addEventListener(&#39;click&#39;, () =&gt; {
-
-      if (!lastResult) return;
-
-      const c = document.createElement(&#39;canvas&#39;);
-
-      c.width = 800;
-
-      c.height = 440;
-
-      const ctx = c.getContext(&#39;2d&#39;);
-
-
-
-      const grad = ctx.createLinearGradient(0, 0, 800, 440);
-
-      grad.addColorStop(0, &#39;#0f172a&#39;);
-
-      grad.addColorStop(1, &#39;#020617&#39;);
-
-      ctx.fillStyle = grad;
-
-      ctx.fillRect(0, 0, 800, 440);
-
-
-
-      ctx.strokeStyle = &#39;rgba(34, 211, 238, 0.35)&#39;;
-
-      ctx.lineWidth = 3;
-
-      ctx.strokeRect(18, 18, 764, 404);
-
-
-
-      ctx.fillStyle = &#39;#22d3ee&#39;;
-
-      ctx.font = &#39;bold 28px Inter, sans-serif&#39;;
-
-      ctx.fillText(&#39;NetPulse Speed Test&#39;, 48, 70);
-
-
-
-      ctx.fillStyle = &#39;#94a3b8&#39;;
-
-      ctx.font = &#39;16px Inter, sans-serif&#39;;
-
-      ctx.fillText(`${lastResult.isp}  •  ${lastResult.location}`, 48, 102);
-
-
-
-      const drawBox = (x, y, w, h, label, val, unit, color) =&gt; {
-
-        ctx.fillStyle = &#39;rgba(30, 41, 59, 0.75)&#39;;
-
-        ctx.fillRect(x, y, w, h);
-
-        ctx.fillStyle = &#39;#94a3b8&#39;;
-
-        ctx.font = &#39;14px Inter, sans-serif&#39;;
-
-        ctx.fillText(label, x + 20, y + 32);
-
-        ctx.fillStyle = color;
-
-        ctx.font = &#39;bold 40px Inter, sans-serif&#39;;
-
-        ctx.fillText(val, x + 20, y + 84);
-
-        ctx.fillStyle = &#39;#cbd5e1&#39;;
-
-        ctx.font = &#39;14px Inter, sans-serif&#39;;
-
-        ctx.fillText(unit, x + 20, y + 110);
-
-      };
-
-
-
-      drawBox(48, 138, 336, 130, &#39;DOWNLOAD&#39;, lastResult.download, &#39;Mbps&#39;, &#39;#22d3ee&#39;);
-
-      drawBox(416, 138, 336, 130, &#39;UPLOAD&#39;, lastResult.upload, &#39;Mbps&#39;, &#39;#a855f7&#39;);
-
-      drawBox(48, 290, 215, 100, &#39;PING&#39;, String(lastResult.ping), &#39;ms&#39;, &#39;#34d399&#39;);
-
-      drawBox(292, 290, 215, 100, &#39;JITTER&#39;, String(lastResult.jitter), &#39;ms&#39;, &#39;#fbbf24&#39;);
-
-      drawBox(536, 290, 216, 100, &#39;BUFFERBLOAT&#39;, els.bloatGrade.textContent, els.loadedPingVal.textContent, &#39;#f8fafc&#39;);
-
-
-
-      ctx.fillStyle = &#39;#64748b&#39;;
-
-      ctx.font = &#39;13px Inter, sans-serif&#39;;
-
-      ctx.fillText(`Tested at ${lastResult.time}  •  ${lastResult.mode}`, 48, 410);
-
-
-
-      const a = document.createElement(&#39;a&#39;);
-
-      a.download = &#39;netpulse-speed-result.png&#39;;
-
-      a.href = c.toDataURL(&#39;image/png&#39;);
-
-      a.click();
-
-    });
-
-
-
-    els.copyResultBtn.addEventListener(&#39;click&#39;, async () =&gt; {
-
-      if (!lastResult) return;
-
       const summary = `NetPulse Speed Test (${lastResult.time})\nNetwork: ${lastResult.isp}\nLocation: ${lastResult.location}\nServer: ${lastResult.mode}\nDownload: ${lastResult.download} Mbps | Upload: ${lastResult.upload} Mbps\nPing: ${lastResult.ping} ms | Jitter: ${lastResult.jitter} ms`;
-
       try {
-
         await navigator.clipboard.writeText(summary);
-
       } catch {
-
-        const ta = document.createElement(&#39;textarea&#39;);
-
+        const ta = document.createElement('textarea');
         ta.value = summary;
-
         document.body.appendChild(ta);
-
         ta.select();
-
-        document.execCommand(&#39;copy&#39;);
-
+        document.execCommand('copy');
         document.body.removeChild(ta);
-
       }
-
-      els.copyBtnText.textContent = &#39;Copied!&#39;;
-
-      setTimeout(() =&gt; { els.copyBtnText.textContent = &#39;Copy Result&#39;; }, 1800);
-
+      els.copyBtnText.textContent = 'Copied!';
+      setTimeout(() => { els.copyBtnText.textContent = 'Copy Result'; }, 1800);
     });
 
-
-
-    els.startBtn.addEventListener(&#39;click&#39;, startTest);
-
-
+    els.startBtn.addEventListener('click', startTest);
 
     async function detectNetworkInfo() {
-
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-
-      let linkInfo = &#39;Link: High-Speed Browser&#39;;
-
+      let linkInfo = 'Link: High-Speed Browser';
       if (conn) {
-
-        const eff = (conn.effectiveType || &#39;&#39;).toLowerCase();
-
-        const speedLabel = eff === &#39;4g&#39; ? &#39;4G / 5G&#39; : (eff ? eff.toUpperCase() : &#39;High-Speed&#39;);
-
-        linkInfo = `Link: ${speedLabel}${conn.type ? &#39; (&#39; + conn.type + &#39;)&#39; : &#39;&#39;}`;
-
+        const eff = (conn.effectiveType || '').toLowerCase();
+        const speedLabel = eff === '4g' ? '4G / 5G' : (eff ? eff.toUpperCase() : 'High-Speed');
+        linkInfo = `Link: ${speedLabel}${conn.type ? ' (' + conn.type + ')' : ''}`;
       }
-
       els.connTypeVal.textContent = linkInfo;
 
-
-
-      const applyMeta = (d) =&gt; {
-
-        els.ispVal.textContent = d.asn ? `${d.org} (${d.asn})` : d.org;
-
-        els.ipVal.textContent = d.ip ? `IP: ${d.ip}` : &#39;IP: Hidden&#39;;
-
-        els.locationVal.textContent = d.loc || &#39;Unknown Location&#39;;
-
-        const tz = d.tz || Intl.DateTimeFormat().resolvedOptions().timeZone || &#39;&#39;;
-
-        els.coordsVal.textContent = [d.coords, tz].filter(Boolean).join(&#39; • &#39;) || &#39;--&#39;;
-
-        els.serverLocVal.textContent = d.colo ? `Cloudflare Edge (${d.colo})` : &#39;Cloudflare Edge&#39;;
-
-      };
-
-
-
       try {
+        const res = await fetch('https://speed.cloudflare.com/meta', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Meta fetch failed');
+        const meta = await res.json();
 
-        const res = await fetch(&#39;https://speed.cloudflare.com/meta&#39;, { cache: &#39;no-store&#39; });
+        const org = meta.asOrganization || 'Unknown Network';
+        const asn = meta.asn ? `AS${meta.asn}` : '';
+        els.ispVal.textContent = asn ? `${org} (${asn})` : org;
+        els.ipVal.textContent = meta.clientIp ? `IP: ${meta.clientIp}` : 'IP: Hidden';
 
-        if (!res.ok) throw new Error(&#39;CF meta failed&#39;);
+        const locParts = [meta.city, meta.region, meta.country].filter(Boolean);
+        els.locationVal.textContent = locParts.length ? locParts.join(', ') : 'Unknown Location';
+        const tz = meta.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const latLon = (meta.latitude && meta.longitude) ? `${Number(meta.latitude).toFixed(2)}, ${Number(meta.longitude).toFixed(2)}` : '';
+        els.coordsVal.textContent = [latLon, tz].filter(Boolean).join(' • ') || (meta.postalCode ? `Postal: ${meta.postalCode}` : '--');
 
-        const m = await res.json();
-
-        applyMeta({
-
-          org: m.asOrganization || &#39;Unknown Network&#39;,
-
-          asn: m.asn ? `AS${m.asn}` : &#39;&#39;,
-
-          ip: m.clientIp,
-
-          loc: [m.city, m.region, m.country].filter(Boolean).join(&#39;, &#39;),
-
-          coords: (m.latitude &amp;&amp; m.longitude) ? `${Number(m.latitude).toFixed(2)}, ${Number(m.longitude).toFixed(2)}` : &#39;&#39;,
-
-          tz: m.timezone,
-
-          colo: typeof m.colo === &#39;string&#39; ? m.colo : (m.colo &amp;&amp; (m.colo.city ? `${m.colo.city}${m.colo.iata ? &#39; · &#39; + m.colo.iata : &#39;&#39;}` : (m.colo.iata || m.colo.code || &#39;&#39;))),
-
-        });
-
-        return;
-
-      } catch {}
-
-
-
-      try {
-
-        const res2 = await fetch(&#39;https://ipwho.is/&#39;, { cache: &#39;no-store&#39; });
-
-        if (!res2.ok) throw new Error(&#39;ipwho failed&#39;);
-
-        const w = await res2.json();
-
-        if (w &amp;&amp; w.success !== false) {
-
-          applyMeta({
-
-            org: (w.connection &amp;&amp; w.connection.isp) || (w.connection &amp;&amp; w.connection.org) || &#39;Unknown Network&#39;,
-
-            asn: (w.connection &amp;&amp; w.connection.asn) ? `AS${w.connection.asn}` : &#39;&#39;,
-
-            ip: w.ip,
-
-            loc: [w.city, w.region, w.country_code].filter(Boolean).join(&#39;, &#39;),
-
-            coords: (w.latitude &amp;&amp; w.longitude) ? `${Number(w.latitude).toFixed(2)}, ${Number(w.longitude).toFixed(2)}` : &#39;&#39;,
-
-            tz: w.timezone &amp;&amp; w.timezone.id,
-
-            colo: &#39;&#39;,
-
-          });
-
-          return;
-
-        }
-
-      } catch {}
-
-
-
-      try {
-
-        const res3 = await fetch(&#39;https://ipapi.co/json/&#39;, { cache: &#39;no-store&#39; });
-
-        if (!res3.ok) throw new Error(&#39;ipapi failed&#39;);
-
-        const a = await res3.json();
-
-        applyMeta({
-
-          org: a.org || &#39;Unknown Network&#39;,
-
-          asn: a.asn || &#39;&#39;,
-
-          ip: a.ip,
-
-          loc: [a.city, a.region, a.country_code].filter(Boolean).join(&#39;, &#39;),
-
-          coords: (a.latitude &amp;&amp; a.longitude) ? `${Number(a.latitude).toFixed(2)}, ${Number(a.longitude).toFixed(2)}` : &#39;&#39;,
-
-          tz: a.timezone,
-
-          colo: &#39;&#39;,
-
-        });
-
-        return;
-
-      } catch {}
-
-
-
-      els.ispVal.textContent = &#39;Unavailable in Preview&#39;;
-
-      els.ipVal.textContent = &#39;Connect internet for ISP lookup&#39;;
-
-      els.locationVal.textContent = &#39;Unavailable&#39;;
-
-      els.coordsVal.textContent = &#39;--&#39;;
-
-      els.serverLocVal.textContent = &#39;Demo / Offline&#39;;
-
+        els.serverLocVal.textContent = meta.colo ? `Cloudflare Edge (${meta.colo})` : 'Cloudflare Edge';
+      } catch {
+        els.ispVal.textContent = 'Unavailable in Preview';
+        els.ipVal.textContent = 'Connect internet for ISP lookup';
+        els.locationVal.textContent = 'Unavailable';
+        els.coordsVal.textContent = '--';
+        els.serverLocVal.textContent = 'Demo / Offline';
+      }
     }
-
-
 
     const modalEls = {
-
-      modal: document.getElementById(&#39;infoModal&#39;),
-
-      title: document.getElementById(&#39;modalTitle&#39;),
-
-      body: document.getElementById(&#39;modalBody&#39;),
-
-      closeBtn: document.getElementById(&#39;closeModalBtn&#39;),
-
-      aboutBtn: document.getElementById(&#39;openAboutBtn&#39;),
-
-      privacyBtn: document.getElementById(&#39;openPrivacyBtn&#39;),
-
-      termsBtn: document.getElementById(&#39;openTermsBtn&#39;),
-
+      modal: document.getElementById('infoModal'),
+      title: document.getElementById('modalTitle'),
+      body: document.getElementById('modalBody'),
+      closeBtn: document.getElementById('closeModalBtn'),
+      aboutBtn: document.getElementById('openAboutBtn'),
+      privacyBtn: document.getElementById('openPrivacyBtn'),
+      termsBtn: document.getElementById('openTermsBtn'),
     };
-
-
 
     const modalContent = {
-
       about: {
-
-        title: &#39;About NetPulse&#39;,
-
-        html: &#39;&lt;p&gt;NetPulse is a lightweight, browser-based internet speed and latency analyzer designed to measure Download, Upload, Ping, Jitter, and ISP network details accurately across mobile (4G/5G) and broadband connections.&lt;/p&gt;&lt;p&gt;Unlike single-file tests, NetPulse uses adaptive multi-stream transfers and trimmed-mean sampling to reflect real-world throughput.&lt;/p&gt;&#39;,
-
+        title: 'About NetPulse',
+        html: '<p>NetPulse is a lightweight, browser-based internet speed and latency analyzer designed to measure Download, Upload, Ping, Jitter, and ISP network details accurately across mobile (4G/5G) and broadband connections.</p><p>Unlike single-file tests, NetPulse uses adaptive multi-stream transfers and trimmed-mean sampling to reflect real-world throughput.</p>',
       },
-
       privacy: {
-
-        title: &#39;Privacy Policy&#39;,
-
-        html: &#39;&lt;p&gt;NetPulse respects your privacy. Speed test results and recent test history are stored only locally in your browser (localStorage) and can be cleared anytime with one click.&lt;/p&gt;&lt;p&gt;During a test, your IP address and ISP metadata are queried solely to display your active network and nearest edge server. We do not sell or share personal browsing data.&lt;/p&gt;&#39;,
-
+        title: 'Privacy Policy',
+        html: '<p>NetPulse respects your privacy. Speed test results and recent test history are stored only locally in your browser (localStorage) and can be cleared anytime with one click.</p><p>During a test, your IP address and ISP metadata are queried solely to display your active network and nearest edge server. We do not sell or share personal browsing data.</p>',
       },
-
       terms: {
-
-        title: &#39;Terms of Use&#39;,
-
-        html: &#39;&lt;p&gt;NetPulse is provided free of charge for informational and network diagnostic purposes. Speed results may vary depending on network congestion, Wi-Fi signal strength, device hardware, and edge server distance.&lt;/p&gt;&#39;,
-
+        title: 'Terms of Use',
+        html: '<p>NetPulse is provided free of charge for informational and network diagnostic purposes. Speed results may vary depending on network congestion, Wi-Fi signal strength, device hardware, and edge server distance.</p>',
       },
-
     };
-
-
 
     function openInfoModal(key) {
-
       const data = modalContent[key];
-
       if (!data) return;
-
       modalEls.title.textContent = data.title;
-
       modalEls.body.innerHTML = data.html;
-
-      modalEls.modal.classList.remove(&#39;hidden&#39;);
-
+      modalEls.modal.classList.remove('hidden');
     }
 
-
-
-    modalEls.aboutBtn.addEventListener(&#39;click&#39;, () =&gt; openInfoModal(&#39;about&#39;));
-
-    modalEls.privacyBtn.addEventListener(&#39;click&#39;, () =&gt; openInfoModal(&#39;privacy&#39;));
-
-    modalEls.termsBtn.addEventListener(&#39;click&#39;, () =&gt; openInfoModal(&#39;terms&#39;));
-
-    modalEls.closeBtn.addEventListener(&#39;click&#39;, () =&gt; modalEls.modal.classList.add(&#39;hidden&#39;));
-
-    modalEls.modal.addEventListener(&#39;click&#39;, (e) =&gt; {
-
-      if (e.target === modalEls.modal) modalEls.modal.classList.add(&#39;hidden&#39;);
-
+    modalEls.aboutBtn.addEventListener('click', () => openInfoModal('about'));
+    modalEls.privacyBtn.addEventListener('click', () => openInfoModal('privacy'));
+    modalEls.termsBtn.addEventListener('click', () => openInfoModal('terms'));
+    modalEls.closeBtn.addEventListener('click', () => modalEls.modal.classList.add('hidden'));
+    modalEls.modal.addEventListener('click', (e) => {
+      if (e.target === modalEls.modal) modalEls.modal.classList.add('hidden');
     });
-
-
-
-    const LANG_KEY = &#39;netpulse_lang_v1&#39;;
-
-    const langSelect = document.getElementById(&#39;langSelect&#39;);
-
-
-
-    const i18n = {
-
-      en: {
-
-        subtitle: &#39;Multi-Stream Speed &amp; Latency Analyzer&#39;,
-
-        lbl_isp: &#39;Network / ISP&#39;,
-
-        lbl_loc: &#39;Operating Location&#39;,
-
-        lbl_srv: &#39;Server &amp; Link&#39;,
-
-        lbl_ping: &#39;Ping&#39;,
-
-        lbl_jitter: &#39;Jitter&#39;,
-
-        lbl_dl: &#39;Download&#39;,
-
-        lbl_ul: &#39;Upload&#39;,
-
-        lbl_chart: &#39;Real-Time Throughput&#39;,
-
-        lbl_analysis: &#39;Connection Analysis &amp; Readiness&#39;,
-
-        lbl_peak_dl: &#39;Peak Download&#39;,
-
-        lbl_peak_ul: &#39;Peak Upload&#39;,
-
-        lbl_data: &#39;Data Transferred&#39;,
-
-        lbl_stability: &#39;Stability / Loss&#39;,
-
-        lbl_4k: &#39;4K Streaming&#39;,
-
-        lbl_gaming: &#39;Online Gaming&#39;,
-
-        lbl_video: &#39;HD Video Calls&#39;,
-
-        lbl_large: &#39;Large Downloads&#39;,
-
-        lbl_history: &#39;Recent Test History&#39;,
-
-        lbl_faq: &#39;Internet Speed Guide &amp; FAQ&#39;,
-
-        start: &#39;Start Speed Test&#39;,
-
-        stop: &#39;Stop Test&#39;,
-
-        live: &#39;Live Test&#39;,
-
-        demo: &#39;Demo Mode&#39;,
-
-        ready: &#39;Ready&#39;,
-
-        clear: &#39;Clear History&#39;,
-
-        copy: &#39;Copy Result&#39;,
-
-        about: &#39;About&#39;,
-
-        privacy: &#39;Privacy Policy&#39;,
-
-        btn_card: &#39;Save Card&#39;,
-
-        btn_wa: &#39;WhatsApp&#39;,
-
-        lbl_bloat: &#39;Loaded Ping / Bufferbloat&#39;,
-
-        lbl_bgmi: &#39;BGMI / Free Fire&#39;,
-
-        lbl_valorant: &#39;Valorant / PC Gaming&#39;,
-
-        terms: &#39;Terms&#39;,
-
-        faq1_q: &#39;What is a good Download &amp; Upload speed?&#39;,
-
-        faq1_a: &#39;For smooth HD streaming and video calls, 10–25 Mbps is sufficient. For 4K streaming, cloud backups, and multi-device households, 50–100+ Mbps is ideal. Upload speeds above 10 Mbps ensure lag-free calls and fast file sharing.&#39;,
-
-        faq2_q: &#39;Why do Ping and Jitter matter?&#39;,
-
-        faq2_a: &#39;Ping measures response time in milliseconds (ms)—under 40 ms is great for online gaming. Jitter measures how consistent your ping is; lower jitter (&lt;10 ms) prevents voice stutter and lag spikes.&#39;,
-
-        faq3_q: &#39;How does NetPulse measure accurately?&#39;,
-
-        faq3_a: &#39;NetPulse runs a quick bandwidth probe to adapt stream count and chunk size, discards TCP slow-start warm-up, and computes a trimmed mean over 250 ms intervals from the nearest edge server.&#39;,
-
-        faq4_q: &#39;How can I improve slow Wi-Fi or 5G speed?&#39;,
-
-        faq4_a: &#39;Switch to 5 GHz Wi-Fi or move closer to your router, pause background downloads, restart your modem/phone, or use an Ethernet cable for desktop devices.&#39;,
-
-      },
-
-      hi: {
-
-        subtitle: &#39;मल्टी-स्ट्रीम इंटरनेट स्पीड और लेटेंसी टेस्ट&#39;,
-
-        lbl_isp: &#39;नेटवर्क / ISP&#39;,
-
-        lbl_loc: &#39;लोकेशन (स्थान)&#39;,
-
-        lbl_srv: &#39;सर्वर और लिंक&#39;,
-
-        lbl_ping: &#39;पिंग&#39;,
-
-        lbl_jitter: &#39;जिटर&#39;,
-
-        lbl_dl: &#39;डाउनलोड&#39;,
-
-        lbl_ul: &#39;अपलोड&#39;,
-
-        lbl_chart: &#39;रियल-टाइम स्पीड ग्राफ&#39;,
-
-        lbl_analysis: &#39;कनेक्शन विश्लेषण और उपयोग क्षमता&#39;,
-
-        lbl_peak_dl: &#39;पीक डाउनलोड&#39;,
-
-        lbl_peak_ul: &#39;पीक अपलोड&#39;,
-
-        lbl_data: &#39;उपयोग डेटा&#39;,
-
-        lbl_stability: &#39;स्थिरता / लॉस&#39;,
-
-        lbl_4k: &#39;4K स्ट्रीमिंग&#39;,
-
-        lbl_gaming: &#39;ऑनलाइन गेमिंग&#39;,
-
-        lbl_video: &#39;HD वीडियो कॉल&#39;,
-
-        lbl_large: &#39;बड़े डाउनलोड&#39;,
-
-        lbl_history: &#39;पिछले टेस्ट का इतिहास&#39;,
-
-        lbl_faq: &#39;इंटरनेट स्पीड गाइड और सवाल&#39;,
-
-        start: &#39;स्पीड टेस्ट शुरू करें&#39;,
-
-        stop: &#39;टेस्ट रोकें&#39;,
-
-        live: &#39;लाइव टेस्ट&#39;,
-
-        demo: &#39;डेमो मोड&#39;,
-
-        ready: &#39;तैयार&#39;,
-
-        clear: &#39;इतिहास मिटाएं&#39;,
-
-        copy: &#39;रिजल्ट कॉपी करें&#39;,
-
-        about: &#39;हमारे बारे में&#39;,
-
-        privacy: &#39;प्राइवेसी पॉलिसी&#39;,
-
-        btn_card: &#39;कार्ड सेव करें&#39;,
-
-        btn_wa: &#39;WhatsApp&#39;,
-
-        lbl_bloat: &#39;लोडेड पिंग / बफरब्लोट&#39;,
-
-        lbl_bgmi: &#39;BGMI / फ्री फायर&#39;,
-
-        lbl_valorant: &#39;Valorant / PC गेमिंग&#39;,
-
-        terms: &#39;नियम और शर्तें&#39;,
-
-        faq1_q: &#39;अच्छी डाउनलोड और अपलोड स्पीड कितनी होनी चाहिए?&#39;,
-
-        faq1_a: &#39;स्मूथ HD स्ट्रीमिंग और वीडियो कॉल के लिए 10–25 Mbps काफी है। 4K वीडियो और कई डिवाइस के लिए 50–100+ Mbps बेहतर होती है। 10 Mbps से ऊपर अपलोड स्पीड तेज़ फ़ाइल शेयरिंग देती है।&#39;,
-
-        faq2_q: &#39;पिंग (Ping) और जिटर (Jitter) क्यों ज़रूरी हैं?&#39;,
-
-        faq2_a: &#39;पिंग मिलीसेकंड (ms) में नेटवर्क रिस्पॉन्स टाइम दिखाता है—गेमिंग के लिए 40 ms से कम अच्छा माना जाता है। कम जिटर (&lt;10 ms) से कॉल या गेम में अटकन नहीं होती।&#39;,
-
-        faq3_q: &#39;NetPulse सटीक स्पीड कैसे मापता है?&#39;,
-
-        faq3_a: &#39;NetPulse पहले छोटा बैंडविड्थ प्रोब चलाकर स्ट्रीम संख्या तय करता है, शुरुआती TCP स्लो-स्टार्ट को हटाता है और पास के एज सर्वर से 250 ms अंतराल का सटीक औसत निकालता है।&#39;,
-
-        faq4_q: &#39;धीमे Wi-Fi या 5G की स्पीड कैसे बढ़ाएं?&#39;,
-
-        faq4_a: &#39;5 GHz Wi-Fi पर स्विच करें या राउटर के पास रहें, बैकग्राउंड डाउनलोड रोकें, फोन/मॉडेम रीस्टार्ट करें, या डेस्कटॉप के लिए ईथरनेट केबल इस्तेमाल करें।&#39;,
-
-      },
-
-      ta: {
-
-        subtitle: &#39;மல்டி-ஸ்ட்ரீம் இணைய வேகம் &amp; லேட்டன்சி சோதனை&#39;,
-
-        lbl_isp: &#39;நெட்வொர்க் / ISP&#39;,
-
-        lbl_loc: &#39;இருப்பிடம்&#39;,
-
-        lbl_srv: &#39;சர்வர் &amp; இணைப்பு&#39;,
-
-        lbl_ping: &#39;பிங்&#39;,
-
-        lbl_jitter: &#39;ஜிட்டர்&#39;,
-
-        lbl_dl: &#39;பதிவிறக்கம்&#39;,
-
-        lbl_ul: &#39;பதிவேற்றம்&#39;,
-
-        lbl_chart: &#39;நேரடி வேக வரைபடம்&#39;,
-
-        lbl_analysis: &#39;இணைப்பு பகுப்பாய்வு &amp; தகுதி&#39;,
-
-        lbl_peak_dl: &#39;உச்ச பதிவிறக்கம்&#39;,
-
-        lbl_peak_ul: &#39;உச்ச பதிவேற்றம்&#39;,
-
-        lbl_data: &#39;பயன்படுத்திய தரவு&#39;,
-
-        lbl_stability: &#39;நிலைத்தன்மை&#39;,
-
-        lbl_4k: &#39;4K ஸ்ட்ரீமிங்&#39;,
-
-        lbl_gaming: &#39;ஆன்லைன் கேமிங்&#39;,
-
-        lbl_video: &#39;HD வீடியோ அழைப்பு&#39;,
-
-        lbl_large: &#39;பெரிய பதிவிறக்கம்&#39;,
-
-        lbl_history: &#39;சமீபத்திய சோதனைகள்&#39;,
-
-        lbl_faq: &#39;இணைய வேக வழிகாட்டி &amp; FAQ&#39;,
-
-        start: &#39;வேக சோதனை தொடங்கு&#39;,
-
-        stop: &#39;நிறுத்து&#39;,
-
-        live: &#39;நேரடி சோதனை&#39;,
-
-        demo: &#39;டெமோ&#39;,
-
-        ready: &#39;தயார்&#39;,
-
-        clear: &#39;வரலாற்றை அழி&#39;,
-
-        copy: &#39;முடிவை நகலெடு&#39;,
-
-        about: &#39;எங்களைப் பற்றி&#39;,
-
-        privacy: &#39;தனியுரிமைக் கொள்கை&#39;,
-
-        btn_card: &#39;படமாக சேமி&#39;,
-
-        btn_wa: &#39;WhatsApp&#39;,
-
-        lbl_bloat: &#39;லோடட் பிங் / பஃபர்ப்ளோட்&#39;,
-
-        lbl_bgmi: &#39;BGMI / Free Fire&#39;,
-
-        lbl_valorant: &#39;Valorant / PC கேமிங்&#39;,
-
-        terms: &#39;விதிமுறைகள்&#39;,
-
-        faq1_q: &#39;நல்ல பதிவிறக்க &amp; பதிவேற்ற வேகம் எவ்வளவு?&#39;,
-
-        faq1_a: &#39;HD வீடியோ மற்றும் அழைப்புகளுக்கு 10–25 Mbps போதும். 4K ஸ்ட்ரீமிங் மற்றும் பல சாதனங்களுக்கு 50–100+ Mbps சிறந்தது. 10 Mbps-க்கு மேல் பதிவேற்றம் வேகமான கோப்பு பகிர்வைத் தரும்.&#39;,
-
-        faq2_q: &#39;பிங் (Ping) மற்றும் ஜிட்டர் (Jitter) ஏன் முக்கியம்?&#39;,
-
-        faq2_a: &#39;பிங் என்பது மில்லிவினாடிகளில் (ms) பதில் நேரம்; ஆன்லைன் கேமிங்கிற்கு 40 ms-க்கு குறைவாக இருப்பது சிறந்தது. குறைந்த ஜிட்டர் (&lt;10 ms) தடையற்ற அழைப்புகளைத் தரும்.&#39;,
-
-        faq3_q: &#39;NetPulse எப்படித் துல்லியமாக அளவிடுகிறது?&#39;,
-
-        faq3_a: &#39;NetPulse விரைவான அலைவரிசை சோதனை மூலம் ஸ்ட்ரீம்களை அமைத்து, ஆரம்ப TCP தாமதத்தை நீக்கி, அருகிலுள்ள எட்ஜ் சர்வரில் இருந்து துல்லியமான சராசரியைக் கணக்கிடுகிறது.&#39;,
-
-        faq4_q: &#39;மெதுவான Wi-Fi அல்லது 5G வேகத்தை எப்படி மேம்படுத்துவது?&#39;,
-
-        faq4_a: &#39;5 GHz Wi-Fi-க்கு மாறவும், ரவுட்டருக்கு அருகில் இருக்கவும், பின்னணி பதிவிறக்கங்களை நிறுத்தவும், அல்லது சாதனத்தை மறுதொடக்கம் செய்யவும்.&#39;,
-
-      },
-
-      te: {
-
-        subtitle: &#39;మల్టీ-స్ట్రీమ్ ఇంటర్నెట్ స్పీడ్ &amp; లేటెన్సీ పరీక్ష&#39;,
-
-        lbl_isp: &#39;నెట్‌వర్క్ / ISP&#39;,
-
-        lbl_loc: &#39;ప్రదేశం (లొకేషన్)&#39;,
-
-        lbl_srv: &#39;సర్వర్ &amp; లింక్&#39;,
-
-        lbl_ping: &#39;పింగ్&#39;,
-
-        lbl_jitter: &#39;జిట్టర్&#39;,
-
-        lbl_dl: &#39;డౌన్‌లోడ్&#39;,
-
-        lbl_ul: &#39;అప్‌లోడ్&#39;,
-
-        lbl_chart: &#39;రియల్-టైమ్ స్పీడ్ గ్రాఫ్&#39;,
-
-        lbl_analysis: &#39;కనెక్షన్ విశ్లేషణ &amp; సామర్థ్యం&#39;,
-
-        lbl_peak_dl: &#39;గరిష్ట డౌన్‌లోడ్&#39;,
-
-        lbl_peak_ul: &#39;గరిష్ట అప్‌లోడ్&#39;,
-
-        lbl_data: &#39;వాడిన డేటా&#39;,
-
-        lbl_stability: &#39;స్థిరత్వం / లాస్&#39;,
-
-        lbl_4k: &#39;4K స్ట్రీమింగ్&#39;,
-
-        lbl_gaming: &#39;ఆన్‌లైన్ గేమింగ్&#39;,
-
-        lbl_video: &#39;HD వీడియో కాల్స్&#39;,
-
-        lbl_large: &#39;పెద్ద డౌన్‌లోడ్స్&#39;,
-
-        lbl_history: &#39;ఇటీవలి పరీక్షల చరిత్ర&#39;,
-
-        lbl_faq: &#39;ఇంటర్నెట్ స్పీడ్ గైడ్ &amp; FAQ&#39;,
-
-        start: &#39;స్పీడ్ టెస్ట్ ప్రారంభించండి&#39;,
-
-        stop: &#39;ఆపండి&#39;,
-
-        live: &#39;లైవ్ టెస్ట్&#39;,
-
-        demo: &#39;డెమో మోడ్&#39;,
-
-        ready: &#39;సిద్ధం&#39;,
-
-        clear: &#39;చరిత్రను క్లియర్ చేయి&#39;,
-
-        copy: &#39;ఫలితం కాపీ చేయి&#39;,
-
-        about: &#39;మా గురించి&#39;,
-
-        privacy: &#39;ప్రైవసీ పాలసీ&#39;,
-
-        btn_card: &#39;కార్డ్ సేవ్ చేయి&#39;,
-
-        btn_wa: &#39;WhatsApp&#39;,
-
-        lbl_bloat: &#39;లోడెడ్ పింగ్ / బఫర్‌బ్లోట్&#39;,
-
-        lbl_bgmi: &#39;BGMI / Free Fire&#39;,
-
-        lbl_valorant: &#39;Valorant / PC గేమింగ్&#39;,
-
-        terms: &#39;నిబంధనలు&#39;,
-
-        faq1_q: &#39;మంచి డౌన్‌లోడ్ &amp; అప్‌లోడ్ స్పీడ్ ఎంత ఉండాలి?&#39;,
-
-        faq1_a: &#39;HD స్ట్రీమింగ్ మరియు వీడియో కాల్స్‌కు 10–25 Mbps సరిపోతుంది. 4K స్ట్రీమింగ్ మరియు ఎక్కువ డివైజ్‌లకు 50–100+ Mbps ఉత్తమం. 10 Mbps కంటే ఎక్కువ అప్‌లోడ్ వేగవంతమైన షేరింగ్ ఇస్తుంది.&#39;,
-
-        faq2_q: &#39;పింగ్ (Ping) మరియు జిట్టర్ (Jitter) ఎందుకు ముఖ్యం?&#39;,
-
-        faq2_a: &#39;పింగ్ మిల్లీసెకన్లలో (ms) రెస్పాన్స్ టైమ్ చూపుతుంది—గేమింగ్‌కు 40 ms కంటే తక్కువ మంచిది. తక్కువ జిట్టర్ (&lt;10 ms) వాయిస్ మరియు గేమ్ లాగ్‌ను తగ్గిస్తుంది.&#39;,
-
-        faq3_q: &#39;NetPulse ఖచ్చితమైన వేగాన్ని ఎలా కొలుస్తుంది?&#39;,
-
-        faq3_a: &#39;NetPulse ముందుగా బ్యాండ్‌విడ్త్ ప్రోబ్ చేసి స్ట్రీమ్‌లను సెట్ చేస్తుంది, ప్రారంభ TCP స్లో-స్టార్ట్‌ను తీసివేసి సమీప ఎడ్జ్ సర్వర్ నుండి ఖచ్చితమైన సగటును లెక్కిస్తుంది.&#39;,
-
-        faq4_q: &#39;నెమ్మదైన Wi-Fi లేదా 5G వేగాన్ని ఎలా పెంచాలి?&#39;,
-
-        faq4_a: &#39;5 GHz Wi-Fi కు మారండి లేదా రౌటర్ దగ్గరకు వెళ్ళండి, బ్యాక్‌గ్రౌండ్ డౌన్‌లోడ్స్ ఆపండి, మోడెమ్/ఫోన్ రీస్టార్ట్ చేయండి.&#39;,
-
-      },
-
-      kn: {
-
-        subtitle: &#39;ಮಲ್ಟಿ-ಸ್ಟ್ರೀಮ್ ಇಂಟರ್ನೆಟ್ ವೇಗ ಮತ್ತು ಲೇಟೆನ್ಸಿ ಪರೀಕ್ಷೆ&#39;,
-
-        lbl_isp: &#39;ನೆಟ್‌ವರ್ಕ್ / ISP&#39;,
-
-        lbl_loc: &#39;ಸ್ಥಳ (ಲೊಕೇಶನ್)&#39;,
-
-        lbl_srv: &#39;ಸರ್ವರ್ ಮತ್ತು ಲಿಂಕ್&#39;,
-
-        lbl_ping: &#39;ಪಿಂಗ್&#39;,
-
-        lbl_jitter: &#39;ಜಿಟ್ಟರ್&#39;,
-
-        lbl_dl: &#39;ಡೌನ್‌ಲೋಡ್&#39;,
-
-        lbl_ul: &#39;ಅಪ್‌ಲೋಡ್&#39;,
-
-        lbl_chart: &#39;ರಿಯಲ್-ಟೈಮ್ ವೇಗ ಗ್ರಾಫ್&#39;,
-
-        lbl_analysis: &#39;ಸಂಪರ್ಕ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಸಿದ್ಧತೆ&#39;,
-
-        lbl_peak_dl: &#39;ಗರಿಷ್ಠ ಡೌನ್‌ಲೋಡ್&#39;,
-
-        lbl_peak_ul: &#39;ಗರಿಷ್ಠ ಅಪ್‌ಲೋಡ್&#39;,
-
-        lbl_data: &#39;ಬಳಸಿದ ಡೇಟಾ&#39;,
-
-        lbl_stability: &#39;ಸ್ಥಿರತೆ / ಲಾಸ್&#39;,
-
-        lbl_4k: &#39;4K ಸ್ಟ್ರೀಮಿಂಗ್&#39;,
-
-        lbl_gaming: &#39;ಆನ್‌ಲೈನ್ ಗೇಮಿಂಗ್&#39;,
-
-        lbl_video: &#39;HD ವಿಡಿಯೋ ಕರೆಗಳು&#39;,
-
-        lbl_large: &#39;ದೊಡ್ಡ ಡೌನ್‌ಲೋಡ್‌ಗಳು&#39;,
-
-        lbl_history: &#39;ಇತ್ತೀಚಿನ ಪರೀಕ್ಷೆಗಳು&#39;,
-
-        lbl_faq: &#39;ಇಂಟರ್ನೆಟ್ ವೇಗ ಮಾರ್ಗದರ್ಶಿ&#39;,
-
-        start: &#39;ವೇಗ ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ&#39;,
-
-        stop: &#39;ನಿಲ್ಲಿಸಿ&#39;,
-
-        live: &#39;ಲೈವ್ ಪರೀಕ್ಷೆ&#39;,
-
-        demo: &#39;ಡೆಮೋ ಮೋಡ್&#39;,
-
-        ready: &#39;ಸಿದ್ಧ&#39;,
-
-        clear: &#39;ಇತಿಹಾಸ ಅಳಿಸಿ&#39;,
-
-        copy: &#39;ಫಲಿತಾಂಶ ಕಾಪಿ ಮಾಡಿ&#39;,
-
-        about: &#39;ನಮ್ಮ ಬಗ್ಗೆ&#39;,
-
-        privacy: &#39;ಗೌಪ್ಯತಾ ನೀತಿ&#39;,
-
-        btn_card: &#39;ಕಾರ್ಡ್ ಉಳಿಸಿ&#39;,
-
-        btn_wa: &#39;WhatsApp&#39;,
-
-        lbl_bloat: &#39;ಲೋಡೆಡ್ ಪಿಂಗ್ / ಬಫರ್‌ಬ್ಲೋಟ್&#39;,
-
-        lbl_bgmi: &#39;BGMI / Free Fire&#39;,
-
-        lbl_valorant: &#39;Valorant / PC ಗೇಮಿಂಗ್&#39;,
-
-        terms: &#39;ನಿಯಮಗಳು&#39;,
-
-        faq1_q: &#39;ಉತ್ತಮ ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ವೇಗ ಎಷ್ಟಿರಬೇಕು?&#39;,
-
-        faq1_a: &#39;HD ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ವಿಡಿಯೋ ಕರೆಗಳಿಗೆ 10–25 Mbps ಸಾಕು. 4K ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ಹಲವು ಸಾಧನಗಳಿಗೆ 50–100+ Mbps ಉತ್ತಮ. 10 Mbps ಗಿಂತ ಹೆಚ್ಚಿನ ಅಪ್‌ಲೋಡ್ ವೇಗದ ಫೈಲ್ ಹಂಚಿಕೆ ನೀಡುತ್ತದೆ.&#39;,
-
-        faq2_q: &#39;ಪಿಂಗ್ (Ping) ಮತ್ತು ಜಿಟ್ಟರ್ (Jitter) ಏಕೆ ಮುಖ್ಯ?&#39;,
-
-        faq2_a: &#39;ಪಿಂಗ್ ಮಿಲಿಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ (ms) ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯ ತೋರಿಸುತ್ತದೆ—ಗೇಮಿಂಗ್‌ಗೆ 40 ms ಒಳಗಿದ್ದರೆ ಉತ್ತಮ. ಕಡಿಮೆ ಜಿಟ್ಟರ್ (&lt;10 ms) ಕರೆಗಳಲ್ಲಿ ಅಡಚಣೆ ತಪ್ಪಿಸುತ್ತದೆ.&#39;,
-
-        faq3_q: &#39;NetPulse ನಿಖರವಾಗಿ ಹೇಗೆ ಅಳೆಯುತ್ತದೆ?&#39;,
-
-        faq3_a: &#39;NetPulse ಸಣ್ಣ ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್ ಪರೀಕ್ಷೆಯ ಮೂಲಕ ಸ್ಟ್ರೀಮ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ, ಆರಂಭಿಕ TCP ವಿಳಂಬವನ್ನು ತೆಗೆದುಹಾಕಿ ಹತ್ತಿರದ ಎಡ್ಜ್ ಸರ್ವರ್‌ನಿಂದ ನಿಖರ ಸರಾಸರಿ ಲೆಕ್ಕಹಾಕುತ್ತದೆ.&#39;,
-
-        faq4_q: &#39;ನಿಧಾನವಾದ Wi-Fi ಅಥವಾ 5G ವೇಗವನ್ನು ಹೇಗೆ ಸುಧಾರಿಸುವುದು?&#39;,
-
-        faq4_a: &#39;5 GHz Wi-Fi ಗೆ ಬದಲಾಯಿಸಿ, ರೂಟರ್ ಹತ್ತಿರ ಇರಿ, ಹಿನ್ನೆಲೆ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ನಿಲ್ಲಿಸಿ ಅಥವಾ ಮೋಡೆಮ್/ಫೋನ್ ರೀಸ್ಟಾರ್ಟ್ ಮಾಡಿ.&#39;,
-
-      },
-
-      ml: {
-
-        subtitle: &#39;മൾട്ടി-സ്ട്രീം ഇന്റർനെറ്റ് സ്പീഡ് &amp; ലേറ്റൻസി ടെസ്റ്റ്&#39;,
-
-        lbl_isp: &#39;നെറ്റ്‌വർക്ക് / ISP&#39;,
-
-        lbl_loc: &#39;സ്ഥലം (ലൊക്കേഷൻ)&#39;,
-
-        lbl_srv: &#39;സെർവർ &amp; ലിങ്ക്&#39;,
-
-        lbl_ping: &#39;പിംഗ്&#39;,
-
-        lbl_jitter: &#39;ജിറ്റർ&#39;,
-
-        lbl_dl: &#39;ഡൗൺലോഡ്&#39;,
-
-        lbl_ul: &#39;അപ്‌ലോഡ്&#39;,
-
-        lbl_chart: &#39;തത്സമയ സ്പീഡ് ഗ്രാഫ്&#39;,
-
-        lbl_analysis: &#39;കണക്ഷൻ വിശകലനം&#39;,
-
-        lbl_peak_dl: &#39;പരമാവധി ഡൗൺലോഡ്&#39;,
-
-        lbl_peak_ul: &#39;പരമാവധി അപ്‌ലോഡ്&#39;,
-
-        lbl_data: &#39;ഉപയോഗിച്ച ഡാറ്റ&#39;,
-
-        lbl_stability: &#39;സ്ഥിരത / നഷ്ടം&#39;,
-
-        lbl_4k: &#39;4K സ്ട്രീമിംഗ്&#39;,
-
-        lbl_gaming: &#39;ഓൺലൈನ್ ഗെയിമിംഗ്&#39;,
-
-        lbl_video: &#39;HD വീഡിയോ കോൾ&#39;,
-
-        lbl_large: &#39;വലിയ ഡൗൺലോഡുകൾ&#39;,
-
-        lbl_history: &#39;സമീപകാല ടെസ്റ്റുകൾ&#39;,
-
-        lbl_faq: &#39;ഇന്റർനെറ്റ് സ്പീഡ് ഗൈഡ് &amp; FAQ&#39;,
-
-        start: &#39;സ്പീഡ് ടെസ്റ്റ് തുടങ്ങുക&#39;,
-
-        stop: &#39;നിർത്തുക&#39;,
-
-        live: &#39;ലൈവ് ടെസ്റ്റ്&#39;,
-
-        demo: &#39;ഡെമോ മോഡ്&#39;,
-
-        ready: &#39;തയ്യാർ&#39;,
-
-        clear: &#39;ചരിത്രം മായ്ക്കുക&#39;,
-
-        copy: &#39;ഫലം പകർത്തുക&#39;,
-
-        about: &#39;ഞങ്ങളെക്കുറിച്ച്&#39;,
-
-        privacy: &#39;സ്വകാര്യതാ നയം&#39;,
-
-        btn_card: &#39;കാർഡ് സേവ് ചെയ്യുക&#39;,
-
-        btn_wa: &#39;WhatsApp&#39;,
-
-        lbl_bloat: &#39;ലോഡഡ് പിംഗ് / ബഫർബ്ലോട്ട്&#39;,
-
-        lbl_bgmi: &#39;BGMI / Free Fire&#39;,
-
-        lbl_valorant: &#39;Valorant / PC ഗെയിമിംഗ്&#39;,
-
-        terms: &#39;നിബന്ധനകൾ&#39;,
-
-        faq1_q: &#39;നല്ല ഡൗൺലോഡ് &amp; അപ്‌ലോഡ് വേഗത എത്രയാണ്?&#39;,
-
-        faq1_a: &#39;HD സ്ട്രീമിംഗിനും വീഡിയോ കോളുകൾക്കും 10–25 Mbps മതി. 4K സ്ട്രീമിംഗിനും കൂടുതൽ ഉപകരണങ്ങൾക്കും 50–100+ Mbps മികച്ചതാണ്. 10 Mbps-ന് മുകളിലുള്ള അപ്‌ലോഡ് വേഗതയേറിയ ഫയൽ പങ്കിടൽ നൽകുന്നു.&#39;,
-
-        faq2_q: &#39;പിംഗും (Ping) ജിറ്ററും (Jitter) എന്തുകൊണ്ട് പ്രധാനമാണ്?&#39;,
-
-        faq2_a: &#39;പിംഗ് മില്ലിസെക്കൻഡിൽ (ms) പ്രതികരണ സമയം കാണിക്കുന്നു—ഗെയിമിംഗിന് 40 ms-ൽ താഴെ മികച്ചതാണ്. കുറഞ്ഞ ജിറ്റർ (&lt;10 ms) കോളുകളിലെ തടസ്സം ഒഴിവാക്കുന്നു.&#39;,
-
-        faq3_q: &#39;NetPulse എങ്ങനെയാണ് കൃത്യമായി അളക്കുന്നത്?&#39;,
-
-        faq3_a: &#39;NetPulse വേഗത്തിലുള്ള ബാൻഡ്‌വിഡ്ത്ത് പരിശോധനയിലൂടെ സ്ട്രീമുകൾ ക്രമീകരിച്ച്, തുടക്കത്തിലെ TCP കാലതാമസം ഒഴിവാക്കി അടുത്തുള്ള എഡ്ജ് സെർവറിൽ നിന്ന് കൃത്യമായ ശരാശരി കണക്കാക്കുന്നു.&#39;,
-
-        faq4_q: &#39;വേഗത കുറഞ്ഞ Wi-Fi അല്ലെങ്കിൽ 5G എങ്ങനെ മെച്ചപ്പെടുത്താം?&#39;,
-
-        faq4_a: &#39;5 GHz Wi-Fi-യിലേക്ക് മാറുക, റൂട്ടറിന് അടുത്ത് നിൽക്കുക, പശ്ചാത്തല ഡൗൺലോഡുകൾ നിർത്തുക, അല്ലെങ്കിൽ മോഡം/ഫോൺ റീസ്റ്റാർಟ್ ചെയ്യുക.&#39;,
-
-      }
-
-    };
-
-
-
-    function applyLanguage(lang) {
-
-      const t = i18n[lang] || i18n.en;
-
-      document.querySelectorAll(&#39;[data-i18n]&#39;).forEach(el =&gt; {
-
-        const key = el.getAttribute(&#39;data-i18n&#39;);
-
-        if (t[key]) el.textContent = t[key];
-
-      });
-
-      if (!isRunning) {
-
-        els.startBtnText.textContent = t.start;
-
-        els.phaseLabel.textContent = t.ready;
-
-      }
-
-      els.modeLiveBtn.textContent = t.live;
-
-      els.modeSimBtn.textContent = t.demo;
-
-      els.clearHistoryBtn.textContent = t.clear;
-
-      els.copyBtnText.textContent = t.copy;
-
-      modalEls.aboutBtn.textContent = t.about;
-
-      modalEls.privacyBtn.textContent = t.privacy;
-
-      modalEls.termsBtn.textContent = t.terms;
-
-      try { localStorage.setItem(LANG_KEY, lang); } catch {}
-
-    }
-
-
-
-    langSelect.addEventListener(&#39;change&#39;, (e) =&gt; applyLanguage(e.target.value));
-
-    try {
-
-      const savedLang = localStorage.getItem(LANG_KEY);
-
-      if (savedLang &amp;&amp; i18n[savedLang]) {
-
-        langSelect.value = savedLang;
-
-        applyLanguage(savedLang);
-
-      }
-
-    } catch {}
-
-
-
-    const THEME_KEY = &#39;netpulse_theme_v1&#39;;
-
-    const themeToggleBtn = document.getElementById(&#39;themeToggleBtn&#39;);
-
-    const themeIconSun = document.getElementById(&#39;themeIconSun&#39;);
-
-    const themeIconMoon = document.getElementById(&#39;themeIconMoon&#39;);
-
-
-
-    function applyTheme(mode) {
-
-      const isLight = mode === &#39;light&#39;;
-
-      document.body.classList.toggle(&#39;light-mode&#39;, isLight);
-
-      themeIconSun.classList.toggle(&#39;hidden&#39;, isLight);
-
-      themeIconMoon.classList.toggle(&#39;hidden&#39;, !isLight);
-
-      if (speedChart) {
-
-        const gridColor = isLight ? &#39;rgba(15, 23, 42, 0.08)&#39; : &#39;rgba(148, 163, 184, 0.08)&#39;;
-
-        const tickColor = isLight ? &#39;#475569&#39; : &#39;#64748b&#39;;
-
-        speedChart.options.scales.x.grid.color = gridColor;
-
-        speedChart.options.scales.y.grid.color = gridColor;
-
-        speedChart.options.scales.x.ticks.color = tickColor;
-
-        speedChart.options.scales.y.ticks.color = tickColor;
-
-        speedChart.update();
-
-      }
-
-      try { localStorage.setItem(THEME_KEY, mode); } catch {}
-
-    }
-
-
-
-    themeToggleBtn.addEventListener(&#39;click&#39;, () =&gt; {
-
-      const next = document.body.classList.contains(&#39;light-mode&#39;) ? &#39;dark&#39; : &#39;light&#39;;
-
-      applyTheme(next);
-
-    });
-
-
-
-    try {
-
-      const savedTheme = localStorage.getItem(THEME_KEY);
-
-      if (savedTheme === &#39;light&#39;) applyTheme(&#39;light&#39;);
-
-    } catch {}
-
-
 
     detectNetworkInfo();
-
     initChart();
-
     renderHistory();
-
-
-
-    // Export History to CSV
-
-    document.getElementById(&#39;exportCsvBtn&#39;)?.addEventListener(&#39;click&#39;, () =&gt; {
-
-      const items = loadHistory();
-
-      if (!items.length) {
-
-        showBanner(&#39;No test history to export yet. Run a speed test first.&#39;, &#39;warn&#39;);
-
-        return;
-
-      }
-
-      const header = [&#39;Time&#39;, &#39;Server&#39;, &#39;ISP&#39;, &#39;Location&#39;, &#39;Ping (ms)&#39;, &#39;Jitter (ms)&#39;, &#39;Download (Mbps)&#39;, &#39;Upload (Mbps)&#39;];
-
-      const rows = items.map(r =&gt; [
-
-        r.time, r.mode, r.isp || &#39;--&#39;, r.location || &#39;--&#39;, r.ping, r.jitter, r.download, r.upload
-
-      ].map(v =&gt; `&quot;${String(v).replace(/&quot;/g, &#39;&quot;&quot;&#39;)}&quot;`).join(&#39;,&#39;));
-
-      const csv = [header.join(&#39;,&#39;), ...rows].join(&#39;\n&#39;);
-
-      const blob = new Blob([csv], { type: &#39;text/csv;charset=utf-8;&#39; });
-
-      const a = document.createElement(&#39;a&#39;);
-
-      a.href = URL.createObjectURL(blob);
-
-      a.download = &#39;netpulse-history.csv&#39;;
-
-      a.click();
-
-      URL.revokeObjectURL(a.href);
-
-    });
-
-
-
-    // Live Ping &amp; Packet Loss Monitor
-
-    let livePingActive = false;
-
-    let livePingAbort = null;
-
-    const livePingBtn = document.getElementById(&#39;livePingBtn&#39;);
-
-    const livePingBtnText = document.getElementById(&#39;livePingBtnText&#39;);
-
-    const livePingStats = document.getElementById(&#39;livePingStats&#39;);
-
-
-
-    async function toggleLivePing() {
-
-      if (livePingActive) {
-
-        livePingActive = false;
-
-        livePingAbort?.abort();
-
-        livePingBtnText.textContent = &#39;Start Live Ping Monitor&#39;;
-
-        return;
-
-      }
-
-      if (isRunning) return;
-
-      if (liveSpeedActive) await toggleLiveSpeed();
-
-      livePingActive = true;
-
-      livePingAbort = new AbortController();
-
-      livePingBtnText.textContent = &#39;Stop Live Ping&#39;;
-
-      livePingStats.classList.remove(&#39;hidden&#39;);
-
-
-
-      const ep = getEndpoints();
-
-      const samples = [];
-
-      let total = 0;
-
-      let fails = 0;
-
-      let spikes = 0;
-
-
-
-      while (livePingActive &amp;&amp; !livePingAbort.signal.aborted) {
-
-        total++;
-
-        try {
-
-          const dt = await probeSinglePing(ep.pingUrl(), livePingAbort.signal);
-
-          samples.push(dt);
-
-          if (samples.length &gt; 30) samples.shift();
-
-          const avg = samples.reduce((a, b) =&gt; a + b, 0) / samples.length;
-
-          if (samples.length &gt;= 3 &amp;&amp; dt &gt; Math.max(avg * 2, avg + 35)) spikes++;
-
-          document.getElementById(&#39;lpNow&#39;).textContent = `${Math.round(dt)} ms`;
-
-          updateLiveIconAndTitle(dt, &#39;ms&#39;, &#39;#10b981&#39;, &#39;&#39;);
-
-          document.getElementById(&#39;lpAvg&#39;).textContent = `${Math.round(avg)} ms`;
-
-        } catch (e) {
-
-          if (e.name === &#39;AbortError&#39;) break;
-
-          fails++;
-
-          document.getElementById(&#39;lpNow&#39;).textContent = &#39;Lost&#39;;
-
-        }
-
-        const lossPct = Math.round((fails / total) * 100);
-
-        document.getElementById(&#39;lpLoss&#39;).textContent = `${lossPct}%`;
-
-        document.getElementById(&#39;lpSpikes&#39;).textContent = String(spikes);
-
-        await sleep(900);
-
-      }
-
-    }
-
-    livePingBtn?.addEventListener(&#39;click&#39;, toggleLivePing);
-
-
-
-    // Continuous Live Speed Monitor (512 KB probes every 2s, auto-stops after 60 checks / ~30 MB cap)
-
-    let liveSpeedActive = false;
-
-    let liveSpeedAbort = null;
-
-    const liveSpeedBtn = document.getElementById(&#39;liveSpeedBtn&#39;);
-
-    const liveSpeedBtnText = document.getElementById(&#39;liveSpeedBtnText&#39;);
-
-
-
-    async function toggleLiveSpeed() {
-
-      if (liveSpeedActive) {
-
-        liveSpeedActive = false;
-
-        liveSpeedAbort?.abort();
-
-        liveSpeedBtnText.textContent = &#39;Live Speed Monitor&#39;;
-
-        syncMiniWidget();
-
-      updateLiveNotification(numStr, unit, arrow);
-
-        return;
-
-      }
-
-      if (isRunning) return;
-
-      if (livePingActive) await toggleLivePing();
-
-
-
-      liveSpeedActive = true;
-
-      liveSpeedAbort = new AbortController();
-
-      liveSpeedBtnText.textContent = &#39;Stop Live Speed&#39;;
-
-      livePingStats.classList.remove(&#39;hidden&#39;);
-
-
-
-      const PROBE_BYTES = 524288; // 512 KB lightweight probe
-
-      let checks = 0;
-
-      const MAX_CHECKS = 60;
-
-
-
-      while (liveSpeedActive &amp;&amp; !liveSpeedAbort.signal.aborted &amp;&amp; checks &lt; MAX_CHECKS) {
-
-        checks++;
-
-        const url = `https://speed.cloudflare.com/__down?bytes=${PROBE_BYTES}&amp;t=${performance.now()}`;
-
-        try {
-
-          const t0 = performance.now();
-
-          const res = await fetch(url, { cache: &#39;no-store&#39;, signal: liveSpeedAbort.signal });
-
-          const buf = await res.arrayBuffer();
-
-          const totalDt = performance.now() - t0;
-
-
-
-          let dlMs = totalDt;
-
-          let pingMs = totalDt;
-
-          try {
-
-            const entries = performance.getEntriesByName(url, &#39;resource&#39;);
-
-            const e = entries[entries.length - 1];
-
-            if (e &amp;&amp; e.responseEnd &gt; e.responseStart &amp;&amp; e.responseStart &gt; 0) {
-
-              dlMs = Math.max(4, e.responseEnd - e.responseStart);
-
-              if (e.requestStart &gt; 0 &amp;&amp; e.responseStart &gt;= e.requestStart) {
-
-                pingMs = Math.max(1, e.responseStart - e.requestStart);
-
-              }
-
-            }
-
-          } catch {}
-
-
-
-          const mbps = (buf.byteLength * 8) / ((dlMs / 1000) * 1e6);
-
-          const lsEl = document.getElementById(&#39;lsNow&#39;);
-
-          const lpEl = document.getElementById(&#39;lpNow&#39;);
-
-          if (lsEl) lsEl.textContent = `${mbps.toFixed(1)} Mbps`;
-
-          if (lpEl) lpEl.textContent = `${Math.round(pingMs)} ms`;
-
-          updateLiveIconAndTitle(mbps, &#39;Mbps&#39;, &#39;#22d3ee&#39;, &#39;↓&#39;);
-
-        } catch (e) {
-
-          if (e.name === &#39;AbortError&#39;) break;
-
-          const lsEl = document.getElementById(&#39;lsNow&#39;);
-
-          if (lsEl) lsEl.textContent = &#39;Offline&#39;;
-
-        }
-
-        await sleep(1800);
-
-      }
-
-
-
-      if (liveSpeedActive) {
-
-        liveSpeedActive = false;
-
-        liveSpeedBtnText.textContent = &#39;Live Speed Monitor&#39;;
-
-        syncMiniWidget();
-
-        showBanner(&#39;Live Speed Monitor paused after 2 minutes to save data. Click again anytime to resume.&#39;, &#39;info&#39;);
-
-      }
-
-    }
-
-    liveSpeedBtn?.addEventListener(&#39;click&#39;, toggleLiveSpeed);
-
-
-
-    // Phone Notification Live Speed Updater (updates a single silent notification while active)
-
-    let notifySpeedEnabled = false;
-
-    let lastNotifyAt = 0;
-
-    const notifySpeedBtn = document.getElementById(&#39;notifySpeedBtn&#39;);
-
-    const notifySpeedBtnText = document.getElementById(&#39;notifySpeedBtnText&#39;);
-
-
-
-    async function updateLiveNotification(numStr, unit, arrow) {
-
-      if (!notifySpeedEnabled || !(&#39;Notification&#39; in window) || Notification.permission !== &#39;granted&#39;) return;
-
-      const now = performance.now();
-
-      if (now - lastNotifyAt &lt; 2000) return;
-
-      lastNotifyAt = now;
-
-      const pingTxt = (liveSpeedActive || livePingActive) ? (document.getElementById(&#39;lpNow&#39;)?.textContent || &#39;-- ms&#39;) : (els.pingVal.textContent !== &#39;--&#39; ? els.pingVal.textContent + &#39; ms&#39; : &#39;-- ms&#39;);
-
-      const title = `NetPulse: ${numStr} ${unit}${arrow ? &#39; &#39; + arrow : &#39;&#39;}`;
-
-      const opts = {
-
-        body: `Ping: ${pingTxt} • Live Network Monitor`,
-
-        tag: &#39;netpulse-live&#39;,
-
-        renotify: false,
-
-        silent: true,
-
-        icon: &#39;/icon-192.png&#39;
-
-      };
-
-      try {
-
-        if (&#39;serviceWorker&#39; in navigator &amp;&amp; location.protocol.startsWith(&#39;http&#39;)) {
-
-          const reg = await navigator.serviceWorker.getRegistration();
-
-          if (reg) {
-
-            await reg.showNotification(title, opts);
-
-            return;
-
-          }
-
-        }
-
-        new Notification(title, opts);
-
-      } catch {}
-
-    }
-
-
-
-    notifySpeedBtn?.addEventListener(&#39;click&#39;, async () =&gt; {
-
-      if (!(&#39;Notification&#39; in window)) {
-
-        showBanner(&#39;Notifications are not supported in this browser/preview.&#39;, &#39;warn&#39;);
-
-        return;
-
-      }
-
-      if (notifySpeedEnabled) {
-
-        notifySpeedEnabled = false;
-
-        notifySpeedBtnText.textContent = &#39;Notify: Off&#39;;
-
-        return;
-
-      }
-
-      const perm = Notification.permission === &#39;granted&#39; ? &#39;granted&#39; : await Notification.requestPermission();
-
-      if (perm !== &#39;granted&#39;) {
-
-        showBanner(&#39;Notification permission denied. Please allow notifications in browser settings.&#39;, &#39;warn&#39;);
-
-        return;
-
-      }
-
-      notifySpeedEnabled = true;
-
-      notifySpeedBtnText.textContent = &#39;Notify: On&#39;;
-
-      updateLiveNotification(&#39;--&#39;, &#39;Mbps&#39;, &#39;&#39;);
-
-    });
-
-
-
-    // PWA Install Prompt &amp; Service Worker
-
-    let deferredInstallPrompt = null;
-
-    const installAppBtn = document.getElementById(&#39;installAppBtn&#39;);
-
-    window.addEventListener(&#39;beforeinstallprompt&#39;, (e) =&gt; {
-
-      e.preventDefault();
-
-      deferredInstallPrompt = e;
-
-      installAppBtn?.classList.remove(&#39;hidden&#39;);
-
-    });
-
-    installAppBtn?.addEventListener(&#39;click&#39;, async () =&gt; {
-
-      if (!deferredInstallPrompt) return;
-
-      deferredInstallPrompt.prompt();
-
-      await deferredInstallPrompt.userChoice;
-
-      deferredInstallPrompt = null;
-
-      installAppBtn.classList.add(&#39;hidden&#39;);
-
-    });
-
-    if (&#39;serviceWorker&#39; in navigator &amp;&amp; location.protocol.startsWith(&#39;http&#39;)) {
-
-      navigator.serviceWorker.register(&#39;/sw.js&#39;).catch(() =&gt; {});
-
-    }
-
-
-
-    // Dynamic Live Tab Icon (Favicon), Tab Title, App Badge &amp; Floating Mini Widget
-
-    const ORIGINAL_TITLE = document.title;
-
-    const dynamicFavicon = document.getElementById(&#39;dynamicFavicon&#39;);
-
-    const ORIGINAL_FAVICON = dynamicFavicon ? dynamicFavicon.href : &#39;&#39;;
-
-    let lastIconDraw = 0;
-
-    let miniPipWindow = null;
-
-
-
-    function syncMiniWidget() {
-
-      if (!miniPipWindow || miniPipWindow.closed) return;
-
-      const doc = miniPipWindow.document;
-
-      const pEl = doc.getElementById(&#39;mwPing&#39;);
-
-      const mEl = doc.getElementById(&#39;mwMain&#39;);
-
-      const uEl = doc.getElementById(&#39;mwUnit&#39;);
-
-      const sEl = doc.getElementById(&#39;mwStatus&#39;);
-
-      const ring = doc.getElementById(&#39;mwRing&#39;);
-
-      const pingTxt = livePingActive ? document.getElementById(&#39;lpNow&#39;)?.textContent : (els.pingVal.textContent !== &#39;--&#39; ? els.pingVal.textContent + &#39; ms&#39; : &#39;-- ms&#39;);
-
-      const dl = els.downloadVal.textContent;
-
-      const ul = els.uploadVal.textContent;
-
-      if (pEl) pEl.textContent = pingTxt || &#39;-- ms&#39;;
-
-      if (liveSpeedActive) {
-
-        const lsVal = (document.getElementById(&#39;lsNow&#39;)?.textContent || &#39;--&#39;).replace(&#39; Mbps&#39;, &#39;&#39;);
-
-        if (mEl) mEl.textContent = lsVal;
-
-        if (uEl) uEl.textContent = &#39;Mbps LIVE&#39;;
-
-        if (ring) ring.style.borderColor = &#39;#22d3ee&#39;;
-
-      } else if (livePingActive) {
-
-        if (mEl) mEl.textContent = (document.getElementById(&#39;lpNow&#39;)?.textContent || &#39;--&#39;).replace(&#39; ms&#39;, &#39;&#39;);
-
-        if (uEl) uEl.textContent = &#39;ms PING&#39;;
-
-        if (ring) ring.style.borderColor = &#39;#10b981&#39;;
-
-      } else if (ul &amp;&amp; ul !== &#39;--&#39; &amp;&amp; els.phaseLabel.textContent.includes(&#39;Upload&#39;)) {
-
-        if (mEl) mEl.textContent = ul;
-
-        if (uEl) uEl.textContent = &#39;Mbps ↑&#39;;
-
-        if (ring) ring.style.borderColor = &#39;#a855f7&#39;;
-
-      } else if (dl &amp;&amp; dl !== &#39;--&#39;) {
-
-        if (mEl) mEl.textContent = dl;
-
-        if (uEl) uEl.textContent = &#39;Mbps ↓&#39;;
-
-        if (ring) ring.style.borderColor = &#39;#22d3ee&#39;;
-
-      } else {
-
-        if (mEl) mEl.textContent = &#39;--&#39;;
-
-        if (uEl) uEl.textContent = &#39;Mbps&#39;;
-
-        if (ring) ring.style.borderColor = &#39;#334155&#39;;
-
-      }
-
-      if (sEl) sEl.textContent = liveSpeedActive ? &#39;Live Speed&#39; : (livePingActive ? &#39;Live Ping&#39; : (els.phaseLabel.textContent || &#39;Ready&#39;));
-
-    }
-
-
-
-    function updateLiveIconAndTitle(val, unit, color, arrow) {
-
-      const numStr = val &gt;= 100 ? String(Math.round(val)) : (unit === &#39;ms&#39; ? String(Math.round(val)) : Number(val).toFixed(1));
-
-      document.title = `${numStr} ${unit}${arrow ? &#39; &#39; + arrow : &#39;&#39;} · NetPulse`;
-
-      syncMiniWidget();
-
-
-
-      const now = performance.now();
-
-      if (now - lastIconDraw &lt; 350 || !dynamicFavicon) return;
-
-      lastIconDraw = now;
-
-
-
-      try {
-
-        const c = document.createElement(&#39;canvas&#39;);
-
-        c.width = 64;
-
-        c.height = 64;
-
-        const ctx = c.getContext(&#39;2d&#39;);
-
-        ctx.fillStyle = &#39;#020617&#39;;
-
-        ctx.beginPath();
-
-        ctx.arc(32, 32, 23, 0, Math.PI * 2);
-
-        ctx.fill();
-
-        ctx.lineWidth = 3.5;
-
-        ctx.strokeStyle = color || &#39;#22d3ee&#39;;
-
-        ctx.stroke();
-
-
-
-        const shortVal = val &gt;= 1000 ? `${(val / 1000).toFixed(1)}G` : String(Math.round(val));
-
-        ctx.fillStyle = &#39;#f8fafc&#39;;
-
-        ctx.font = shortVal.length &gt;= 3 ? &#39;bold 18px Inter, sans-serif&#39; : &#39;bold 22px Inter, sans-serif&#39;;
-
-        ctx.textAlign = &#39;center&#39;;
-
-        ctx.textBaseline = &#39;middle&#39;;
-
-        ctx.fillText(shortVal, 32, 28);
-
-
-
-        ctx.fillStyle = color || &#39;#22d3ee&#39;;
-
-        ctx.font = &#39;bold 10px Inter, sans-serif&#39;;
-
-        ctx.fillText(unit, 32, 43);
-
-
-
-        dynamicFavicon.href = c.toDataURL(&#39;image/png&#39;);
-
-      } catch {}
-
-    }
-
-
-
-    function resetLiveIconAndTitle() {
-
-      document.title = ORIGINAL_TITLE;
-
-      if (dynamicFavicon &amp;&amp; ORIGINAL_FAVICON) dynamicFavicon.href = ORIGINAL_FAVICON;
-
-    }
-
-
-
-    document.getElementById(&#39;miniWidgetBtn&#39;)?.addEventListener(&#39;click&#39;, async () =&gt; {
-
-      if (miniPipWindow &amp;&amp; !miniPipWindow.closed) {
-
-        miniPipWindow.close();
-
-        miniPipWindow = null;
-
-        return;
-
-      }
-
-      try {
-
-        if (&#39;documentPictureInPicture&#39; in window) {
-
-          miniPipWindow = await window.documentPictureInPicture.requestWindow({ width: 175, height: 195 });
-
-        } else {
-
-          miniPipWindow = window.open(&#39;&#39;, &#39;NetPulseMini&#39;, &#39;width=185,height=210,popup=yes&#39;);
-
-        }
-
-        if (!miniPipWindow) {
-
-          showBanner(&#39;Popup blocked — allow popups or use Chrome/Edge Desktop for Floating Mini Widget.&#39;, &#39;warn&#39;);
-
-          return;
-
-        }
-
-        miniPipWindow.document.head.innerHTML = `&lt;title&gt;NetPulse Monitor&lt;/title&gt;&lt;style&gt;
-
-          body{margin:0;padding:8px;background:#020617;color:#f8fafc;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100vh;box-sizing:border-box}
-
-          .circle{width:128px;height:128px;border-radius:9999px;background:radial-gradient(circle at 30% 25%,#0f172a,#020617);border:3px solid #22d3ee;box-shadow:0 0 18px rgba(34,211,238,0.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:border-color .25s}
-
-          .status{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}
-
-          .main{font-size:26px;font-weight:800;line-height:1.1;margin-top:2px;color:#f8fafc}
-
-          .unit{font-size:10px;font-weight:700;color:#22d3ee;margin-top:2px}
-
-          .ping{font-size:10px;color:#34d399;margin-top:4px;font-weight:600}
-
-          .btn{background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:9999px;padding:4px 12px;font-size:10px;font-weight:600;cursor:pointer}
-
-          .btn:hover{border-color:#22d3ee;color:#fff}
-
-        &lt;/style&gt;`;
-
-        miniPipWindow.document.body.innerHTML = `
-
-          <div id="mwRing" class="circle">
-
-            <div id="mwStatus" class="status">Ready</div>
-
-            <div id="mwMain" class="main">--</div>
-
-            <div id="mwUnit" class="unit">Mbps</div>
-
-            <div id="mwPing" class="ping">-- ms</div>
-
-          </div>
-
-          <div style="display:flex;gap:6px">
-
-            <button id="mwToggleSpeed" class="btn" style="border-color:#0891b2;color:#22d3ee">Live Speed</button>
-
-            <button id="mwTogglePing" class="btn">Live Ping</button>
-
-          </div>`;
-
-        miniPipWindow.document.getElementById('mwTogglePing')?.addEventListener('click', () => toggleLivePing());
-
-        miniPipWindow.document.getElementById('mwToggleSpeed')?.addEventListener('click', () => toggleLiveSpeed());
-
-        syncMiniWidget();
-
-      } catch {
-
-        showBanner('Floating Mini Widget is supported on Chrome/Edge Desktop.', 'warn');
-
-      }
-
-    });
-
-  &lt;/script&gt;
-
-&lt;/body&gt;
-
-&lt;/html&gt;
-
+  </script>
+</body>
+</html>
