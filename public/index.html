@@ -347,6 +347,24 @@
         </div>
       </div>
 
+      <!-- Daily Data Usage (Wi-Fi vs SIM) -->
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-400">Today Wi-Fi Usage</div>
+            <div id="dailyWifiVal" class="text-base font-bold text-cyan-300 tabular-nums mt-0.5">0 MB</div>
+          </div>
+          <i data-lucide="wifi" class="w-4 h-4 text-cyan-400"></i>
+        </div>
+        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-400">Today SIM / Mobile</div>
+            <div id="dailySimVal" class="text-base font-bold text-emerald-300 tabular-nums mt-0.5">0 MB</div>
+          </div>
+          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+      </div>
+
       <!-- Live Ping & Packet Loss Monitor -->
       <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3 flex-wrap">
@@ -1154,6 +1172,7 @@
         };
         updateAnalysis(dlMbps, ulMbps, pingRes.ping, pingRes.jitter);
         saveHistory(lastResult);
+        recordDailyTestUsage(runMetrics.bytes);
       } catch (err) {
         if (err.name === 'AbortError') {
           els.phaseLabel.textContent = 'Stopped';
@@ -2078,34 +2097,34 @@
       }
       try {
         if ('documentPictureInPicture' in window) {
-          miniPipWindow = await window.documentPictureInPicture.requestWindow({ width: 175, height: 195 });
+          miniPipWindow = await window.documentPictureInPicture.requestWindow({ width: 72, height: 155 });
         } else {
-          miniPipWindow = window.open('', 'NetPulseMini', 'width=185,height=210,popup=yes');
+          miniPipWindow = window.open('', 'NetPulseMini', 'width=76,height=160,popup=yes');
         }
         if (!miniPipWindow) {
           showBanner('Popup blocked — allow popups or use Chrome/Edge Desktop for Floating Mini Widget.', 'warn');
           return;
         }
-        miniPipWindow.document.head.innerHTML = `<title>NetPulse Monitor</title><style>
-          body{margin:0;padding:8px;background:#020617;color:#f8fafc;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100vh;box-sizing:border-box}
-          .circle{width:128px;height:128px;border-radius:9999px;background:radial-gradient(circle at 30% 25%,#0f172a,#020617);border:3px solid #22d3ee;box-shadow:0 0 18px rgba(34,211,238,0.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:border-color .25s}
-          .status{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}
-          .main{font-size:26px;font-weight:800;line-height:1.1;margin-top:2px;color:#f8fafc}
-          .unit{font-size:10px;font-weight:700;color:#22d3ee;margin-top:2px}
-          .ping{font-size:10px;color:#34d399;margin-top:4px;font-weight:600}
-          .btn{background:#0f172a;color:#cbd5e1;border:1px solid #334155;border-radius:9999px;padding:4px 12px;font-size:10px;font-weight:600;cursor:pointer}
-          .btn:hover{border-color:#22d3ee;color:#fff}
+        miniPipWindow.document.head.innerHTML = `<title>NetPulse</title><style>
+          body{margin:0;padding:4px;background:#020617;color:#f8fafc;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;box-sizing:border-box}
+          .pill{width:54px;height:140px;border-radius:14px;background:#0f172a;border:2px solid #22d3ee;box-shadow:0 0 12px rgba(34,211,238,0.22);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 3px;box-sizing:border-box;text-align:center}
+          .status{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8}
+          .main{font-size:17px;font-weight:800;line-height:1;color:#f8fafc}
+          .unit{font-size:8px;font-weight:700;color:#22d3ee}
+          .ping{font-size:9px;color:#34d399;font-weight:700}
+          .btn{background:#0891b2;color:#fff;border:none;border-radius:8px;padding:3px 6px;font-size:8px;font-weight:700;cursor:pointer;width:44px}
+          .btn2{background:#1e293b;color:#cbd5e1;border:none;border-radius:8px;padding:3px 6px;font-size:8px;font-weight:600;cursor:pointer;width:44px}
         </style>`;
         miniPipWindow.document.body.innerHTML = `
-          <div id="mwRing" class="circle">
+          <div id="mwRing" class="pill">
             <div id="mwStatus" class="status">Ready</div>
-            <div id="mwMain" class="main">--</div>
-            <div id="mwUnit" class="unit">Mbps</div>
+            <div>
+              <div id="mwMain" class="main">--</div>
+              <div id="mwUnit" class="unit">Mbps</div>
+            </div>
             <div id="mwPing" class="ping">-- ms</div>
-          </div>
-          <div style="display:flex;gap:6px">
-            <button id="mwToggleSpeed" class="btn" style="border-color:#0891b2;color:#22d3ee">Live Speed</button>
-            <button id="mwTogglePing" class="btn">Live Ping</button>
+            <button id="mwToggleSpeed" class="btn">Speed</button>
+            <button id="mwTogglePing" class="btn2">Ping</button>
           </div>`;
         miniPipWindow.document.getElementById('mwTogglePing')?.addEventListener('click', () => toggleLivePing());
         miniPipWindow.document.getElementById('mwToggleSpeed')?.addEventListener('click', () => toggleLiveSpeed());
@@ -2114,6 +2133,61 @@
         showBanner('Floating Mini Widget is supported on Chrome/Edge Desktop.', 'warn');
       }
     });
+
+    // Daily Data Usage Tracker (uses full-device Android stats in App, or test usage in Browser)
+    const DAILY_USAGE_KEY = 'netpulse_daily_usage_v1';
+
+    function formatBytesFriendly(bytes) {
+      const b = Math.max(0, Number(bytes) || 0);
+      if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+      return (b / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadDailyUsage() {
+      const today = getTodayKey();
+      try {
+        const raw = JSON.parse(localStorage.getItem(DAILY_USAGE_KEY) || '{}');
+        if (raw.date === today) return raw;
+      } catch {}
+      return { date: today, wifi: 0, sim: 0 };
+    }
+
+    function renderDailyUsage() {
+      const wEl = document.getElementById('dailyWifiVal');
+      const sEl = document.getElementById('dailySimVal');
+      if (!wEl || !sEl) return;
+      if (window.NetPulseAndroidData) {
+        wEl.textContent = formatBytesFriendly(window.NetPulseAndroidData.wifiBytes);
+        sEl.textContent = formatBytesFriendly(window.NetPulseAndroidData.mobileBytes);
+        return;
+      }
+      const d = loadDailyUsage();
+      wEl.textContent = formatBytesFriendly(d.wifi);
+      sEl.textContent = formatBytesFriendly(d.sim);
+    }
+
+    function recordDailyTestUsage(bytes) {
+      if (window.NetPulseAndroidData || !bytes) return;
+      const d = loadDailyUsage();
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const isCell = conn && conn.type === 'cellular';
+      if (isCell) d.sim += bytes;
+      else d.wifi += bytes;
+      try { localStorage.setItem(DAILY_USAGE_KEY, JSON.stringify(d)); } catch {}
+      renderDailyUsage();
+    }
+
+    window.updateAndroidDailyUsage = function(wifiBytes, mobileBytes) {
+      window.NetPulseAndroidData = { wifiBytes: Number(wifiBytes) || 0, mobileBytes: Number(mobileBytes) || 0 };
+      renderDailyUsage();
+    };
+
+    renderDailyUsage();
   </script>
 </body>
 </html>
