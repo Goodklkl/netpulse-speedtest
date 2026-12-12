@@ -558,12 +558,35 @@
       </div>
     </section>
 
-    <!-- Footer with About, Privacy Policy & Terms -->
+    <!-- SEO & User Guide: Fix High Ping, Bufferbloat & Slow Wi-Fi -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 mt-6">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="book-open" class="w-5 h-5 text-cyan-400"></i>
+        <h2 class="text-base sm:text-lg font-bold text-slate-100">How to Fix High Ping, Bufferbloat &amp; Slow Internet</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-cyan-300 mb-1.5">1. Lower Gaming Ping (BGMI / Valorant)</h3>
+          <p class="text-slate-400">Use a 5 GHz Wi-Fi band or a wired Ethernet cable instead of 2.4 GHz. Pause cloud backups, OS updates, and background app downloads before starting a match to keep jitter under 10 ms.</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-emerald-300 mb-1.5">2. Reduce Bufferbloat (Loaded Ping)</h3>
+          <p class="text-slate-400">If your ping jumps above +100 ms during downloads, your router queue is saturated. Enable QoS (Quality of Service) or SQM in your router settings to prioritize gaming and video calls over large downloads.</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4">
+          <h3 class="font-semibold text-violet-300 mb-1.5">3. Boost 5G &amp; Home Wi-Fi Speed</h3>
+          <p class="text-slate-400">Keep your router elevated in an open central spot away from thick walls. On mobile 5G, toggle Airplane Mode for 5 seconds to reconnect to the strongest nearby tower, and track daily Wi-Fi vs SIM usage to avoid FUP throttling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with About, Privacy Policy, Contact & Terms -->
     <footer class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
-      <div>© 2026 NetPulse Speed Test. Free network diagnostics tool.</div>
-      <div class="flex items-center gap-5">
-        <button id="openAboutBtn" type="button" class="hover:text-cyan-300 transition">About</button>
+      <div>© 2026 NetPulse Speed Test. Free network diagnostics &amp; data usage monitor.</div>
+      <div class="flex flex-wrap items-center gap-5">
+        <button id="openAboutBtn" type="button" class="hover:text-cyan-300 transition">About Us</button>
         <button id="openPrivacyBtn" type="button" class="hover:text-cyan-300 transition">Privacy Policy</button>
+        <button id="openContactBtn" type="button" class="hover:text-cyan-300 transition">Contact Us</button>
         <button id="openTermsBtn" type="button" class="hover:text-cyan-300 transition">Terms</button>
       </div>
     </footer>
@@ -1442,21 +1465,26 @@
       closeBtn: document.getElementById('closeModalBtn'),
       aboutBtn: document.getElementById('openAboutBtn'),
       privacyBtn: document.getElementById('openPrivacyBtn'),
+      contactBtn: document.getElementById('openContactBtn'),
       termsBtn: document.getElementById('openTermsBtn'),
     };
 
     const modalContent = {
       about: {
         title: 'About NetPulse',
-        html: '<p>NetPulse is a lightweight, browser-based internet speed and latency analyzer designed to measure Download, Upload, Ping, Jitter, and ISP network details accurately across mobile (4G/5G) and broadband connections.</p><p>Unlike single-file tests, NetPulse uses adaptive multi-stream transfers and trimmed-mean sampling to reflect real-world throughput.</p>',
+        html: '<p>NetPulse is a free, lightweight internet speed test and daily data usage monitor built for 4G, 5G, Wi-Fi, and broadband connections. It measures real-world Download, Upload, Ping, Jitter, Bufferbloat, and ISP routing using adaptive multi-stream transfers and PerformanceResourceTiming.</p><p class="mt-2">Alongside the web app, NetPulse offers a companion Android app with a live status-bar speed indicator and 30-day Mobile vs Wi-Fi usage tracking.</p>',
       },
       privacy: {
         title: 'Privacy Policy',
-        html: '<p>NetPulse respects your privacy. Speed test results and recent test history are stored only locally in your browser (localStorage) and can be cleared anytime with one click.</p><p>During a test, your IP address and ISP metadata are queried solely to display your active network and nearest edge server. We do not sell or share personal browsing data.</p>',
+        html: '<p>NetPulse respects your privacy. Your speed test history and daily usage records are stored locally on your device (browser localStorage or Android app preferences) and can be cleared anytime.</p><p class="mt-2">During a diagnostic test, your IP address and ISP metadata are queried solely to identify your active network and nearest edge server. We do not sell personal data.</p><p class="mt-2">Third-party partners (such as analytics or advertising networks like Google AdSense, if enabled) may use cookies to serve relevant ads and measure traffic. You can manage or disable cookies anytime in your browser settings.</p>',
+      },
+      contact: {
+        title: 'Contact Us',
+        html: '<p>Have feedback, a bug report, or a feature suggestion for NetPulse Web or the Android APK?</p><p class="mt-2">Reach out anytime through our official project support page on GitHub: <a href="https://github.com/Goodklkl/netpulse-speedtest/issues" target="_blank" rel="noopener" class="text-cyan-400 underline">github.com/Goodklkl/netpulse-speedtest/issues</a>.</p><p class="mt-2 text-slate-400">We regularly review feedback to improve speed accuracy and add requested features.</p>',
       },
       terms: {
         title: 'Terms of Use',
-        html: '<p>NetPulse is provided free of charge for informational and network diagnostic purposes. Speed results may vary depending on network congestion, Wi-Fi signal strength, device hardware, and edge server distance.</p>',
+        html: '<p>NetPulse is provided free of charge for informational and network diagnostic purposes. Measured speeds may vary depending on ISP congestion, Wi-Fi signal strength, device hardware, and edge server distance.</p>',
       },
     };
 
@@ -1470,6 +1498,7 @@
 
     modalEls.aboutBtn.addEventListener('click', () => openInfoModal('about'));
     modalEls.privacyBtn.addEventListener('click', () => openInfoModal('privacy'));
+    modalEls.contactBtn?.addEventListener('click', () => openInfoModal('contact'));
     modalEls.termsBtn.addEventListener('click', () => openInfoModal('terms'));
     modalEls.closeBtn.addEventListener('click', () => modalEls.modal.classList.add('hidden'));
     modalEls.modal.addEventListener('click', (e) => {
