@@ -348,20 +348,49 @@
       </div>
 
       <!-- Daily Data Usage (Wi-Fi vs SIM) -->
-      <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="grid grid-cols-2 gap-3 mb-3">
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
           <div>
             <div class="text-[11px] text-slate-400">Today Wi-Fi Usage</div>
-            <div id="dailyWifiVal" class="text-base font-bold text-cyan-300 tabular-nums mt-0.5">0 MB</div>
+            <div id="dailyWifiVal" class="text-base font-bold text-cyan-300 tabular-nums mt-0.5">0 KB</div>
           </div>
           <i data-lucide="wifi" class="w-4 h-4 text-cyan-400"></i>
         </div>
         <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 flex items-center justify-between">
           <div>
             <div class="text-[11px] text-slate-400">Today SIM / Mobile</div>
-            <div id="dailySimVal" class="text-base font-bold text-emerald-300 tabular-nums mt-0.5">0 MB</div>
+            <div id="dailySimVal" class="text-base font-bold text-emerald-300 tabular-nums mt-0.5">0 KB</div>
           </div>
           <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+      </div>
+
+      <!-- Date-wise Daily Data Usage History -->
+      <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-3 mb-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-cyan-400"></i>
+            <span class="text-xs font-semibold text-slate-200">Daily Data Usage History</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="dailyTotal30Val" class="text-[11px] font-semibold text-slate-300 tabular-nums">Total: 0 KB</span>
+            <button id="toggleDailyHistoryBtn" type="button" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 font-medium transition">Hide</button>
+          </div>
+        </div>
+        <div id="dailyHistoryWrap" class="overflow-x-auto max-h-56 overflow-y-auto rounded-lg border border-slate-800/70">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950/80 text-[10px] uppercase tracking-wider text-slate-400 sticky top-0">
+              <tr>
+                <th class="py-2 px-3">Date</th>
+                <th class="py-2 px-3 text-right text-emerald-400">Mobile (SIM)</th>
+                <th class="py-2 px-3 text-right text-cyan-400">Wi-Fi</th>
+                <th class="py-2 px-3 text-right text-slate-200">Total</th>
+              </tr>
+            </thead>
+            <tbody id="dailyUsageHistoryBody" class="divide-y divide-slate-800/60 tabular-nums">
+              <tr><td colspan="4" class="py-3 text-center text-slate-500">Loading daily usage...</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -912,7 +941,7 @@
 
       if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
 
-      runMetrics.bytes += totalBytes;
+      addRunBytes(totalBytes);
       const end = performance.now();
       const finalMbps = steadyStartTime !== null && end > steadyStartTime + 300
         ? ((totalBytes - steadyStartBytes) * 8) / (((end - steadyStartTime) / 1000) * 1e6)
@@ -1023,7 +1052,7 @@
 
       if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
 
-      runMetrics.bytes += confirmedBytes;
+      addRunBytes(confirmedBytes);
       const end = performance.now();
       const finalMbps = steadyStartTime !== null && end > steadyStartTime + 300 && confirmedBytes > steadyStartBytes
         ? ((confirmedBytes - steadyStartBytes) * 8) / (((end - steadyStartTime) / 1000) * 1e6)
@@ -1044,12 +1073,12 @@
         setGauge(rounded);
         if (type === 'download') {
           if (rounded > runMetrics.peakDl) runMetrics.peakDl = rounded;
-          runMetrics.bytes += Math.round((rounded * 1e6 / 8) * 0.22);
+          addRunBytes(Math.round((rounded * 1e6 / 8) * 0.22));
           els.downloadVal.textContent = rounded.toFixed(1);
           pushChartPoint(`D${i}`, rounded, null);
         } else {
           if (rounded > runMetrics.peakUl) runMetrics.peakUl = rounded;
-          runMetrics.bytes += Math.round((rounded * 1e6 / 8) * 0.22);
+          addRunBytes(Math.round((rounded * 1e6 / 8) * 0.22));
           els.uploadVal.textContent = rounded.toFixed(1);
           pushChartPoint(`U${i}`, null, rounded);
         }
@@ -1172,7 +1201,6 @@
         };
         updateAnalysis(dlMbps, ulMbps, pingRes.ping, pingRes.jitter);
         saveHistory(lastResult);
-        recordDailyTestUsage(runMetrics.bytes);
       } catch (err) {
         if (err.name === 'AbortError') {
           els.phaseLabel.textContent = 'Stopped';
@@ -1910,6 +1938,7 @@
           } catch {}
 
           const mbps = (buf.byteLength * 8) / ((dlMs / 1000) * 1e6);
+          recordDailyTestUsage(buf.byteLength);
           const lsEl = document.getElementById('lsNow');
           const lpEl = document.getElementById('lpNow');
           if (lsEl) lsEl.textContent = `${mbps.toFixed(1)} Mbps`;
@@ -1946,7 +1975,7 @@
       const pingTxt = (liveSpeedActive || livePingActive) ? (document.getElementById('lpNow')?.textContent || '-- ms') : (els.pingVal.textContent !== '--' ? els.pingVal.textContent + ' ms' : '-- ms');
       const title = `NetPulse: ${numStr} ${unit}${arrow ? ' ' + arrow : ''}`;
       const opts = {
-        body: `Ping: ${pingTxt} • Live Network Monitor`,
+        body: `Ping: ${pingTxt} • Wi-Fi: ${dailyWifiVal?.textContent || '0 MB'} • SIM: ${dailySimVal?.textContent || '0 MB'}`,
         tag: 'netpulse-live',
         renotify: false,
         silent: true,
@@ -2136,55 +2165,166 @@
 
     // Daily Data Usage Tracker (uses full-device Android stats in App, or test usage in Browser)
     const DAILY_USAGE_KEY = 'netpulse_daily_usage_v1';
+    const DAILY_HISTORY_KEY = 'netpulse_daily_usage_history_v1';
+
+    function addRunBytes(bytes) {
+      const b = Math.max(0, Number(bytes) || 0);
+      runMetrics.bytes += b;
+      recordDailyTestUsage(b);
+    }
 
     function formatBytesFriendly(bytes) {
       const b = Math.max(0, Number(bytes) || 0);
       if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
-      return (b / (1024 * 1024)).toFixed(1) + ' MB';
+      if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + ' MB';
+      if (b > 0) return (b / 1024).toFixed(0) + ' KB';
+      return '0 KB';
     }
 
-    function getTodayKey() {
+    function getDateKeyOffset(daysAgo = 0) {
       const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function loadDailyUsage() {
+    function getTodayKey() {
+      return getDateKeyOffset(0);
+    }
+
+    function formatDateLabel(dateStr) {
+      if (dateStr === getDateKeyOffset(0)) return 'Today';
+      if (dateStr === getDateKeyOffset(1)) return 'Yesterday';
+      const parts = String(dateStr || '').split('-');
+      if (parts.length === 3) {
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (!isNaN(dt.getTime())) {
+          return dt.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+      }
+      return dateStr;
+    }
+
+    function loadDailyHistoryMap() {
+      let map = {};
+      try {
+        map = JSON.parse(localStorage.getItem(DAILY_HISTORY_KEY) || '{}') || {};
+      } catch { map = {}; }
       const today = getTodayKey();
       try {
-        const raw = JSON.parse(localStorage.getItem(DAILY_USAGE_KEY) || '{}');
-        if (raw.date === today) return raw;
+        const legacy = JSON.parse(localStorage.getItem(DAILY_USAGE_KEY) || '{}');
+        if (legacy && legacy.date && !map[legacy.date]) {
+          map[legacy.date] = { wifi: Number(legacy.wifi) || 0, sim: Number(legacy.sim) || 0 };
+        }
       } catch {}
-      return { date: today, wifi: 0, sim: 0 };
+      if (!map[today]) map[today] = { wifi: 0, sim: 0 };
+      return map;
+    }
+
+    function saveDailyHistoryMap(map) {
+      const keys = Object.keys(map).sort().reverse().slice(0, 30);
+      const trimmed = {};
+      for (const k of keys) trimmed[k] = map[k];
+      try { localStorage.setItem(DAILY_HISTORY_KEY, JSON.stringify(trimmed)); } catch {}
+    }
+
+    function renderDailyUsageHistory() {
+      const tbody = document.getElementById('dailyUsageHistoryBody');
+      const totalEl = document.getElementById('dailyTotal30Val');
+      if (!tbody) return;
+
+      let rows = [];
+      if (Array.isArray(window.NetPulseAndroidHistory) && window.NetPulseAndroidHistory.length > 0) {
+        rows = window.NetPulseAndroidHistory.map(r => ({
+          date: String(r.date || ''),
+          sim: Math.max(0, Number(r.mobile) || 0),
+          wifi: Math.max(0, Number(r.wifi) || 0),
+        }));
+      } else {
+        const map = loadDailyHistoryMap();
+        rows = Object.keys(map).sort().reverse().slice(0, 30).map(date => ({
+          date,
+          sim: Math.max(0, Number(map[date]?.sim) || 0),
+          wifi: Math.max(0, Number(map[date]?.wifi) || 0),
+        }));
+      }
+
+      if (window.NetPulseAndroidData) {
+        const today = getTodayKey();
+        const idx = rows.findIndex(r => r.date === today);
+        const todayRow = {
+          date: today,
+          sim: Math.max(0, Number(window.NetPulseAndroidData.mobileBytes) || 0),
+          wifi: Math.max(0, Number(window.NetPulseAndroidData.wifiBytes) || 0),
+        };
+        if (idx >= 0) rows[idx] = todayRow;
+        else rows.unshift(todayRow);
+      }
+
+      let grandTotal = 0;
+      tbody.innerHTML = rows.map(r => {
+        const tot = r.sim + r.wifi;
+        grandTotal += tot;
+        const isToday = r.date === getTodayKey();
+        return `<tr class="${isToday ? 'bg-cyan-500/10' : 'hover:bg-slate-800/40'}">
+          <td class="py-2 px-3 font-medium ${isToday ? 'text-cyan-300' : 'text-slate-200'}">${formatDateLabel(r.date)}</td>
+          <td class="py-2 px-3 text-right text-emerald-300">${formatBytesFriendly(r.sim)}</td>
+          <td class="py-2 px-3 text-right text-cyan-300">${formatBytesFriendly(r.wifi)}</td>
+          <td class="py-2 px-3 text-right font-semibold text-slate-100">${formatBytesFriendly(tot)}</td>
+        </tr>`;
+      }).join('');
+
+      if (totalEl) totalEl.textContent = `Total: ${formatBytesFriendly(grandTotal)}`;
     }
 
     function renderDailyUsage() {
       const wEl = document.getElementById('dailyWifiVal');
       const sEl = document.getElementById('dailySimVal');
-      if (!wEl || !sEl) return;
-      if (window.NetPulseAndroidData) {
-        wEl.textContent = formatBytesFriendly(window.NetPulseAndroidData.wifiBytes);
-        sEl.textContent = formatBytesFriendly(window.NetPulseAndroidData.mobileBytes);
-        return;
+      if (wEl && sEl) {
+        if (window.NetPulseAndroidData) {
+          wEl.textContent = formatBytesFriendly(window.NetPulseAndroidData.wifiBytes);
+          sEl.textContent = formatBytesFriendly(window.NetPulseAndroidData.mobileBytes);
+        } else {
+          const map = loadDailyHistoryMap();
+          const d = map[getTodayKey()] || { wifi: 0, sim: 0 };
+          wEl.textContent = formatBytesFriendly(d.wifi);
+          sEl.textContent = formatBytesFriendly(d.sim);
+        }
       }
-      const d = loadDailyUsage();
-      wEl.textContent = formatBytesFriendly(d.wifi);
-      sEl.textContent = formatBytesFriendly(d.sim);
+      renderDailyUsageHistory();
     }
 
     function recordDailyTestUsage(bytes) {
       if (window.NetPulseAndroidData || !bytes) return;
-      const d = loadDailyUsage();
+      const map = loadDailyHistoryMap();
+      const today = getTodayKey();
+      if (!map[today]) map[today] = { wifi: 0, sim: 0 };
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       const isCell = conn && conn.type === 'cellular';
-      if (isCell) d.sim += bytes;
-      else d.wifi += bytes;
-      try { localStorage.setItem(DAILY_USAGE_KEY, JSON.stringify(d)); } catch {}
+      if (isCell) map[today].sim += bytes;
+      else map[today].wifi += bytes;
+      saveDailyHistoryMap(map);
+      try { localStorage.setItem(DAILY_USAGE_KEY, JSON.stringify({ date: today, wifi: map[today].wifi, sim: map[today].sim })); } catch {}
       renderDailyUsage();
     }
+
+    document.getElementById('toggleDailyHistoryBtn')?.addEventListener('click', () => {
+      const wrap = document.getElementById('dailyHistoryWrap');
+      const btn = document.getElementById('toggleDailyHistoryBtn');
+      if (!wrap || !btn) return;
+      const hidden = wrap.classList.toggle('hidden');
+      btn.textContent = hidden ? 'Show' : 'Hide';
+    });
 
     window.updateAndroidDailyUsage = function(wifiBytes, mobileBytes) {
       window.NetPulseAndroidData = { wifiBytes: Number(wifiBytes) || 0, mobileBytes: Number(mobileBytes) || 0 };
       renderDailyUsage();
+    };
+
+    window.updateAndroidDailyHistory = function(list) {
+      if (Array.isArray(list)) {
+        window.NetPulseAndroidHistory = list;
+        renderDailyUsageHistory();
+      }
     };
 
     renderDailyUsage();
