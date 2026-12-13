@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://netpulse-speedtest-jzqd.onrender.com/sitemap.xml
+Sitemap: https://netpulse-speedtest.yadavjkr38.workers.dev/sitemap.xml
