@@ -16,7 +16,7 @@
   <meta property="og:description" content="Measure real-time download, upload, ping, and jitter across nearest edge servers." />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -246,7 +246,7 @@
         </button>
 
         <p class="text-[11px] text-slate-500 text-center mt-3 leading-relaxed">
-          Uses 4 parallel streams over an 8s window (discarding TCP slow-start) for accurate throughput measurement.
+          Uses 6 parallel streams with a 2s TCP slow-start warm-up, loaded latency probes, and packet loss tracking.
         </p>
       </div>
 
@@ -301,7 +301,7 @@
             </div>
           </div>
           <div class="relative h-56 w-full">
-            <canvas id="speedChart"></canvas>
+            <div id="speedChart" class="w-full h-full"></div>
           </div>
         </div>
       </div>
@@ -316,6 +316,10 @@
         </div>
         <div class="flex items-center gap-2">
           <span id="qualityBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400">Run a test to analyze</span>
+          <button id="exportPdfBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition flex items-center gap-1.5 disabled:opacity-40" disabled>
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>PDF Report</span>
+          </button>
           <button id="downloadCardBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center gap-1.5 disabled:opacity-40" disabled>
             <i data-lucide="image" class="w-3.5 h-3.5"></i>
             <span data-i18n="btn_card" id="downloadCardText">Save Card</span>
@@ -482,6 +486,42 @@
       </div>
     </section>
 
+    <!-- Pro Network Diagnostics (DNS, IPv4/IPv6 Dual-Stack, WebRTC NAT, Packet Loss) -->
+    <section id="proDiagnosticsSection" class="glass-card rounded-2xl p-5 sm:p-6 mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="radar" class="w-4 h-4 text-cyan-400"></i>
+          <h2 class="text-sm font-semibold text-white">Pro Network Diagnostics (DNS, IPv6 &amp; WebRTC)</h2>
+        </div>
+        <button id="runDiagBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center gap-1.5">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span id="runDiagBtnText">Run Diagnostics</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="rounded-xl bg-slate-900/55 border border-slate-800/80 p-3.5">
+          <div class="text-[11px] text-slate-400 mb-1">DNS Lookup Speed (DoH)</div>
+          <div id="diagDnsVal" class="text-sm font-bold text-cyan-300 tabular-nums">-- ms</div>
+          <div id="diagDnsSub" class="text-[11px] text-slate-500 mt-0.5">Cloudflare 1.1.1.1 vs Google 8.8.8.8</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/55 border border-slate-800/80 p-3.5">
+          <div class="text-[11px] text-slate-400 mb-1">IPv4 / IPv6 Dual-Stack</div>
+          <div id="diagIpStackVal" class="text-sm font-bold text-emerald-300">Checking...</div>
+          <div id="diagIpStackSub" class="text-[11px] text-slate-500 mt-0.5">Public stack reachability</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/55 border border-slate-800/80 p-3.5">
+          <div class="text-[11px] text-slate-400 mb-1">WebRTC &amp; NAT Readiness</div>
+          <div id="diagWebRtcVal" class="text-sm font-bold text-purple-300">Tap Run Diagnostics</div>
+          <div id="diagWebRtcSub" class="text-[11px] text-slate-500 mt-0.5">Gaming &amp; video-call NAT traversal</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/55 border border-slate-800/80 p-3.5">
+          <div class="text-[11px] text-slate-400 mb-1">Packet Loss &amp; Idle/Loaded RTT</div>
+          <div id="diagLossVal" class="text-sm font-bold text-amber-300 tabular-nums">--% Loss</div>
+          <div id="diagLossSub" class="text-[11px] text-slate-500 mt-0.5">Idle vs DL / UL Loaded Latency</div>
+        </div>
+      </div>
+    </section>
+
     <!-- Test History -->
     <section class="glass-card rounded-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between mb-4">
@@ -630,9 +670,9 @@
       <div>© 2026 NetPulse Speed Test. Free network diagnostics &amp; data usage monitor.</div>
       <div class="flex flex-wrap items-center gap-5">
         <button id="openAboutBtn" type="button" class="hover:text-cyan-300 transition">About Us</button>
-        <button id="openPrivacyBtn" type="button" class="hover:text-cyan-300 transition">Privacy Policy</button>
+        <a href="/privacy-policy.html" class="hover:text-cyan-300 transition">Privacy Policy</a>
         <button id="openContactBtn" type="button" class="hover:text-cyan-300 transition">Contact Us</button>
-        <button id="openTermsBtn" type="button" class="hover:text-cyan-300 transition">Terms</button>
+        <a href="/terms.html" class="hover:text-cyan-300 transition">Terms of Service</a>
       </div>
     </footer>
   </div>
@@ -662,7 +702,7 @@
     let speedChart = null;
 
     let lastResult = null;
-    let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [] };
+    let runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [], uploadLoadedPings: [], status: 'Completed' };
 
     const els = {
       modeLiveBtn: document.getElementById('modeLiveBtn'),
@@ -746,68 +786,95 @@
       els.mainSpeedValue.textContent = mbps.toFixed(1);
     }
 
+    let chartLabels = [];
+    let chartDlData = [];
+    let chartUlData = [];
+
     function initChart() {
-      const ctx = document.getElementById('speedChart').getContext('2d');
-      speedChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: [],
-          datasets: [
-            {
-              label: 'Download (Mbps)',
-              data: [],
-              borderColor: '#22d3ee',
-              backgroundColor: 'rgba(34, 211, 238, 0.12)',
-              borderWidth: 2,
-              tension: 0.35,
-              fill: true,
-              pointRadius: 0,
-            },
-            {
-              label: 'Upload (Mbps)',
-              data: [],
-              borderColor: '#a855f7',
-              backgroundColor: 'rgba(168, 85, 247, 0.12)',
-              borderWidth: 2,
-              tension: 0.35,
-              fill: true,
-              pointRadius: 0,
-            },
-          ],
+      const dom = document.getElementById('speedChart');
+      if (!dom || typeof echarts === 'undefined') return;
+      speedChart = echarts.init(dom, null, { renderer: 'canvas' });
+      speedChart.setOption({
+        animation: false,
+        grid: { left: 42, right: 14, top: 14, bottom: 26 },
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: 'rgba(15, 23, 42, 0.94)',
+          borderColor: 'rgba(56, 189, 248, 0.35)',
+          textStyle: { color: '#f8fafc', fontSize: 12 },
+          valueFormatter: (v) => (v == null ? '--' : `${v} Mbps`),
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { display: false } },
-          scales: {
-            x: {
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
-              ticks: { color: '#64748b', maxTicksLimit: 8, font: { size: 11 } },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: [],
+          axisLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.2)' } },
+          axisLabel: { color: '#64748b', fontSize: 11 },
+        },
+        yAxis: {
+          type: 'value',
+          min: 0,
+          splitLine: { lineStyle: { color: 'rgba(148, 163, 184, 0.09)' } },
+          axisLabel: { color: '#64748b', fontSize: 11 },
+        },
+        series: [
+          {
+            name: 'Download',
+            type: 'line',
+            smooth: 0.35,
+            showSymbol: false,
+            lineStyle: { width: 2.2, color: '#22d3ee' },
+            itemStyle: { color: '#22d3ee' },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(34, 211, 238, 0.32)' },
+                { offset: 1, color: 'rgba(34, 211, 238, 0.02)' },
+              ]),
             },
-            y: {
-              beginAtZero: true,
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
-              ticks: { color: '#64748b', font: { size: 11 } },
-            },
+            data: [],
           },
-        },
+          {
+            name: 'Upload',
+            type: 'line',
+            smooth: 0.35,
+            showSymbol: false,
+            lineStyle: { width: 2.2, color: '#a855f7' },
+            itemStyle: { color: '#a855f7' },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(168, 85, 247, 0.30)' },
+                { offset: 1, color: 'rgba(168, 85, 247, 0.02)' },
+              ]),
+            },
+            data: [],
+          },
+        ],
       });
+      window.addEventListener('resize', () => speedChart && speedChart.resize());
     }
 
     function resetChart() {
-      speedChart.data.labels = [];
-      speedChart.data.datasets[0].data = [];
-      speedChart.data.datasets[1].data = [];
-      speedChart.update();
+      chartLabels = [];
+      chartDlData = [];
+      chartUlData = [];
+      if (speedChart) {
+        speedChart.setOption({
+          xAxis: { data: chartLabels },
+          series: [{ data: chartDlData }, { data: chartUlData }],
+        });
+      }
     }
 
     function pushChartPoint(label, dl, ul) {
-      speedChart.data.labels.push(label);
-      speedChart.data.datasets[0].data.push(dl);
-      speedChart.data.datasets[1].data.push(ul);
-      speedChart.update();
+      chartLabels.push(label);
+      chartDlData.push(dl);
+      chartUlData.push(ul);
+      if (speedChart) {
+        speedChart.setOption({
+          xAxis: { data: chartLabels },
+          series: [{ data: chartDlData }, { data: chartUlData }],
+        });
+      }
     }
 
     function loadHistory() {
@@ -946,9 +1013,12 @@
       const sampler = setInterval(() => {
         const now = performance.now();
         const elapsed = now - startTime;
-        if (elapsed >= WARMUP_MS && steadyStartTime === null) {
+        if (elapsed < WARMUP_MS) {
+          els.phaseLabel.textContent = 'Warming up Download (TCP slow-start)...';
+        } else if (steadyStartTime === null) {
           steadyStartTime = now;
           steadyStartBytes = totalBytes;
+          els.phaseLabel.textContent = 'Testing Download (Steady-State)...';
         }
         let mbps = 0;
         if (steadyStartTime !== null && now > steadyStartTime + 150) {
@@ -1171,6 +1241,7 @@
       runMetrics = { peakDl: 0, peakUl: 0, bytes: 0, pingFails: 0, pingTotal: 0, pingSpikes: 0, loadedPings: [] };
       els.copyResultBtn.disabled = true;
       els.downloadCardBtn.disabled = true;
+      const pdfBtnInit = document.getElementById('exportPdfBtn'); if (pdfBtnInit) pdfBtnInit.disabled = true;
       els.whatsappShareBtn.disabled = true;
       els.loadedPingVal.textContent = '-- ms';
       els.bloatGrade.textContent = '--';
@@ -1257,21 +1328,41 @@
         }
         setGauge(dlMbps);
 
+        const computedLossPct = runMetrics.pingTotal > 0 ? Number(((runMetrics.pingFails / runMetrics.pingTotal) * 100).toFixed(1)) : 0;
+        const computedLoadedPing = runMetrics.loadedPings.length
+          ? Math.round(runMetrics.loadedPings.reduce((a, b) => a + b, 0) / runMetrics.loadedPings.length)
+          : Math.round(pingRes.ping + pingRes.jitter * 2.2);
+        const computedDelta = Math.max(0, computedLoadedPing - pingRes.ping);
+        const computedGrade = computedDelta > 100 ? 'C' : computedDelta > 45 ? 'B' : computedDelta > 15 ? 'A' : 'A+';
         lastResult = {
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
           mode: usedMode,
           ping: pingRes.ping,
+          loadedPing: computedLoadedPing,
           jitter: pingRes.jitter,
+          packetLoss: computedLossPct,
+          bloatGrade: computedGrade,
+          status: runMetrics.status || 'Completed',
           download: dlMbps.toFixed(1),
           upload: ulMbps.toFixed(1),
           isp: els.ispVal.textContent,
           location: els.locationVal.textContent,
         };
         updateAnalysis(dlMbps, ulMbps, pingRes.ping, pingRes.jitter);
+        const diagLossEl = document.getElementById('diagLossVal');
+        const diagLossSubEl = document.getElementById('diagLossSub');
+        if (diagLossEl) diagLossEl.textContent = `${computedLossPct}% Loss · Grade ${computedGrade}`;
+        if (diagLossSubEl) diagLossSubEl.textContent = `Idle ${pingRes.ping} ms → Loaded ${computedLoadedPing} ms (+${computedDelta} ms)`;
+        const pdfBtnReady = document.getElementById('exportPdfBtn');
+        if (pdfBtnReady) pdfBtnReady.disabled = false;
         saveHistory(lastResult);
       } catch (err) {
         if (err.name === 'AbortError') {
-          els.phaseLabel.textContent = 'Stopped';
+          runMetrics.status = 'Interrupted';
+          els.phaseLabel.textContent = 'Interrupted (Stopped by user)';
+          els.qualityBadge.textContent = 'Interrupted Test (Incomplete)';
+          els.qualityBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          showBanner('Test was interrupted before completion — partial readings are flagged as incomplete.', 'warn');
         } else {
           els.phaseLabel.textContent = 'Error';
           showBanner('Test failed unexpectedly. Please try again.', 'warn');
@@ -1898,9 +1989,9 @@
         showBanner('No test history to export yet. Run a speed test first.', 'warn');
         return;
       }
-      const header = ['Time', 'Server', 'ISP', 'Location', 'Ping (ms)', 'Jitter (ms)', 'Download (Mbps)', 'Upload (Mbps)'];
+      const header = ['Time', 'Server', 'ISP', 'Location', 'Idle Ping (ms)', 'Loaded Ping (ms)', 'Jitter (ms)', 'Packet Loss (%)', 'Bufferbloat Grade', 'Download (Mbps)', 'Upload (Mbps)', 'Status'];
       const rows = items.map(r => [
-        r.time, r.mode, r.isp || '--', r.location || '--', r.ping, r.jitter, r.download, r.upload
+        r.time, r.mode, r.isp || '--', r.location || '--', r.ping, r.loadedPing ?? '--', r.jitter, r.packetLoss ?? 0, r.bloatGrade || '--', r.download, r.upload, r.status || 'Completed'
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
       const csv = [header.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1909,6 +2000,207 @@
       a.download = 'netpulse-history.csv';
       a.click();
       URL.revokeObjectURL(a.href);
+    });
+
+    // Phase 2 Pro Diagnostics: DNS (DoH), IPv4/IPv6 Dual-Stack, WebRTC NAT
+    const diagState = { dns: '--', ipStack: '--', webrtc: '--' };
+
+    async function runProDiagnostics() {
+      const btn = document.getElementById('runDiagBtn');
+      const btnTxt = document.getElementById('runDiagBtnText');
+      const dnsVal = document.getElementById('diagDnsVal');
+      const dnsSub = document.getElementById('diagDnsSub');
+      const ipVal = document.getElementById('diagIpStackVal');
+      const ipSub = document.getElementById('diagIpStackSub');
+      const rtcVal = document.getElementById('diagWebRtcVal');
+      const rtcSub = document.getElementById('diagWebRtcSub');
+
+      if (btn) btn.disabled = true;
+      if (btnTxt) btnTxt.textContent = 'Scanning...';
+
+      // 1. DNS-over-HTTPS Latency (Cloudflare 1.1.1.1 vs Google 8.8.8.8)
+      async function probeDoh(url) {
+        const t0 = performance.now();
+        try {
+          const res = await fetch(url, { headers: { accept: 'application/dns-json' }, cache: 'no-store' });
+          if (!res.ok) return null;
+          await res.json();
+          return Math.round(performance.now() - t0);
+        } catch {
+          return null;
+        }
+      }
+      const [cfMs, ggMs] = await Promise.all([
+        probeDoh(`https://cloudflare-dns.com/dns-query?name=cloudflare.com&type=A&_=${Date.now()}`),
+        probeDoh(`https://dns.google/resolve?name=google.com&type=A&_=${Date.now()}`),
+      ]);
+      if (cfMs !== null || ggMs !== null) {
+        const best = Math.min(cfMs ?? 9999, ggMs ?? 9999);
+        const summary = `CF ${cfMs ?? '--'} ms · Google ${ggMs ?? '--'} ms`;
+        if (dnsVal) dnsVal.textContent = `${best} ms (Best)`;
+        if (dnsSub) dnsSub.textContent = summary;
+        diagState.dns = `${best} ms (${summary})`;
+      } else {
+        if (dnsVal) dnsVal.textContent = 'Blocked';
+        if (dnsSub) dnsSub.textContent = 'DoH probe blocked by network';
+        diagState.dns = 'Blocked';
+      }
+
+      // 2. IPv4 / IPv6 Dual-Stack Check
+      async function probeIp(url) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 3500);
+          const r = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(t);
+          if (!r.ok) return null;
+          const j = await r.json();
+          return j.ip || null;
+        } catch {
+          return null;
+        }
+      }
+      const [v4, v6] = await Promise.all([
+        probeIp('https://api.ipify.org?format=json'),
+        probeIp('https://api6.ipify.org?format=json'),
+      ]);
+      if (v4 && v6 && v6.includes(':')) {
+        if (ipVal) ipVal.textContent = 'Dual-Stack (IPv4 + IPv6)';
+        if (ipSub) ipSub.textContent = `IPv4 OK · IPv6 OK`;
+        diagState.ipStack = 'Dual-Stack (IPv4 + IPv6)';
+      } else if (v4) {
+        if (ipVal) ipVal.textContent = 'IPv4 Only';
+        if (ipSub) ipSub.textContent = 'IPv4 reachable · No IPv6 route';
+        diagState.ipStack = 'IPv4 Only';
+      } else if (v6) {
+        if (ipVal) ipVal.textContent = 'IPv6 Only';
+        if (ipSub) ipSub.textContent = 'IPv6 reachable';
+        diagState.ipStack = 'IPv6 Only';
+      } else {
+        if (ipVal) ipVal.textContent = 'Restricted';
+        if (ipSub) ipSub.textContent = 'IP probe blocked by firewall/extension';
+        diagState.ipStack = 'Restricted';
+      }
+
+      // 3. WebRTC / NAT Traversal Probe (100% client-side ICE candidate check)
+      try {
+        const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+        if (!RTCPeer) {
+          if (rtcVal) rtcVal.textContent = 'Unsupported';
+          diagState.webrtc = 'Unsupported';
+        } else {
+          const pc = new RTCPeer({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+          pc.createDataChannel('np-diag');
+          let hasHost = false;
+          let hasSrflx = false;
+          await new Promise((resolve) => {
+            const timer = setTimeout(resolve, 2500);
+            pc.onicecandidate = (e) => {
+              if (!e.candidate) { clearTimeout(timer); resolve(); return; }
+              const c = e.candidate.candidate || '';
+              if (c.includes(' typ host')) hasHost = true;
+              if (c.includes(' typ srflx')) hasSrflx = true;
+            };
+            pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => resolve());
+          });
+          pc.close();
+          if (hasSrflx) {
+            if (rtcVal) rtcVal.textContent = 'Ready (NAT / STUN OK)';
+            if (rtcSub) rtcSub.textContent = 'P2P voice, video & gaming NAT traversal working';
+            diagState.webrtc = 'Ready (NAT / STUN OK)';
+          } else if (hasHost) {
+            if (rtcVal) rtcVal.textContent = 'Strict NAT / Local Only';
+            if (rtcSub) rtcSub.textContent = 'STUN reflexive route restricted';
+            diagState.webrtc = 'Strict NAT / Local Only';
+          } else {
+            if (rtcVal) rtcVal.textContent = 'Privacy Shielded';
+            if (rtcSub) rtcSub.textContent = 'Browser blocks WebRTC ICE probes';
+            diagState.webrtc = 'Privacy Shielded';
+          }
+        }
+      } catch {
+        if (rtcVal) rtcVal.textContent = 'Unavailable';
+        diagState.webrtc = 'Unavailable';
+      }
+
+      if (btn) btn.disabled = false;
+      if (btnTxt) btnTxt.textContent = 'Run Diagnostics';
+    }
+
+    document.getElementById('runDiagBtn')?.addEventListener('click', runProDiagnostics);
+    // Lightweight initial diagnostics check after page settles
+    setTimeout(() => { runProDiagnostics().catch(() => {}); }, 1400);
+
+    // Client-Side Pro PDF Report Export (Zero-dependency Print-to-PDF)
+    document.getElementById('exportPdfBtn')?.addEventListener('click', () => {
+      if (!lastResult) {
+        showBanner('Run a speed test first to generate a PDF report.', 'warn');
+        return;
+      }
+      const win = window.open('', '_blank', 'width=840,height=920');
+      if (!win) {
+        showBanner('Popup blocked — allow popups for this site to save the PDF report.', 'warn');
+        return;
+      }
+      const nowStr = new Date().toLocaleString();
+      const reportHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>NetPulse Speed Test Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 32px; line-height: 1.5; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0284c7; padding-bottom: 14px; margin-bottom: 24px; }
+  .brand { font-size: 24px; font-weight: 800; color: #0284c7; }
+  .meta { font-size: 12px; color: #475569; text-align: right; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; background: #f8fafc; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; }
+  .val { font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; color: #334155; font-weight: 600; width: 38%; }
+  .footer { margin-top: 30px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; display: flex; justify-content: space-between; }
+  @media print { body { margin: 16px; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">NetPulse Pro Diagnostic Report</div>
+      <div style="font-size:12px;color:#475569;">Free Internet Speed Test &amp; Network Analyzer</div>
+    </div>
+    <div class="meta">
+      <div><strong>Generated:</strong> ${nowStr}</div>
+      <div><strong>Status:</strong> ${lastResult.status || 'Completed'}</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="label">Download</div><div class="val">${lastResult.download} Mbps</div></div>
+    <div class="card"><div class="label">Upload</div><div class="val">${lastResult.upload} Mbps</div></div>
+    <div class="card"><div class="label">Idle Ping</div><div class="val">${lastResult.ping} ms</div></div>
+    <div class="card"><div class="label">Jitter</div><div class="val">${lastResult.jitter} ms</div></div>
+  </div>
+  <table>
+    <tr><th>ISP / Provider</th><td>${lastResult.isp || '--'}</td></tr>
+    <tr><th>Location</th><td>${lastResult.location || '--'}</td></tr>
+    <tr><th>Test Server</th><td>${lastResult.mode || '--'}</td></tr>
+    <tr><th>Loaded Latency &amp; Bufferbloat</th><td>${lastResult.loadedPing ?? '--'} ms (Grade: ${lastResult.bloatGrade || '--'})</td></tr>
+    <tr><th>Packet Loss</th><td>${lastResult.packetLoss ?? 0}%</td></tr>
+    <tr><th>DNS Lookup Speed (DoH)</th><td>${diagState.dns}</td></tr>
+    <tr><th>IPv4 / IPv6 Stack</th><td>${diagState.ipStack}</td></tr>
+    <tr><th>WebRTC / NAT Readiness</th><td>${diagState.webrtc}</td></tr>
+  </table>
+  <div class="footer">
+    <span>https://netpulse-speedtest.yadavjkr38.workers.dev/</span>
+    <span>Developer: Navneet Kumar (NetPulse)</span>
+  </div>
+  <script>window.onload = () => { setTimeout(() => window.print(), 250); };<\/script>
+</body>
+</html>`;
+      win.document.open();
+      win.document.write(reportHtml);
+      win.document.close();
     });
 
     // Live Ping & Packet Loss Monitor
